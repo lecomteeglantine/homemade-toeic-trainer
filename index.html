@@ -813,7 +813,7 @@ html[data-focus="on"] .focus-hide{ display:none !important; }
       <button class="btn primary" data-nav="diagnostic"><span aria-hidden="true">&#9889;</span> Faire le diagnostic</button>
       <button class="btn ghost" data-nav="practice">S'entraîner (Exercices)</button>
       <button class="btn ghost" data-nav="vocab">Enrichir le vocabulaire</button>
-      <button class="btn ghost" data-nav="chrono">Passer un TOEIC blanc complet</button>
+      <button class="btn ghost" data-nav="chrono">Ouvrir la mini-simulation TOEIC</button>
     </div>
   </div>
 
@@ -901,7 +901,7 @@ html[data-focus="on"] .focus-hide{ display:none !important; }
 
 <!-- CHRONO -->
 <section class="view" id="chrono" aria-labelledby="ch-h">
-  <span class="eyebrow">Examen blanc</span>
+  <span class="eyebrow">Mini-simulation</span>
   <h1 id="ch-h">Mode chronométré</h1>
   <p class="lead">Comme le jour J : un temps limité, sans correction immédiate. Réponds à tout — il n'y a pas de point négatif.</p>
   <div id="chronoMenu"></div>
@@ -2047,7 +2047,7 @@ function drawGauge(node, score){
   const pct = Math.max(0, Math.min(1, (score-300)/(990-300)));
   const R=84, C=2*Math.PI*R;
   const col = score>=785?"var(--green)": score>=600?"var(--yellow)": score>=450?"var(--orange)":"var(--coral)";
-  node.innerHTML='<svg width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Score estimé '+score+' sur 990">'
+  node.innerHTML='<svg width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Ancienne jauge désactivée">'
    +'<circle cx="100" cy="100" r="'+R+'" fill="none" stroke="var(--bg2)" stroke-width="16"/>'
    +'<circle cx="100" cy="100" r="'+R+'" fill="none" stroke="'+col+'" stroke-width="16" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-pct))+'"/>'
    +'</svg><div class="val"><div class="n">'+score+'</div><div class="l">/ 990 estimé</div></div>';
@@ -2309,7 +2309,7 @@ function fmtTime(s){ s=Math.max(0,s); const m=Math.floor(s/60), x=s%60; return m
 function renderChronoMenu(){
   if(typeof mock!=="undefined" && mock) stopMock();
   const r=$("#chronoRun"); if(r) r.hidden=true; const rr=$("#chronoResult"); if(rr) rr.hidden=true;
-  const m=$("#chronoMenu"); m.hidden=false; m.innerHTML=""; m.insertAdjacentHTML("beforeend", '<div class="card" style="border-left:5px solid var(--teal);margin-bottom:16px"><span class="pill teal">Nouveau</span><h3 style="margin:12px 0 6px">Mini-simulation TOEIC structurée</h3><p style="margin:0 0 12px">Les 7 parties du TOEIC en deux sections chronométrées (Écoute approchée et Lecture), avec bilan par partie. Contenu original, score estimé.</p><button class="btn primary" onclick="startMock()">Lancer la mini-simulation</button></div>');
+  const m=$("#chronoMenu"); m.hidden=false; m.innerHTML=""; m.insertAdjacentHTML("beforeend", '<div class="card" style="border-left:5px solid var(--teal);margin-bottom:16px"><span class="pill teal">Nouveau</span><h3 style="margin:12px 0 6px">Mini-simulation TOEIC structurée</h3><p style="margin:0 0 12px">Les 7 parties du TOEIC en deux sections chronométrées (Écoute approchée et Lecture), avec bilan par partie. Contenu original, résultat brut et bilan par partie.</p><button class="btn primary" onclick="startMock()">Lancer la mini-simulation</button></div>');
   const opts=[{n:10,s:300,label:"Rapide"},{n:15,s:480,label:"Standard"},{n:24,s:720,label:"Complet"}];
   const grid=el("div",{class:"grid g3"});
   opts.forEach(o=>{
@@ -2372,7 +2372,7 @@ function finishExam(timedOut){
     if(!good) review.push({q,sel:sel[idx]});
   });
   const total=pool.length; const pct=Math.round(ok/total*100);
-  if(window.HT&&HT.xp){ HT.xp.add(50,"examen blanc"); HT.xp.inc("mocks"); }
+  if(window.HT&&HT.xp){ HT.xp.add(50,"mini-simulation"); HT.xp.inc("mocks"); }
   exam=null;
   $("#chronoRun").hidden=true; const r=$("#chronoResult"); r.hidden=false; r.innerHTML="";
   const est=estimateScore();
@@ -2564,7 +2564,7 @@ function finishMock(){
     r.appendChild(rv);
   }
   const cta=el("div",{style:"display:flex;gap:12px;flex-wrap:wrap;margin-top:16px"});
-  cta.innerHTML='<button class="btn primary" onclick="startMock()">Refaire l\'examen blanc</button><button class="btn ghost" data-nav="dashboard">Voir mes progrès</button>';
+  cta.innerHTML='<button class="btn primary" onclick="startMock()">Refaire la mini-simulation</button><button class="btn ghost" data-nav="dashboard">Voir mes progrès</button>';
   r.appendChild(cta);
   mock=null;
   r.scrollIntoView({behavior:prefersReduced()?"auto":"smooth"});
@@ -3422,7 +3422,7 @@ go("home");
   // Noms lisibles des écrans (pour le bouton « Reprendre »).
   var LABELS = {
     whatis:"Le TOEIC", diagnostic:"Diagnostic", practice:"Exercices",
-    chrono:"Examen blanc", vocab:"Vocabulaire", pron:"Prononciation",
+    chrono:"Mini-simulation", vocab:"Vocabulaire", pron:"Prononciation",
     listening:"Écoute", traps:"Faux amis", mywords:"My Words",
     examday:"Le jour J", resources:"Ressources", grammar:"Grammaire",
     about:"À propos"
@@ -3555,7 +3555,7 @@ go("home");
   // Noms lisibles des écrans (pour le bouton « Reprendre »).
   var LABELS = {
     whatis:"Le TOEIC", diagnostic:"Diagnostic", practice:"Exercices",
-    chrono:"Examen blanc", vocab:"Vocabulaire", pron:"Prononciation",
+    chrono:"Mini-simulation", vocab:"Vocabulaire", pron:"Prononciation",
     listening:"Écoute", traps:"Faux amis", mywords:"My Words",
     examday:"Le jour J", resources:"Ressources", grammar:"Grammaire",
     about:"À propos"
@@ -3811,7 +3811,7 @@ go("home");
     sec.innerHTML =
       '<span class="eyebrow">Recherche</span>'
       + '<h2 id="search-h">Rechercher dans le site</h2>'
-      + '<p class="search-sub">Tape un mot-cl\u00e9 (grammaire, faux amis, prononciation, examen blanc\u2026) pour aller directement \u00e0 la bonne page.</p>'
+      + '<p class="search-sub">Tape un mot-cl\u00e9 (grammaire, faux amis, prononciation, mini-simulation\u2026) pour aller directement \u00e0 la bonne page.</p>'
       + '<div class="search-box"><span class="gly" aria-hidden="true">&#128269;</span>'
       + '<input id="siteSearchInput" type="search" autocomplete="off" placeholder="Rechercher\u2026" aria-label="Rechercher dans le site" aria-controls="siteSearchResults"></div>'
       + '<div id="siteSearchResults" role="list" aria-live="polite"></div>';
