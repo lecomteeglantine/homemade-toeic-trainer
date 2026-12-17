@@ -204,7 +204,7 @@ const progressKeys=["l1toeic.v1","htoeic_gamify_v1","htoeic_errors_v1","toeicDai
 window.HT=window.HT||{};HT.PROGRESS_KEYS=progressKeys;HT.localDateKey=dayKey;
 HT.resetAllProgress=function(){let keep={};try{let root=JSON.parse(localStorage.getItem("l1toeic.v1")||"{}");keep.a11y=root.a11y;keep.target=root.target;keep.dailyGoal=root.dailyGoal}catch(e){}progressKeys.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});try{let root={};if(keep.a11y)root.a11y=keep.a11y;if(keep.target!=null)root.target=keep.target;if(keep.dailyGoal!=null)root.dailyGoal=keep.dailyGoal;localStorage.setItem("l1toeic.v1",JSON.stringify(root))}catch(e){}};
 function diagDB(){try{return JSON.parse(localStorage.getItem("ht_toeic_diagnostic_v3")||"null")}catch(e){return null}}
-function fixBankSemantics(){let B=window.TOEIC_BANK;if(!B||!Array.isArray(B.QUESTIONS))return;let find=id=>B.QUESTIONS.find(q=>q&&q.id===id),x=find("X02-003");if(x){x.stem="According to the published opening schedule, the new branch ____ on 3 September.";x.opts=["opened","will open","has opened","opens"];x.a=3;x.why="A published timetable or schedule can use the present simple for a fixed future event: the branch opens on 3 September.";x.skill="Présent simple pour horaire futur";}x=find("D10-001");if(x){x.stem="The prize money was distributed ____ all members of the winning team.";x.opts=["between","among","beside","across"];x.a=1;x.why="Among is natural for distribution within a group. 'Between = two only' is not a universal rule.";}x=find("X08-011");if(x&&Array.isArray(x.opts))x.opts=x.opts.map(v=>v==="asster"?"assert":v);}
+function fixBankSemantics(){ /* v31: source bank is already audited and balanced; no runtime mutation. */ }
 function redirectDiagnostic(e){let b=e.target.closest&&e.target.closest('[data-nav="diagnostic"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();location.href="diagnostic-toeic.html";}
 function replaceDiagSection(){let s=$("#diagnostic");if(!s)return;s.innerHTML='<span class="eyebrow">Diagnostic</span><h1>Mini-diagnostic TOEIC Listening &amp; Reading</h1><div class="card"><span class="pill teal">24 questions · Parts 1 à 7</span><h3 style="margin-top:12px">Un vrai diagnostic court, séparé de l’entraînement</h3><p>12 questions de Listening et 12 de Reading. Le résultat repère tes points forts et faibles sans conversion artificielle en score TOEIC.</p><a class="btn primary" href="diagnostic-toeic.html">Démarrer le diagnostic</a></div>';}
 function renderDashboardV3(){if(typeof Store==="undefined")return;let db=diagDB(),r=db&&db.lastResult,empty=$("#dashEmpty"),full=$("#dashFull");if(!empty||!full)return;empty.hidden=!!r;full.hidden=!r;if(!r){let p=empty.querySelector("p");if(p)p.textContent="Tu verras ici ton dernier résultat de diagnostic, ta progression d'entraînement et les compétences à renforcer.";return;}let pct=Math.round(r.ok/r.n*100),g=$("#scoreGauge");if(g)g.innerHTML='<div style="font:800 3rem var(--display);color:var(--blue)">'+r.ok+' / '+r.n+'</div><div style="font-weight:700">'+pct+' %</div><div class="disclaimer">Listening '+r.listening.ok+'/12 · Reading '+r.reading.ok+'/12</div>';let pill=g&&g.parentElement.querySelector(".pill");if(pill)pill.textContent="Dernier mini-diagnostic";if($("#confLine"))$("#confLine").textContent=(r.band&&r.band.label?r.band.label:"Diagnostic terminé")+" · "+(r.when||"")+" · aucune conversion artificielle en score TOEIC";let obj=$("#targetInput")&&$("#targetInput").closest(".card");if(obj){let h=obj.querySelector("h3");if(h)h.textContent="Mon objectif officiel";if($("#gapLine"))$("#gapLine").textContent="Ton objectif officiel reste un repère personnel. Le mini-diagnostic ne prétend pas prédire ce score.";let j=obj.querySelector(".journey");if(j)j.hidden=true;}let streak=Store.get("streak",{count:0}),glob=Store.get("global",{n:0}),mw=Store.get("mywords",[]);if($("#stStreak"))$("#stStreak").textContent=streak.count||0;if($("#stAnswered"))$("#stAnswered").textContent=glob.n||0;if($("#stWords"))$("#stWords").textContent=(mw||[]).length;if($("#stAcc"))$("#stAcc").textContent=pct+"%";let al=$("#stAcc")&&$("#stAcc").parentElement.querySelector(".l");if(al)al.textContent="réussite au dernier diagnostic";let bars=$("#skillBars"),weak={p:null,pct:101};if(bars){bars.innerHTML="";for(let p=1;p<=7;p++){let v=(r.byPart||{})[String(p)]||{ok:0,n:0},pp=v.n?Math.round(v.ok/v.n*100):0;if(pp<weak.pct)weak={p:p,pct:pp};let row=document.createElement("div");row.className="skill";row.innerHTML='<div class="h"><span>Part '+p+'</span><span class="v">'+v.ok+' / '+v.n+' · '+pp+'%</span></div><div class="bar" role="progressbar" aria-label="Part '+p+' accuracy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pp+'"><i style="display:block;height:100%;width:'+pp+'%;background:linear-gradient(90deg,var(--teal,#18b9b0),var(--blue,#4f7cff));border-radius:inherit"></i></div>';bars.appendChild(row);}}if($("#nextStepLine"))$("#nextStepLine").innerHTML='Priorité conseillée : <strong>Part '+(weak.p||"—")+'</strong>.';let goal=Store.get("dailyGoal",10),d=Store.get("daily",{date:dayKey(),count:0}),done=d.date===dayKey()?d.count:0;if($("#goalInput"))$("#goalInput").value=goal;if($("#goalBar"))$("#goalBar").style.width=Math.min(100,Math.round(done/goal*100))+"%";if($("#goalLine"))$("#goalLine").textContent=done+" / "+goal+" aujourd'hui";}
@@ -259,7 +259,7 @@ function exposeDataAPI(){
 }
 function addUpdateNotice(){
   if(!onRoot()||!("serviceWorker" in navigator))return;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{try{if(sessionStorage.getItem('ht_sw_reloaded_v30'))return;sessionStorage.setItem('ht_sw_reloaded_v30','1');location.reload();}catch(e){}});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{try{if(sessionStorage.getItem('ht_sw_reloaded_v31'))return;sessionStorage.setItem('ht_sw_reloaded_v31','1');location.reload();}catch(e){}});
 }
 function init(){exposeDataAPI();cleanHomepageCopy();hardenReset();addUpdateNotice();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
@@ -405,16 +405,13 @@ function rng(seed){return function(){seed=seed+0x6D2B79F5|0;let t=Math.imul(seed
 function shuf(a,r){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function remapQuestion(q,target,r){if(!q||!Array.isArray(q.opts)||q.opts.length<2||!Number.isInteger(q.a)||q.a<0||q.a>=q.opts.length)return;const old=q.opts.map((text,i)=>({text,i})),correct=old[q.a],rest=shuf(old.filter(x=>x.i!==q.a),r),pos=Math.min(target,q.opts.length-1);rest.splice(pos,0,correct);q.opts=rest.map(x=>x.text);q.a=rest.findIndex(x=>x.i===correct.i);if(q.dx&&typeof q.dx==="object"){const nd={};rest.forEach((x,newI)=>{if(Object.prototype.hasOwnProperty.call(q.dx,x.i))nd[newI]=q.dx[x.i]});q.dx=nd}q._htV28=true;}
 function cleanBank(){
-  const B=window.TOEIC_BANK;if(!B)return {version:28,questions:0,vocab:0};
-  if(B.__htP3Cleaned)return (window.HT&&HT.BANK_QUALITY)||{version:28,questions:(B.QUESTIONS||[]).length,vocab:(B.VOCAB||[]).length};
-  applyLinguisticAudit(B);
-  let Q=Array.isArray(B.QUESTIONS)?B.QUESTIONS:[];
+  const B=window.TOEIC_BANK;if(!B)return {version:31,questions:0,vocab:0};
+  if(B.__htP3Cleaned)return (window.HT&&HT.BANK_QUALITY)||{version:31,questions:(B.QUESTIONS||[]).length,vocab:(B.VOCAB||[]).length};
+  const Q=Array.isArray(B.QUESTIONS)?B.QUESTIONS:[];
   const seen=new Set(),unique=[];Q.forEach(q=>{if(!q||!Array.isArray(q.opts))return;const key=norm(q.stem)+"|"+norm(q.opts[q.a]);if(!seen.has(key)){seen.add(key);unique.push(q)}});Q.splice(0,Q.length,...unique);
-  const r=rng(sessionSeed()), four=Q.filter(q=>q.opts&&q.opts.length===4), other=Q.filter(q=>q.opts&&q.opts.length!==4);
-  const slots=shuf(four.map((_,i)=>i%4),r);four.forEach((q,i)=>remapQuestion(q,slots[i],r));other.forEach((q,i)=>remapQuestion(q,i%(q.opts?.length||1),r));
   B.__htP3Cleaned=true;
   window.HT=window.HT||{};
-  HT.BANK_QUALITY={version:28,questions:Q.length,vocab:(B.VOCAB||[]).length,balanced:true,duplicatesRemoved:true,linguisticAudit:true,questionsReviewed:210};
+  HT.BANK_QUALITY={version:31,questions:Q.length,vocab:(B.VOCAB||[]).length,balanced:true,duplicatesRemoved:true,linguisticAudit:true,questionsReviewed:210,sourceConsolidated:true};
   return HT.BANK_QUALITY;
 }
 function recommendationFor(part){const map={
@@ -433,13 +430,13 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 
 /* ============================================================
-   P4.5 v30 — deployment repair bridge
+   v31 — consolidated deployment bridge
    Loads the shared progress contract on the legacy monolithic
    homepage, hard-disables legacy diagnostic/scoring entry points,
    and exposes one release/version contract to all pages.
    ============================================================ */
 (function(){"use strict";
-  window.HT=window.HT||{};HT.RELEASE=30;
+  window.HT=window.HT||{};HT.RELEASE=31;
   const root=()=>/(?:^|\/)homemade-toeic-trainer\/?(?:index\.html)?$/.test(location.pathname);
   const $=(s,r)=>(r||document).querySelector(s);
   function loadProgress(cb){
@@ -458,7 +455,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     ];
     const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
     while(n=walker.nextNode()){if(!n.nodeValue||!n.nodeValue.trim())continue;let v=n.nodeValue;patterns.forEach(p=>{v=v.replace(p[0],p[1])});if(v!==n.nodeValue)n.nodeValue=v;}
-    const about=$('#about .card');if(about&&!about.querySelector('[data-ht-release]')){const p=document.createElement('p');p.dataset.htRelease='30';p.className='disclaimer';p.style.marginTop='12px';p.textContent='Version pédagogique stabilisée v30 · progression stockée uniquement sur cet appareil.';about.appendChild(p);}
+    const about=$('#about .card');if(about&&!about.querySelector('[data-ht-release]')){const p=document.createElement('p');p.dataset.htRelease='31';p.className='disclaimer';p.style.marginTop='12px';p.textContent='Version pédagogique stabilisée v31 · progression stockée uniquement sur cet appareil.';about.appendChild(p);}
     const credit=[...document.querySelectorAll('footer .disclaimer')].find(el=>/Tout le contenu pédagogique, les parcours et le système d['’]entraînement/i.test(el.textContent||''));if(credit)credit.textContent="© Eglantine Lecomte. Tout le contenu pédagogique, les parcours et le système d'entraînement ainsi que ce site ont été créés par Eglantine Lecomte, avec l'assistance de ChatGPT.";
   }
   function hardDisableLegacy(){if(!root())return;
@@ -478,7 +475,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     const complete=core.filter(a=>a.status==='complete').length,started=core.filter(a=>a.status!=='untouched').length;
     box.innerHTML='<span class="pill blue">Progression de la plateforme</span><h3 style="margin-top:10px">'+complete+' activité'+(complete>1?'s':'')+' terminée'+(complete>1?'s':'')+' sur '+core.length+'</h3><p>'+started+' activité'+(started>1?'s':'')+' commencée'+(started>1?'s':'')+'. Les jeux gardent leurs propres scores, mais le reset et la sauvegarde utilisent désormais un registre commun.</p>';
   }
-  function init(){scrub();hardDisableLegacy();loadProgress(()=>{mountProgress();if(!HT.__progressSubscribed&&HTProgress.subscribe){HT.__progressSubscribed=true;HTProgress.subscribe(()=>mountProgress());}try{HTProgress.record('platform',{release:30,event:'loaded'})}catch(e){}});}
+  function init(){scrub();hardDisableLegacy();loadProgress(()=>{mountProgress();if(!HT.__progressSubscribed&&HTProgress.subscribe){HT.__progressSubscribed=true;HTProgress.subscribe(()=>mountProgress());}try{HTProgress.record('platform',{release:31,event:'loaded'})}catch(e){}});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
