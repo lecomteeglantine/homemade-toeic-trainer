@@ -192,7 +192,7 @@ let sys=text('system-check.html');if(sys){if(!/Quality check v31/.test(sys)||!/h
     if(!/BU Sciences Doua/.test(lib)||!/BU Lyon Sud/.test(lib)||!/BU Education Bourg-en-Bresse/.test(lib)) err('Lyon 1 library: multi-campus network list incomplete'); else ok();
     if(!/Grammar Rehab/.test(lib)||!/Streamglish/.test(lib)||!/Vocable/.test(lib)) err('Lyon 1 library: online language resources missing'); else ok();
   }
-  if(!/lyon1-library\.js\?v=20261217-1/.test(home)) err('Lyon 1 library: index.html does not load the helper'); else ok();
+  if(!/lyon1-library\.js\?v=20261217-2/.test(home)) err('Lyon 1 library: index.html does not load the helper'); else ok();
   if(!/lyon1-library\.js/.test(swlib)) err('Lyon 1 library: service worker does not cache/refresh the helper'); else ok();
 }
 
