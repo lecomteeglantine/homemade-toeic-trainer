@@ -1,14 +1,14 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 30,
-  "name": "P4.5 Deployment Repair",
-  "date": "2026-08-30",
-  "notes": "Local-first educational trainer. No server-side learner data.",
+  "release": 31,
+  "name": "Source Consolidation & QA Hardening",
+  "date": "2026-12-17",
+  "notes": "Local-first educational trainer. No server-side learner data. Legacy score estimation removed from source; QA and deployment checks consolidated.",
   "questionBankAudit": {
     "source_questions": 210,
-    "linguistic_audit": 28,
-    "runtime_quality_layer": 30
+    "linguistic_audit": 210,
+    "runtime_quality_layer": 31
   },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v30"
+  "serviceWorkerCache": "homemade-toeic-v31"
 }
