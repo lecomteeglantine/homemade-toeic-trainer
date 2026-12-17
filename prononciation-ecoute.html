@@ -7,7 +7,11 @@ pairs:[
 {s:"I can send the file today.",q:"What did you hear?",o:["I can send the file today.","I can't send the file today."],c:"I can send the file today.",t:"can / can't : écoute la consonne finale et le rythme."},
 {s:"The ship is ready.",q:"What did you hear?",o:["The ship is ready.","The sheep is ready."],c:"The ship is ready.",t:"ship /ɪ/ vs sheep /iː/."},
 {s:"Please correct it.",q:"What did you hear?",o:["Please collect it.","Please correct it."],c:"Please correct it.",t:"L / R : correct et collect."},
-{s:"Could you fill the form?",q:"What did you hear?",o:["Could you fill the form?","Could you feel the form?"],c:"Could you fill the form?",t:"fill /ɪ/ vs feel /iː/."}
+{s:"Could you fill the form?",q:"What did you hear?",o:["Could you fill the form?","Could you feel the form?"],c:"Could you fill the form?",t:"fill /ɪ/ vs feel /iː/."},
+{s:"The staff meeting starts at nine.",q:"Which word did you hear?",o:["staff","stuff"],c:"staff",t:"staff /stɑːf/ vs stuff /stʌf/."},
+{s:"Please check the price.",q:"Which word did you hear?",o:["price","prize"],c:"price",t:"price ends in /s/; prize ends in /z/."},
+{s:"We live near the station.",q:"Which word did you hear?",o:["live","leave"],c:"live",t:"live /lɪv/ vs leave /liːv/."},
+{s:"The order is still pending.",q:"Which word did you hear?",o:["still","steel"],c:"still",t:"still /stɪl/ vs steel /stiːl/."}
 ],
 nums:[
 {s:"thirty",q:"Which number did you hear?",o:["13","30"],c:"30",t:"THIR-ty = 30 ; thir-TEEN = 13."},
@@ -15,7 +19,13 @@ nums:[
 {s:"The meeting starts at two fifteen.",q:"What time did you hear?",o:["2:15","2:50","2:05"],c:"2:15",t:"two fifteen = 2:15."},
 {s:"It costs fifteen dollars and fifty cents.",q:"Which price did you hear?",o:["$15.50","$50.15","$15.15"],c:"$15.50",t:"fifteen dollars and fifty cents = $15.50."},
 {s:"Flight 207 departs from gate twelve.",q:"Which gate did you hear?",o:["gate 12","gate 20","gate 2"],c:"gate 12",t:"twelve = 12."},
-{s:"We sold ninety units last week.",q:"How many units did you hear?",o:["19","90"],c:"90",t:"NINE-ty = 90."}
+{s:"We sold ninety units last week.",q:"How many units did you hear?",o:["19","90"],c:"90",t:"NINE-ty = 90."},
+{s:"The invoice total is fifty dollars.",q:"Which amount did you hear?",o:["$15","$50"],c:"$50",t:"FIF-ty = 50 ; fif-TEEN = 15."},
+{s:"Room sixty is on the third floor.",q:"Which room did you hear?",o:["16","60"],c:"60",t:"SIX-ty = 60 ; six-TEEN = 16."},
+{s:"The deadline is June thirteenth.",q:"Which date did you hear?",o:["June 13","June 30"],c:"June 13",t:"thirTEENTH = 13th; THIRtieth = 30th."},
+{s:"The bus leaves at one fifty.",q:"What time did you hear?",o:["1:15","1:50","1:05"],c:"1:50",t:"one fifty = 1:50; écoute -ty / -teen."},
+{s:"The discount is fourteen percent.",q:"Which percentage did you hear?",o:["14%","40%"],c:"14%",t:"fourTEEN = 14; FORty = 40."},
+{s:"Call extension six one five.",q:"Which extension did you hear?",o:["615","650","651"],c:"615",t:"Les extensions et numéros sont souvent énoncés chiffre par chiffre."}
 ],
 stress:[
 {s:"Please record the message.",q:"Which stress pattern do you hear in record?",o:["RE-cord (noun)","re-CORD (verb)"],c:"re-CORD (verb)",t:"Here record is a verb: re-CORD."},
@@ -30,12 +40,25 @@ stress:[
 {s:"The equipment needs maintenance.",q:"Where is the main stress in maintenance?",o:["MAIN-te-nance","main-TE-nance"],c:"MAIN-te-nance",t:"maintenance: first syllable stressed."},
 {s:"The committee approved the plan.",q:"Where is the main stress in committee?",o:["COM-mit-tee","com-MIT-tee"],c:"com-MIT-tee",t:"committee: stress on MIT."}
 ],
+weak:[
+{s:"Could you send it by Friday?",q:"Which sentence did you hear?",o:["Could you send it by Friday?","Could you send it on Friday?"],c:"Could you send it by Friday?",t:"Could you se compresse souvent en parole liée. Repère surtout send + Friday."},
+{s:"Would you like me to confirm the booking?",q:"What is being offered?",o:["A booking confirmation","A booking cancellation","A price reduction"],c:"A booking confirmation",t:"Les mots grammaticaux sont faibles ; confirm + booking portent l'information."},
+{s:"I have to leave at half past five.",q:"What time must the speaker leave?",o:["5:30","5:15","5:50"],c:"5:30",t:"have to est souvent réduit ; half past five reste saillant."},
+{s:"We're going to send the invoice today.",q:"What will happen today?",o:["The invoice will be sent.","The invoice will be checked.","The invoice will be cancelled."],c:"The invoice will be sent.",t:"going to est souvent réduit ; écoute send + invoice + today."},
+{s:"Did you get the updated schedule?",q:"What is the speaker asking about?",o:["Receiving a revised schedule","Changing a meeting room","Printing an invoice"],c:"Receiving a revised schedule",t:"Did you s'enchaîne fortement ; updated schedule donne le sens."},
+{s:"Can you pick it up after lunch?",q:"When should it be collected?",o:["After lunch","Before lunch","At lunchtime tomorrow"],c:"After lunch",t:"Les mots fonctionnels peuvent être faibles ; after lunch porte l'information temporelle."},
+{s:"The meeting's at ten in the main office.",q:"Where is the meeting?",o:["In the main office","At reception","In the training room"],c:"In the main office",t:"Le verbe contracté et les prépositions s'affaiblissent ; main office reste accentué."},
+{s:"I'll send it to you when I get back.",q:"When will it be sent?",o:["When the speaker returns","Before the speaker leaves","At the end of the month"],c:"When the speaker returns",t:"to you et I peuvent être faibles ; when I get back donne le repère."}
+],
 dialogues:[
 {lines:["Man: Hi, I'd like to return this printer. It stopped working after two days.","Woman: I'm sorry to hear that. Do you have your receipt?","Man: Yes, here it is. I'd prefer a refund rather than a replacement."],q:"What does the man want?",o:["A replacement","A refund","A discount","A repair"],c:"A refund",t:"He says: I'd prefer a refund."},
 {lines:["Woman: The training session has been moved from Tuesday to Thursday.","Man: Thursday? I have a client meeting that morning.","Woman: Don't worry, the training is in the afternoon, at two o'clock."],q:"When will the training take place?",o:["Tuesday morning","Thursday morning","Thursday afternoon","Tuesday afternoon"],c:"Thursday afternoon",t:"Thursday + in the afternoon."},
-{lines:["Narrator: Attention passengers. Flight 207 to Berlin has been delayed due to bad weather. Please remain near gate 12 for further announcements."],q:"Why is the flight delayed?",o:["A technical problem","Bad weather","A strike","A security check"],c:"Bad weather",t:"It is delayed due to bad weather."}
+{lines:["Narrator: Attention passengers. Flight 207 to Berlin has been delayed due to bad weather. Please remain near gate 12 for further announcements."],q:"Why is the flight delayed?",o:["A technical problem","Bad weather","A strike","A security check"],c:"Bad weather",t:"It is delayed due to bad weather."},
+{lines:["Woman: Have you sent the revised contract to Mr Lewis yet?","Man: Not yet. Legal asked me to change one paragraph first.","Woman: All right. Please copy me when you send the final version."],q:"Why has the contract not been sent yet?",o:["A paragraph must be changed.","Mr Lewis cancelled the order.","The woman has not approved the price.","Legal has lost the document."],c:"A paragraph must be changed.",t:"Legal asked for one paragraph to be changed first."},
+{lines:["Man: The supplier can deliver on the fifteenth, but our office is closed that day.","Woman: Could they come on the sixteenth instead?","Man: I'll call them now and ask."],q:"Which date does the woman suggest?",o:["The 15th","The 16th","The 50th","The 60th"],c:"The 16th",t:"She suggests the sixteenth — useful -teen / -ty listening practice."},
+{lines:["Woman: I thought the webinar started at three fifteen.","Man: It did originally, but the speaker asked to move it to three fifty.","Woman: Good thing I checked."],q:"What is the new start time?",o:["3:15","3:30","3:50","4:15"],c:"3:50",t:"The new time is three fifty, not three fifteen."}
 ]};
-const SETS=[['Paires minimales','pairs'],['Nombres & heures','nums'],['Accentuation','stress'],['Mini-dialogues','dialogues']],$=s=>document.querySelector(s),shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const SETS=[['Paires minimales','pairs'],['Nombres, dates & heures','nums'],['Accentuation','stress'],['Weak forms & connected speech','weak'],['Mini-dialogues','dialogues']],$=s=>document.querySelector(s),shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let set=0,order=[],pos=0,answered=false,current=null,choices=[];const stats=(()=>{try{let x=JSON.parse(localStorage.getItem('htt_pron')||'{}');return x&&typeof x==='object'?x:{}}catch(e){return{}}})();
 function save(){try{localStorage.setItem('htt_pron',JSON.stringify(stats))}catch(e){}renderScore()}
 function accentLang(){let v=localStorage.getItem('ht_accent')||'en-GB';v=String(v).replace('_','-');return /^en-/i.test(v)?v:'en-GB'}
