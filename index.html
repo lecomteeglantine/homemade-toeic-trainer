@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Homemade TOEIC Trainer — entraînement TOEIC Listening & Reading : diagnostic, vocabulaire avec audio, leçons courtes, score estimé. Créé par Eglantine Lecomte. Non affilié à ETS Global.">
+<meta name="description" content="Homemade TOEIC Trainer — entraînement pédagogique TOEIC Listening & Reading : mini-diagnostic, vocabulaire, grammaire, prononciation, jeux et progression locale. Créé par Eglantine Lecomte. Non affilié à ETS Global.">
 <title>Homemade TOEIC Trainer</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#4F7CFF">
@@ -377,7 +377,7 @@ html[data-focus="on"] .focus-hide{ display:none !important; }
   <div class="wrap top-in">
     <a class="brand" href="#" data-nav="home" aria-label="Homemade TOEIC Trainer, accueil">
       <span class="mark">HT</span>
-      <img class="ava" src="images/eglantine-avatar.jpg?v=1" alt="Eglantine Lecomte" width="40" height="40">
+      <img class="ava" src="images/eglantine-avatar.jpg" alt="Eglantine Lecomte" width="40" height="40">
       <span><b>Homemade TOEIC Trainer</b><small>Créé par Eglantine Lecomte</small></span>
     </a>
     <button class="icon-btn" id="openSettings" aria-haspopup="dialog"><span class="gly" aria-hidden="true">&#9881;</span><span class="hide-sm">Accessibilité</span></button>
@@ -422,7 +422,7 @@ html[data-focus="on"] .focus-hide{ display:none !important; }
     <div class="hero-main">
     <span class="eyebrow">TOEIC Listening &amp; Reading</span>
     <h1 id="home-h">Connais ton niveau.<br>Travaille ce qui compte vraiment.</h1>
-    <p class="lead">Un entraînement fait maison pour préparer le TOEIC : un diagnostic, des leçons courtes, du vocabulaire avec audio, et un score estimé qui progresse avec toi.</p>
+    <p class="lead">Un entraînement fait maison pour préparer le TOEIC : un mini-diagnostic, des leçons courtes, du vocabulaire avec audio et un suivi de progression ciblé.</p>
     <div class="value-row" aria-hidden="false">
       <span class="value"><span class="gly" style="background:var(--blue-soft)">&#127919;</span> Repère tes points faibles</span>
       <span class="value"><span class="gly" style="background:var(--teal-soft)">&#128202;</span> Suis ta progression</span>
@@ -535,7 +535,7 @@ html[data-focus="on"] .focus-hide{ display:none !important; }
       <div class="sh-step s2">
         <span class="badge">2</span>
         <h3>Faire le mini-diagnostic</h3>
-        <p>Quelques questions pour repérer ton point faible et estimer ton score. C'est le meilleur point de départ.</p>
+        <p>24 questions pour repérer tes points forts et les parties à renforcer. C'est le meilleur point de départ.</p>
         <div class="btn-row">
           <button class="btn coral small" data-nav="diagnostic"><span aria-hidden="true">⚡</span> Faire mon diagnostic</button>
           <a class="btn ghost small" href="#sh-parcours">Voir le parcours conseillé</a>
@@ -684,7 +684,7 @@ html[data-focus="on"] .focus-hide{ display:none !important; }
   </div>
 
   <div class="note" style="margin-top:22px">
-    <strong>Bon à savoir.</strong> Ta progression est enregistrée <strong>sur cet appareil</strong> (dans ton navigateur), rien n'est envoyé ailleurs. Le score affiché est une <strong>estimation</strong> pédagogique, pas un score officiel.
+    <strong>Bon à savoir.</strong> Ta progression est enregistrée <strong>sur cet appareil</strong> (dans ton navigateur), rien n'est envoyé ailleurs. Le mini-diagnostic est un <strong>repère pédagogique</strong> : il ne prétend pas prédire un score TOEIC officiel.
   </div>
 </section>
 
@@ -813,7 +813,7 @@ html[data-focus="on"] .focus-hide{ display:none !important; }
       <button class="btn primary" data-nav="diagnostic"><span aria-hidden="true">&#9889;</span> Faire le diagnostic</button>
       <button class="btn ghost" data-nav="practice">S'entraîner (Exercices)</button>
       <button class="btn ghost" data-nav="vocab">Enrichir le vocabulaire</button>
-      <button class="btn ghost" data-nav="chrono">Passer un TOEIC blanc complet</button>
+      <button class="btn ghost" data-nav="chrono">Ouvrir la mini-simulation TOEIC</button>
     </div>
   </div>
 
@@ -825,7 +825,7 @@ html[data-focus="on"] .focus-hide{ display:none !important; }
 <section class="view" id="diagnostic" aria-labelledby="diag-h">
   <span class="eyebrow">Diagnostic</span>
   <h1 id="diag-h">Voyons où tu en es</h1>
-  <p class="lead">Quelques questions ciblées par compétence. Réponds à <strong>toutes</strong> : il n'y a pas de point négatif. À la fin, tu obtiens un score estimé et tes points faibles.</p>
+  <p class="lead">Le mini-diagnostic couvre les Parts 1 à 7 avec 12 questions de Listening et 12 de Reading. À la fin, tu obtiens un résultat /24 et les parties à renforcer, sans conversion artificielle en score TOEIC.</p>
   <div id="diagIntro" class="card" style="margin-top:8px">
     <div class="banner" style="margin-bottom:16px"><span aria-hidden="true">&#128161;</span> Astuce : si tu hésites, choisis ta meilleure intuition et avance.</div>
     <button class="btn primary block" id="startDiag">Commencer le diagnostic</button>
@@ -842,13 +842,13 @@ html[data-focus="on"] .focus-hide{ display:none !important; }
   </div>
   <div id="dashEmpty" class="card" hidden>
     <h3>Commence par le diagnostic</h3>
-    <p>Tu verras ici ton score estimé, ta progression et tes compétences à renforcer.</p>
+    <p>Tu verras ici ton dernier résultat de diagnostic, ta progression et les compétences à renforcer.</p>
     <button class="btn primary" data-nav="diagnostic">Démarrer mon diagnostic</button>
   </div>
   <div id="dashFull" hidden>
     <div class="grid g2">
       <div class="card" style="text-align:center">
-        <span class="pill teal" style="margin-bottom:6px">Score TOEIC estimé</span>
+        <span class="pill teal" style="margin-bottom:6px">Dernier mini-diagnostic</span>
         <div class="gauge" id="scoreGauge"></div>
         <p class="disclaimer" id="confLine" style="margin:6px 0 0">Estimation — indice de confiance : —</p>
       </div>
@@ -901,7 +901,7 @@ html[data-focus="on"] .focus-hide{ display:none !important; }
 
 <!-- CHRONO -->
 <section class="view" id="chrono" aria-labelledby="ch-h">
-  <span class="eyebrow">Examen blanc</span>
+  <span class="eyebrow">Mini-simulation</span>
   <h1 id="ch-h">Mode chronométré</h1>
   <p class="lead">Comme le jour J : un temps limité, sans correction immédiate. Réponds à tout — il n'y a pas de point négatif.</p>
   <div id="chronoMenu"></div>
@@ -997,9 +997,9 @@ html[data-focus="on"] .focus-hide{ display:none !important; }
   <h1 id="ab-h">Homemade TOEIC Trainer</h1>
   <div class="card">
     <p><strong>Conçu et créé par Eglantine Lecomte</strong>, enseignante d'anglais à l'Université Claude Bernard Lyon 1.</p>
-    <p>Cette plateforme aide les étudiant·e·s à découvrir le format du TOEIC Listening &amp; Reading, à repérer leurs points faibles et à progresser grâce à des leçons courtes, du vocabulaire avec audio et un score estimé.</p>
+    <p>Cette plateforme aide les étudiant·e·s à découvrir le format du TOEIC Listening &amp; Reading, à repérer leurs points faibles et à progresser grâce à des leçons courtes, du vocabulaire avec audio et un suivi local de progression.</p>
     <h3 style="margin-top:18px">Indépendance</h3>
-    <p class="disclaimer">Site pédagogique indépendant, <strong>non affilié à ETS Global</strong>. TOEIC et ETS sont des marques déposées d'ETS. Les contenus proposés ici sont originaux et destinés à l'entraînement ; ils ne reproduisent pas de questions officielles. Le score affiché est une estimation, pas un résultat officiel.</p>
+    <p class="disclaimer">Site pédagogique indépendant, <strong>non affilié à ETS Global</strong>. TOEIC et ETS sont des marques déposées d'ETS. Les contenus proposés ici sont originaux et destinés à l'entraînement ; ils ne reproduisent pas de questions officielles. Le mini-diagnostic ne produit aucun score TOEIC officiel ou estimé.</p>
     <h3 style="margin-top:18px">Accessibilité</h3>
     <p class="disclaimer">La plateforme vise les standards WCAG 2.2 AA / RGAA : navigation au clavier, contraste renforcé, grand texte, police adaptée à la dyslexie, mouvements réduits, mode focus et transcriptions audio. Ouvre les <button class="btn ghost" style="min-height:40px;padding:0 14px" id="aboutA11y">réglages d'accessibilité</button> à tout moment.</p>
     <h3 style="margin-top:18px">Données &amp; confidentialité (RGPD)</h3>
@@ -1064,7 +1064,7 @@ html[data-focus="on"] .focus-hide{ display:none !important; }
   </div>
   <div>
     <b>Indépendance</b>
-    <p class="disclaimer" style="margin:8px 0 0"><strong>Non affilié à ETS Global.</strong> TOEIC et ETS sont des marques déposées d'ETS. Score = estimation pédagogique.</p>
+    <p class="disclaimer" style="margin:8px 0 0"><strong>Non affilié à ETS Global.</strong> TOEIC et ETS sont des marques déposées d'ETS. Le mini-diagnostic est un repère pédagogique, pas un score TOEIC.</p>
   </div>
 </div></footer>
 
@@ -1960,16 +1960,11 @@ function levelOf(pct){
 }
 
 /* ============================================================
-   Score estimation
+   Legacy score compatibility
+   No /990 estimate is produced: the short diagnostic is reported
+   only as raw results and per-Part performance.
    ============================================================ */
-function estimateScore(){
-  const g = Store.get("global",{ok:0,n:0});
-  if(g.n<1) return null;
-  const pct = g.ok/g.n;
-  const score = Math.round((300 + pct*620)/5)*5; // 300..920, arrondi à 5
-  const conf = g.n>=24 ? "élevé" : g.n>=12 ? "moyen" : "faible";
-  return {score:Math.min(990,score), pct:Math.round(pct*100), conf, n:g.n};
-}
+function estimateScore(){ return null; }
 
 /* ============================================================
    Diagnostic
@@ -2024,7 +2019,7 @@ function showDiagResult(){
   const est=estimateScore();
   const c=$("#diagResult"); c.hidden=false; c.innerHTML="";
   const head=el("div",{class:"card",style:"text-align:center"});
-  head.innerHTML='<span class="pill teal">Score TOEIC estimé</span><div class="gauge" id="resGauge"></div><p class="disclaimer">Estimation — indice de confiance : '+(est?est.conf:"—")+'. Ce n\'est pas un score officiel.</p>';
+  head.innerHTML='<span class="pill teal">Résultat pédagogique</span><div class="gauge" id="resGauge"></div><p class="disclaimer">Ce module historique est désactivé au profit du mini-diagnostic dédié.</p>';
   c.appendChild(head);
   const weak=Object.entries(byDom).sort((a,b)=>(a[1].ok/a[1].n)-(b[1].ok/b[1].n));
   const list=el("div",{class:"card",style:"margin-top:16px"});
@@ -2052,7 +2047,7 @@ function drawGauge(node, score){
   const pct = Math.max(0, Math.min(1, (score-300)/(990-300)));
   const R=84, C=2*Math.PI*R;
   const col = score>=785?"var(--green)": score>=600?"var(--yellow)": score>=450?"var(--orange)":"var(--coral)";
-  node.innerHTML='<svg width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Score estimé '+score+' sur 990">'
+  node.innerHTML='<svg width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Ancienne jauge désactivée">'
    +'<circle cx="100" cy="100" r="'+R+'" fill="none" stroke="var(--bg2)" stroke-width="16"/>'
    +'<circle cx="100" cy="100" r="'+R+'" fill="none" stroke="'+col+'" stroke-width="16" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-pct))+'"/>'
    +'</svg><div class="val"><div class="n">'+score+'</div><div class="l">/ 990 estimé</div></div>';
@@ -2314,7 +2309,7 @@ function fmtTime(s){ s=Math.max(0,s); const m=Math.floor(s/60), x=s%60; return m
 function renderChronoMenu(){
   if(typeof mock!=="undefined" && mock) stopMock();
   const r=$("#chronoRun"); if(r) r.hidden=true; const rr=$("#chronoResult"); if(rr) rr.hidden=true;
-  const m=$("#chronoMenu"); m.hidden=false; m.innerHTML=""; m.insertAdjacentHTML("beforeend", '<div class="card" style="border-left:5px solid var(--teal);margin-bottom:16px"><span class="pill teal">Nouveau</span><h3 style="margin:12px 0 6px">TOEIC blanc complet (structuré)</h3><p style="margin:0 0 12px">Les 7 parties du TOEIC en deux sections chronométrées (Écoute approchée et Lecture), avec bilan par partie. Contenu original, score estimé.</p><button class="btn primary" onclick="startMock()">Lancer le TOEIC blanc complet</button></div>');
+  const m=$("#chronoMenu"); m.hidden=false; m.innerHTML=""; m.insertAdjacentHTML("beforeend", '<div class="card" style="border-left:5px solid var(--teal);margin-bottom:16px"><span class="pill teal">Nouveau</span><h3 style="margin:12px 0 6px">Mini-simulation TOEIC structurée</h3><p style="margin:0 0 12px">Les 7 parties du TOEIC en deux sections chronométrées (Écoute approchée et Lecture), avec bilan par partie. Contenu original, résultat brut et bilan par partie.</p><button class="btn primary" onclick="startMock()">Lancer la mini-simulation</button></div>');
   const opts=[{n:10,s:300,label:"Rapide"},{n:15,s:480,label:"Standard"},{n:24,s:720,label:"Complet"}];
   const grid=el("div",{class:"grid g3"});
   opts.forEach(o=>{
@@ -2377,7 +2372,7 @@ function finishExam(timedOut){
     if(!good) review.push({q,sel:sel[idx]});
   });
   const total=pool.length; const pct=Math.round(ok/total*100);
-  if(window.HT&&HT.xp){ HT.xp.add(50,"examen blanc"); HT.xp.inc("mocks"); }
+  if(window.HT&&HT.xp){ HT.xp.add(50,"mini-simulation"); HT.xp.inc("mocks"); }
   exam=null;
   $("#chronoRun").hidden=true; const r=$("#chronoResult"); r.hidden=false; r.innerHTML="";
   const est=estimateScore();
@@ -2548,7 +2543,7 @@ function finishMock(){
       block.qs.forEach((q,qi)=>{
         total++; const qid=si+"-"+bi+"-"+qi; const sel=mock.answers[qid];
         const good=sel===q.a; if(good) ok++;
-        recordAnswer("TOEIC blanc · "+partName, good);
+        recordAnswer("Mini-simulation · "+partName, good);
         (byPart[block.part]=byPart[block.part]||{ok:0,n:0}); byPart[block.part].n++; if(good) byPart[block.part].ok++;
         if(!good) review.push({q:q, sel:sel, qtext:(block.audio||q.stem||"")});
       });
@@ -2558,7 +2553,7 @@ function finishMock(){
   $("#chronoRun").hidden=true; const r=$("#chronoResult"); r.hidden=false; r.innerHTML="";
   const est=estimateScore();
   const head=el("div",{class:"card",style:"text-align:center"});
-  head.innerHTML='<span class="pill green">Examen blanc terminé</span><div class="num" style="font-size:3rem;margin:10px 0">'+ok+' / '+total+'</div><p style="font-weight:600;color:var(--ink)">'+(pct>=85?"Très solide sur ce format !":pct>=70?"Bon résultat, continue.":"C\'est un entraînement : analyse tes erreurs ci-dessous.")+'</p>'+(est?'<p class="disclaimer">Score TOEIC estimé : <strong>'+est.score+'</strong> (estimation, pas un score officiel).</p>':'');
+  head.innerHTML='<span class="pill green">Mini-simulation terminée</span><div class="num" style="font-size:3rem;margin:10px 0">'+ok+' / '+total+'</div><p style="font-weight:600;color:var(--ink)">'+(pct>=85?"Très solide sur ce format !":pct>=70?"Bon résultat, continue.":"C\'est un entraînement : analyse tes erreurs ci-dessous.")+'</p>';
   r.appendChild(head);
   const dl=el("div",{class:"card",style:"margin-top:16px"}); dl.innerHTML="<h3>Résultats par partie</h3>";
   Object.entries(byPart).forEach(([d,v])=>{ const p=Math.round(v.ok/v.n*100); const lv=levelOf(p); dl.appendChild(el("div",{class:"skill"},'<div class="h"><span>'+esc(d)+'</span><span class="v">'+v.ok+' / '+v.n+'</span></div><div class="bar"><i class="fill-'+lv.k+'" style="width:'+p+'%"></i></div>')); });
@@ -2569,7 +2564,7 @@ function finishMock(){
     r.appendChild(rv);
   }
   const cta=el("div",{style:"display:flex;gap:12px;flex-wrap:wrap;margin-top:16px"});
-  cta.innerHTML='<button class="btn primary" onclick="startMock()">Refaire l\'examen blanc</button><button class="btn ghost" data-nav="dashboard">Voir mes progrès</button>';
+  cta.innerHTML='<button class="btn primary" onclick="startMock()">Refaire la mini-simulation</button><button class="btn ghost" data-nav="dashboard">Voir mes progrès</button>';
   r.appendChild(cta);
   mock=null;
   r.scrollIntoView({behavior:prefersReduced()?"auto":"smooth"});
@@ -2591,7 +2586,7 @@ const pb=$("#printBilan"); if(pb) pb.addEventListener("click",()=>window.print()
 if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
   navigator.serviceWorker.register("./sw.js").catch(function(){});
   if(navigator.serviceWorker.ready && navigator.serviceWorker.ready.then){
-    navigator.serviceWorker.ready.then(function(){ try{ if(!localStorage.getItem("ht_pwa_offline")){ localStorage.setItem("ht_pwa_offline","1"); if(window.__htToast) window.__htToast("\u2713 Appli pr\u00eate : le site fonctionne d\u00e9sormais hors ligne."); } }catch(e){} }).catch(function(){});
+    navigator.serviceWorker.ready.then(function(){ try{ if(!localStorage.getItem("ht_pwa_offline")){ localStorage.setItem("ht_pwa_offline","1"); if(window.__htToast) window.__htToast("\u2713 Appli pr\u00eate : les fonctions principales sont disponibles hors ligne."); } }catch(e){} }).catch(function(){});
   }
 }
 /* Bouton "Installer l'appli" + petite confirmation (PWA) */
@@ -3427,7 +3422,7 @@ go("home");
   // Noms lisibles des écrans (pour le bouton « Reprendre »).
   var LABELS = {
     whatis:"Le TOEIC", diagnostic:"Diagnostic", practice:"Exercices",
-    chrono:"Examen blanc", vocab:"Vocabulaire", pron:"Prononciation",
+    chrono:"Mini-simulation", vocab:"Vocabulaire", pron:"Prononciation",
     listening:"Écoute", traps:"Faux amis", mywords:"My Words",
     examday:"Le jour J", resources:"Ressources", grammar:"Grammaire",
     about:"À propos"
@@ -3560,7 +3555,7 @@ go("home");
   // Noms lisibles des écrans (pour le bouton « Reprendre »).
   var LABELS = {
     whatis:"Le TOEIC", diagnostic:"Diagnostic", practice:"Exercices",
-    chrono:"Examen blanc", vocab:"Vocabulaire", pron:"Prononciation",
+    chrono:"Mini-simulation", vocab:"Vocabulaire", pron:"Prononciation",
     listening:"Écoute", traps:"Faux amis", mywords:"My Words",
     examday:"Le jour J", resources:"Ressources", grammar:"Grammaire",
     about:"À propos"
@@ -3680,7 +3675,7 @@ go("home");
     whatis:    { label:"Le TOEIC",        kw:"toeic format test sections listening reading parties epreuve presentation comprendre" },
     diagnostic:{ label:"Diagnostic",      kw:"diagnostic niveau placement evaluation depart se situer test de niveau" },
     practice:  { label:"Exercices",       kw:"exercices entrainement questions training pratique s'entrainer reviser" },
-    chrono:    { label:"Examen blanc",    kw:"examen blanc test blanc mock chronometre minute chrono timer simulation conditions reelles" },
+    chrono:    { label:"Mini-simulation",    kw:"mini-simulation test blanc mock chronometre minute chrono timer conditions reelles" },
     grammar:   { label:"Grammaire",       kw:"grammaire regles temps verbes conjugaison prepositions articles pronoms gerondif accords" },
     vocab:     { label:"Vocabulaire",     kw:"vocabulaire mots audio prononciation traduction lexique words exemples collocations" },
     pron:      { label:"Prononciation",   kw:"prononciation accent phonetique ipa liaisons formes reduites nombres sons ecouter" },
@@ -3816,7 +3811,7 @@ go("home");
     sec.innerHTML =
       '<span class="eyebrow">Recherche</span>'
       + '<h2 id="search-h">Rechercher dans le site</h2>'
-      + '<p class="search-sub">Tape un mot-cl\u00e9 (grammaire, faux amis, prononciation, examen blanc\u2026) pour aller directement \u00e0 la bonne page.</p>'
+      + '<p class="search-sub">Tape un mot-cl\u00e9 (grammaire, faux amis, prononciation, mini-simulation\u2026) pour aller directement \u00e0 la bonne page.</p>'
       + '<div class="search-box"><span class="gly" aria-hidden="true">&#128269;</span>'
       + '<input id="siteSearchInput" type="search" autocomplete="off" placeholder="Rechercher\u2026" aria-label="Rechercher dans le site" aria-controls="siteSearchResults"></div>'
       + '<div id="siteSearchResults" role="list" aria-live="polite"></div>';
@@ -4256,6 +4251,6 @@ go("home");
 })();
 </script>
 
-<script src="lyon1-library.js?v=20261217-1"></script>
+<script src="lyon1-library.js?v=20261217-2"></script>
 </body>
 </html>
