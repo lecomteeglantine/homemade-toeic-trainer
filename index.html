@@ -2019,7 +2019,7 @@ function showDiagResult(){
   const est=estimateScore();
   const c=$("#diagResult"); c.hidden=false; c.innerHTML="";
   const head=el("div",{class:"card",style:"text-align:center"});
-  head.innerHTML='<span class="pill teal">Score TOEIC estimé</span><div class="gauge" id="resGauge"></div><p class="disclaimer">Estimation — indice de confiance : '+(est?est.conf:"—")+'. Ce n\'est pas un score officiel.</p>';
+  head.innerHTML='<span class="pill teal">Résultat pédagogique</span><div class="gauge" id="resGauge"></div><p class="disclaimer">Ce module historique est désactivé au profit du mini-diagnostic dédié.</p>';
   c.appendChild(head);
   const weak=Object.entries(byDom).sort((a,b)=>(a[1].ok/a[1].n)-(b[1].ok/b[1].n));
   const list=el("div",{class:"card",style:"margin-top:16px"});
@@ -2553,7 +2553,7 @@ function finishMock(){
   $("#chronoRun").hidden=true; const r=$("#chronoResult"); r.hidden=false; r.innerHTML="";
   const est=estimateScore();
   const head=el("div",{class:"card",style:"text-align:center"});
-  head.innerHTML='<span class="pill green">Mini-simulation terminée</span><div class="num" style="font-size:3rem;margin:10px 0">'+ok+' / '+total+'</div><p style="font-weight:600;color:var(--ink)">'+(pct>=85?"Très solide sur ce format !":pct>=70?"Bon résultat, continue.":"C\'est un entraînement : analyse tes erreurs ci-dessous.")+'</p>'+(est?'<p class="disclaimer">Score TOEIC estimé : <strong>'+est.score+'</strong> (estimation, pas un score officiel).</p>':'');
+  head.innerHTML='<span class="pill green">Mini-simulation terminée</span><div class="num" style="font-size:3rem;margin:10px 0">'+ok+' / '+total+'</div><p style="font-weight:600;color:var(--ink)">'+(pct>=85?"Très solide sur ce format !":pct>=70?"Bon résultat, continue.":"C\'est un entraînement : analyse tes erreurs ci-dessous.")+'</p>';
   r.appendChild(head);
   const dl=el("div",{class:"card",style:"margin-top:16px"}); dl.innerHTML="<h3>Résultats par partie</h3>";
   Object.entries(byPart).forEach(([d,v])=>{ const p=Math.round(v.ok/v.n*100); const lv=levelOf(p); dl.appendChild(el("div",{class:"skill"},'<div class="h"><span>'+esc(d)+'</span><span class="v">'+v.ok+' / '+v.n+'</span></div><div class="bar"><i class="fill-'+lv.k+'" style="width:'+p+'%"></i></div>')); });
