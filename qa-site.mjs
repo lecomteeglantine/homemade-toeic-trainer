@@ -131,11 +131,11 @@ if(diag&&diagBank){
     if(audioRefs.size!==24)err(`Diagnostic: expected 24 unique fixed listening files, found ${audioRefs.size}`);
     for(const src of audioRefs){const p=path.join(ROOT,src);if(!fs.existsSync(p)||fs.statSync(p).size<10000)err(`Diagnostic: missing/empty audio file ${src}`)}
     const checkAudio=path.join(ROOT,'audio/diagnostic-audio-check.mp3');if(!fs.existsSync(checkAudio)||fs.statSync(checkAudio).size<10000)err('Diagnostic: audio check MP3 missing/empty');
-    if(!/diagnostic-bank\\.js/.test(diag)||!/VERSION=4/.test(diag)||!/chooseVariant/.test(diag)||!/VARIANT_IDS\\.filter\\(v=>v!==last\\)/.test(diag))err('Diagnostic: v4 variant rotation contract missing');
-    if(/speechSynthesis|SpeechSynthesisUtterance/.test(diag))err('Diagnostic: browser-dependent speech synthesis returned');
-    if(!/historyHtml/.test(diag)||!/recommendation\\(/.test(diag))err('Diagnostic: history/recommendation layer missing');
-    if(/\\/\\s*990/.test(diag)&&/estimated|estimé/i.test(diag))err('Diagnostic: a homemade /990 estimate returned');
-    if(!/function autoOpen\\(\\)[^{]*\\{[\\s\\S]*validState\\(db\\.attempt\\)[\\s\\S]*render\\(\\)/.test(diag))err('Diagnostic: refresh does not automatically resume an in-progress attempt');
+    if(!diag.includes('diagnostic-bank.js')||!diag.includes('VERSION=4')||!diag.includes('function chooseVariant()')||!diag.includes('VARIANT_IDS.filter(v=>v!==last)'))err('Diagnostic: v4 variant rotation contract missing');
+    if(diag.includes('speechSynthesis')||diag.includes('SpeechSynthesisUtterance'))err('Diagnostic: browser-dependent speech synthesis returned');
+    if(!diag.includes('function historyHtml()')||!diag.includes('function recommendation('))err('Diagnostic: history/recommendation layer missing');
+    if(/\/\s*990/.test(diag)&&/estimated|estimé/i.test(diag))err('Diagnostic: a homemade /990 estimate returned');
+    if(!diag.includes('function autoOpen()')||!diag.includes('validState(db.attempt)')||!diag.includes('render()'))err('Diagnostic: refresh does not automatically resume an in-progress attempt');
     ok();
   }catch(e){err(`Diagnostic v4 QA could not run: ${e.stack||e.message}`)}
 }
@@ -150,7 +150,14 @@ const gameRules=[
 ];
 for(const [name,stateRe,swRe,preloadRe] of gameRules){const c=text(name);if(!c){err(`${name}: missing`);continue}if(!stateRe.test(c))err(`${name}: expected audited state schema missing`);if(!swRe.test(c))err(`${name}: service worker registration missing`);if(preloadRe.test(c))err(`${name}: preload=auto returned`);else ok()}
 let sentence=text('constructeur-de-phrases.html');if(sentence){if(!/toeicSentenceBuilder_v1/.test(sentence)||!/best/.test(sentence)||!/solved/.test(sentence))err('Sentence Builder: v1 best/solved state contract missing');else ok();if(!/validated=false/.test(sentence)||!/if\(validated\)return/.test(sentence)||!/validated=true/.test(sentence))err('Sentence Builder: anti-farming guard missing; one solved phrase could be counted repeatedly');else ok();if(/\$=id=>document\.getElementById\(id\)/.test(sentence)&&/\$\('#/.test(sentence))err('Sentence Builder: broken selector helper uses getElementById with #-prefixed selectors');else ok()}
-let pron=text('prononciation-ecoute.html');if(pron){if(/setTimeout\\s*\\(\\s*\\(\\)\\s*=>\\s*say/.test(pron))err('Pronunciation: autoplay returned');if(!/employ-EE/.test(pron))err('Pronunciation: employee stress regression');if(/Please record the record\\.|I will present the present\\.|We expect sales to increase after the increase\\./.test(pron))err('Pronunciation: ambiguous noun/verb stress item returned');if(!/speakItem\\(current/.test(pron)||!/speakerVoice=new Map/.test(pron))err('Pronunciation: mini-dialogue speaker separation missing');if(!/Which stress pattern do you hear in record/.test(pron)||!/RE-cord \\(noun\\)/.test(pron)||!/re-CORD \\(verb\\)/.test(pron))err('Pronunciation: stress prompts are not explicit enough');if(!/weak:\\[/.test(pron)||!/Weak forms & connected speech/.test(pron)||!/scoreBoard/.test(pron)||!/three fifty/.test(pron))err('Pronunciation: v32 weak-forms/number-trap/category-score expansion missing');else ok()}
+let pron=text('prononciation-ecoute.html');if(pron){
+  if(pron.includes('setTimeout(()=>say'))err('Pronunciation: autoplay returned');
+  if(!pron.includes('employ-EE'))err('Pronunciation: employee stress regression');
+  if(pron.includes('Please record the record.')||pron.includes('I will present the present.')||pron.includes('We expect sales to increase after the increase.'))err('Pronunciation: ambiguous noun/verb stress item returned');
+  if(!pron.includes('speakItem(current')||!pron.includes('speakerVoice=new Map'))err('Pronunciation: mini-dialogue speaker separation missing');
+  if(!pron.includes('Which stress pattern do you hear in record')||!pron.includes('RE-cord (noun)')||!pron.includes('re-CORD (verb)'))err('Pronunciation: stress prompts are not explicit enough');
+  if(!pron.includes('weak:[')||!pron.includes('Weak forms & connected speech')||!pron.includes('scoreBoard')||!pron.includes('three fifty'))err('Pronunciation: v32 weak-forms/number-trap/category-score expansion missing');else ok()
+}
 let backup=text('sauvegarde-progression.html');if(backup){if(!/VERSION=4/.test(backup)||!/HTProgress\.keys/.test(backup))err('Backup: P4 whitelist/version contract missing');if(/for\s*\([^)]*localStorage\.length/.test(backup))err('Backup: whole-origin localStorage export returned');else ok()}
 let sys=text('system-check.html');if(sys){if(!/Quality check v32/.test(sys)||!/homemade-toeic-v32/.test(sys)||!/Progression unifiée/.test(sys))err('System Check: v32/progress checks missing');if(!/__htcheck/.test(sys)||!/freshSeq/.test(sys))err('System Check: cache-busting deployment verification missing');if(/Aucune voix anglaise trouvée/.test(sys))err('System Check: speech synthesis false-negative wording returned');else ok()}
 
