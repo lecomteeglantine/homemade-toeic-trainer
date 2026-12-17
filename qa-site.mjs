@@ -174,4 +174,18 @@ let sys=text('system-check.html');if(sys){if(!/(?:Deployment|Quality) check v30/
   }
 }
 
+// Lyon 1 library topic popovers — zero-regression guard.
+{
+  const lib=text('lyon1-library.js'), home=text('index.html'), swlib=text('sw.js');
+  if(!lib) err('Lyon 1 library: lyon1-library.js missing');
+  else {
+    if(!/isbn2ppn/.test(lib)||!/multiwhere/.test(lib)) err('Lyon 1 library: Sudoc holdings lookup missing'); else ok();
+    if(!/Disponibilité \/ réservation dans Sherlock/.test(lib)||!/research\.ebsco\.com/.test(lib)) err('Lyon 1 library: Sherlock availability handoff missing'); else ok();
+    if(!/BU Sciences Doua/.test(lib)||!/BU Lyon Sud/.test(lib)||!/BU Education Bourg-en-Bresse/.test(lib)) err('Lyon 1 library: multi-campus network list incomplete'); else ok();
+    if(!/Grammar Rehab/.test(lib)||!/Streamglish/.test(lib)||!/Vocable/.test(lib)) err('Lyon 1 library: online language resources missing'); else ok();
+  }
+  if(!/lyon1-library\.js\?v=20261217-1/.test(home)) err('Lyon 1 library: index.html does not load the helper'); else ok();
+  if(!/lyon1-library\.js/.test(swlib)) err('Lyon 1 library: service worker does not cache/refresh the helper'); else ok();
+}
+
 console.log(`\nHomemade TOEIC Trainer QA v30`);console.log(`Checks passed: ${checks}`);if(warnings.length){console.log(`Warnings (${warnings.length}):`);warnings.forEach(x=>console.log('  ⚠ '+x))}if(errors.length){console.error(`Errors (${errors.length}):`);errors.forEach(x=>console.error('  ✖ '+x));process.exit(1)}console.log('Result: PASS — no blocking regression found.');
