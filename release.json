@@ -1,14 +1,22 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 31,
-  "name": "Source Consolidation & QA Hardening",
+  "release": 32,
+  "name": "Diagnostic Variants & Listening Hardening",
   "date": "2026-12-17",
-  "notes": "Local-first educational trainer. No server-side learner data. Legacy score estimation removed from source; QA and deployment checks consolidated.",
+  "notes": "Three equivalent mini-diagnostic variants, fixed multi-accent listening files, stronger Part 6 coverage, expanded pronunciation/listening practice and simplified mobile navigation.",
   "questionBankAudit": {
     "source_questions": 210,
     "linguistic_audit": 210,
     "runtime_quality_layer": 31
   },
+  "diagnostic": {
+    "version": 4,
+    "variants": 3,
+    "questions_per_variant": 24,
+    "listening_per_variant": 12,
+    "reading_per_variant": 12,
+    "fixed_audio_files": 25
+  },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v31"
+  "serviceWorkerCache": "homemade-toeic-v32"
 }

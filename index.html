@@ -112,6 +112,21 @@ nav.tabs{ position:sticky; bottom:0; z-index:90; background:color-mix(in srgb,va
 .tab .gly{ font-size:1.3rem; line-height:1; }
 .tab[aria-current="page"]{ background:var(--blue-soft); color:var(--blue); }
 html[data-contrast="high"] .tab[aria-current="page"]{ outline:2px solid var(--blue); }
+.mobile-more-bg{position:fixed;inset:0;background:rgba(20,30,50,.34);z-index:118;display:none}
+.mobile-more-bg.open{display:block}
+.mobile-more{position:fixed;left:10px;right:10px;bottom:78px;z-index:119;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 55px rgba(34,50,75,.22);padding:14px;display:none;max-height:min(70vh,560px);overflow:auto}
+.mobile-more.open{display:block}
+.mobile-more-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.mobile-more-head h2{font-size:1.05rem;margin:0}
+.mobile-more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mobile-more-item{min-height:54px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;font-weight:650;text-align:left;padding:9px 11px;display:flex;align-items:center;gap:9px}
+.mobile-more-item .gly{font-size:1.2rem}
+@media(max-width:720px){
+  .tabs-in{overflow:visible;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+  .tab{min-width:0;padding:5px 2px;font-size:.66rem}
+  .tab .gly{font-size:1.2rem}
+}
+@media(min-width:721px){.mobile-more,.mobile-more-bg{display:none!important}}
 
 main{ padding:26px 0 40px; min-height:60vh; }
 .view{ display:none; animation:rise .4s ease both; }
@@ -1823,7 +1838,7 @@ const TABS = [
  {id:"whatis",label:"Le TOEIC",gly:"&#128216;"},
  {id:"diagnostic",label:"Diagnostic",gly:"&#129504;"},
  {id:"practice",label:"Exercices",gly:"&#9999;&#65039;"},
- {id:"chrono",label:"Examen",gly:"&#9201;&#65039;"},
+ {id:"chrono",label:"Mini-simulation",gly:"&#9201;&#65039;"},
  {id:"vocab",label:"Vocab",gly:"&#128218;"},
  {id:"pron",label:"Prononciation",gly:"&#128483;&#65039;"},
  {id:"listening",label:"Écoute",gly:"&#127911;"},
@@ -1833,17 +1848,49 @@ const TABS = [
  {id:"examday",label:"Jour J",gly:"&#127919;"},
  {id:"resources",label:"Ressources",gly:"&#128279;"}
 ];
+const MOBILE_CORE=["home","diagnostic","practice","dashboard"];
+const isMobileNav=()=>window.matchMedia&&window.matchMedia("(max-width:720px)").matches;
+function tabButton(t,extraClass="tab"){
+  const b=el("button",{class:extraClass,"data-nav":t.id,"aria-label":t.label});
+  b.type="button";b.innerHTML='<span class="gly" aria-hidden="true">'+t.gly+'</span>'+t.label;return b;
+}
+function ensureMobileMore(){
+  if(document.getElementById("mobileMore"))return;
+  const bg=el("div",{class:"mobile-more-bg",id:"mobileMoreBg"});
+  const panel=el("section",{class:"mobile-more",id:"mobileMore",role:"dialog","aria-modal":"true","aria-labelledby":"mobileMoreTitle"});
+  panel.innerHTML='<div class="mobile-more-head"><h2 id="mobileMoreTitle">Toutes les rubriques</h2><button class="icon-btn" id="closeMobileMore" type="button" aria-label="Fermer">×</button></div><div class="mobile-more-grid" id="mobileMoreGrid"></div>';
+  document.body.append(bg,panel);
+  const grid=panel.querySelector("#mobileMoreGrid");
+  TABS.filter(t=>!MOBILE_CORE.includes(t.id)).forEach(t=>grid.appendChild(tabButton(t,"mobile-more-item")));
+  const close=()=>{bg.classList.remove("open");panel.classList.remove("open");document.getElementById("mobileMoreBtn")?.setAttribute("aria-expanded","false")};
+  bg.addEventListener("click",close);panel.querySelector("#closeMobileMore").addEventListener("click",close);
+  panel.addEventListener("click",e=>{if(e.target.closest("[data-nav]"))close()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("open"))close()});
+}
+function openMobileMore(){
+  ensureMobileMore();const bg=$("#mobileMoreBg"),panel=$("#mobileMore"),btn=$("#mobileMoreBtn");
+  bg.classList.add("open");panel.classList.add("open");btn?.setAttribute("aria-expanded","true");
+  panel.querySelector("[data-nav]")?.focus();
+}
 function buildTabs(){
-  const bar = $("#tabBar");
-  TABS.forEach(t=>{
-    const b = el("button",{class:"tab","data-nav":t.id,"aria-label":t.label});
-    b.innerHTML = '<span class="gly" aria-hidden="true">'+t.gly+'</span>'+t.label;
-    bar.appendChild(b);
-  });
+  const bar=$("#tabBar");bar.innerHTML="";
+  const mobile=isMobileNav(),visible=mobile?TABS.filter(t=>MOBILE_CORE.includes(t.id)):TABS;
+  visible.forEach(t=>bar.appendChild(tabButton(t)));
+  if(mobile){
+    const more=el("button",{class:"tab",id:"mobileMoreBtn","aria-label":"Plus de rubriques","aria-haspopup":"dialog","aria-expanded":"false"});
+    more.type="button";more.innerHTML='<span class="gly" aria-hidden="true">☰</span>Plus';more.addEventListener("click",openMobileMore);bar.appendChild(more);
+    ensureMobileMore();
+  }
+}
+let navWasMobile=isMobileNav();
+window.addEventListener("resize",()=>{const m=isMobileNav();if(m!==navWasMobile){navWasMobile=m;buildTabs();const active=$(".view.active")?.id||"home";syncTabState(active)}});
+function syncTabState(id){
+  $$("#tabBar .tab[data-nav]").forEach(t=>t.setAttribute("aria-current",t.getAttribute("data-nav")===id?"page":"false"));
+  const more=$("#mobileMoreBtn");if(more)more.setAttribute("aria-current",MOBILE_CORE.includes(id)?"false":"page");
 }
 function go(id){
   $$(".view").forEach(v=>v.classList.toggle("active", v.id===id));
-  $$("#tabBar .tab").forEach(t=> t.setAttribute("aria-current", t.getAttribute("data-nav")===id ? "page":"false"));
+  syncTabState(id);
   window.scrollTo({top:0,behavior: prefersReduced()?"auto":"smooth"});
   if(id==="dashboard") renderDashboard();
   if(id==="mywords") renderMyWords();

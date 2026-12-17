@@ -6,7 +6,7 @@ Live site: `https://lecomteeglantine.github.io/homemade-toeic-trainer/`
 
 ## Current release
 
-**Release 31 — 17 December 2026**
+**Release 32 — 17 December 2026**
 
 The trainer is local-first: learner progress is stored in the browser. No learner progress is sent to a server.
 
@@ -15,7 +15,10 @@ The short diagnostic reports raw performance (`/24`, Listening `/12`, Reading `/
 ## Main architecture
 
 - `index.html` — main single-page trainer interface.
-- `diagnostic-toeic.html` — 24-question Listening & Reading mini-diagnostic.
+- `diagnostic-toeic.html` — runner for the 24-question Listening & Reading mini-diagnostic.
+- `diagnostic-bank.js` — canonical A/B/C diagnostic bank (3 × 24 questions).
+- `audio/diag-*.mp3` — 24 fixed listening files; every learner hears the same recording.
+- `scripts/generate-diagnostic-audio.py` — reproducible neural-audio build script.
 - `toeic-bank.js` — canonical shared TOEIC question/vocabulary bank.
 - `toeic-bank-fixes.js` — temporary compatibility shim; linguistic corrections are now consolidated in `toeic-bank.js`.
 - `ht-kit.js` / `ht-kit.css` — shared enhancements, gamification, accessibility and compatibility layer.
@@ -88,13 +91,31 @@ Before adding or changing questions:
 
 The mini-diagnostic must remain clearly separate from practice.
 
-- 24 questions total.
-- 12 Listening + 12 Reading.
-- Parts 1–7 represented.
-- No artificial conversion to /990.
+- Three equivalent variants: A, B and C.
+- 24 questions per variant.
+- 12 Listening + 12 Reading per variant.
+- Listening distribution: Part 1 ×2, Part 2 ×4, Part 3 ×3, Part 4 ×3.
+- Reading distribution: Part 5 ×4, Part 6 ×4, Part 7 ×4.
+- The next attempt does not immediately repeat the previous variant.
+- Listening uses 24 fixed MP3 files plus one audio-check file; no browser TTS is used by the diagnostic.
 - Listening transcripts stay hidden until review.
+- No artificial conversion to /990.
 - Diagnostic results are stored locally and feed the dashboard.
 - Recommendations are pedagogical indications, not official score predictions.
+
+## Mobile navigation
+
+On screens up to 720 px, the bottom navigation deliberately shows only the four primary destinations — Home, Diagnostic, Practice and Progress — plus a **More** button. The More dialog exposes every secondary section; no route is removed. Desktop navigation keeps the complete tab row.
+
+## Diagnostic audio build
+
+The committed diagnostic MP3 files are build artifacts: learners do not call a speech service at runtime. To regenerate them, install `edge-tts` and `ffmpeg`, then run:
+
+```bash
+python scripts/generate-diagnostic-audio.py
+```
+
+The generator uses fixed UK, US, Australian and Canadian neural voices and produces the exact filenames referenced by `diagnostic-bank.js`.
 
 ## Lyon 1 library helper
 
@@ -109,7 +130,7 @@ Sudoc indicates holdings; **Sherlock remains the reference for current availabil
 
 ## PWA / offline scope
 
-The service worker caches the application shell, the autonomous HTML modules and selected critical media.
+The service worker caches the application shell, the autonomous HTML modules, the full diagnostic bank and all 25 diagnostic MP3 files.
 
 The correct promise is: **core functions are available offline**. Do not claim that every optional media asset is guaranteed offline unless it has been added to the cache strategy and tested.
 
@@ -139,8 +160,10 @@ The QA suite guards, among other things:
 - progress/reset/export contracts
 - shared bank structure and answer balance
 - known game regressions
-- mini-diagnostic integrity
+- A/B/C mini-diagnostic integrity and fixed-audio inventory
 - removal of the legacy homemade /990 score formula
+- expanded Pronunciation & Listening content
+- mobile primary-navigation contract
 - Lyon 1 library helper presence
 
 ## Safe editing workflow
