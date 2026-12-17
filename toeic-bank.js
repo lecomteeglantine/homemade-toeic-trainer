@@ -3,6 +3,7 @@
    Consolidated on 2026-12-17.
    Linguistic audit is integrated directly in this source file.
    Correct-answer positions are deterministically balanced A/B/C/D.
+   Per-option diagnostic explanations are remapped with their options.
    ============================================================ */
 window.TOEIC_BANK = window.TOEIC_BANK || {};
 window.TOEIC_BANK.VOCAB = [
@@ -3784,11 +3785,11 @@ window.TOEIC_BANK.QUESTIONS = [
     "a": 0,
     "why": "« Manager » est un sujet singulier → verbe singulier → is.",
     "dx": {
-      "0": {
+      "1": {
         "t": "forme",
         "note": "« are » ne s'accorde pas avec le sujet singulier the manager."
       },
-      "1": {
+      "2": {
         "t": "temps",
         "note": "Pour une affirmation ordinaire au passé avec un sujet singulier, on attendrait was ; ici aucun contexte ne justifie de toute façon un passé ou un irréel en were."
       },
@@ -5230,7 +5231,7 @@ window.TOEIC_BANK.QUESTIONS = [
         "t": "fauxami",
         "note": "Faux ami : attend ressemble à « attendre », mais signifie « assister à »."
       },
-      "2": {
+      "1": {
         "t": "sens",
         "note": "« annuler » = cancel / call off : aucun rapport avec attend."
       },
@@ -5258,11 +5259,11 @@ window.TOEIC_BANK.QUESTIONS = [
         "t": "fauxami",
         "note": "Actually ne signifie pas « actuellement » (= currently)."
       },
-      "2": {
+      "1": {
         "t": "sens",
         "note": "« finalement » se traduit selon le contexte par eventually / finally, pas par actually."
       },
-      "3": {
+      "2": {
         "t": "fauxami",
         "note": "« éventuellement » se traduit généralement par possibly / perhaps, pas par actually."
       }
