@@ -6,7 +6,7 @@ Live site: `https://lecomteeglantine.github.io/homemade-toeic-trainer/`
 
 ## Current release
 
-**Release 32 — 17 December 2026**
+**Release 33 — 18 December 2026**
 
 The trainer is local-first: learner progress is stored in the browser. No learner progress is sent to a server.
 
@@ -17,6 +17,7 @@ The short diagnostic reports raw performance (`/24`, Listening `/12`, Reading `/
 - `index.html` — main single-page trainer interface.
 - `diagnostic-toeic.html` — runner for the 24-question Listening & Reading mini-diagnostic.
 - `diagnostic-bank.js` — canonical A/B/C diagnostic bank (3 × 24 questions).
+- `part7-reading.html` / `part7-bank.js` — dedicated Part 7 Reading Lab with 9 original document packs and 36 questions.
 - `audio/diag-*.mp3` — 24 fixed listening files; every learner hears the same recording.
 - `scripts/generate-diagnostic-audio.py` — reproducible neural-audio build script.
 - `toeic-bank.js` — canonical shared TOEIC question/vocabulary bank.
@@ -46,6 +47,7 @@ The repository also contains the autonomous games and tools:
 - Sentence Builder
 - Flashcards
 - Pronunciation & Listening
+- Part 7 Reading Lab
 
 Each autonomous module keeps its own score/state while `progress-core.js` exposes a common progress summary.
 
@@ -59,6 +61,7 @@ The unified progress contract currently recognises the keys declared in `progres
 - all autonomous games
 - Sentence Builder
 - Pronunciation & Listening
+- Part 7 Reading Lab progress
 - audio accent and speed preferences
 
 Do **not** add or rename a progress key without updating:
@@ -102,6 +105,19 @@ The mini-diagnostic must remain clearly separate from practice.
 - No artificial conversion to /990.
 - Diagnostic results are stored locally and feed the dashboard.
 - Recommendations are pedagogical indications, not official score predictions.
+
+## Part 7 Reading Lab
+
+Release 33 adds a dedicated Part 7 trainer rather than relying on isolated strategy questions.
+
+- 9 original document packs: 3 single, 3 double and 3 triple passages.
+- 36 questions total; each pack contains 4 questions with source answer positions balanced A/B/C/D.
+- A mixed session draws one pack of each type (12 questions) and avoids immediately repeating the last pack used at each level.
+- Skills include detail retrieval, purpose, inference, vocabulary in context, reference tracking, sentence insertion and cross-document synthesis.
+- Every question stores a correct-answer explanation plus an explanation for all three distractors.
+- Progress is stored under `toeicPart7Lab_v1`, exported by the TOEIC-only backup and surfaced through Progress Core as the 14th activity adapter.
+- The module is considered complete after all 9 packs have been worked at least once; replay remains available for practice.
+
 
 ## Mobile navigation
 
@@ -164,6 +180,7 @@ The QA suite guards, among other things:
 - removal of the legacy homemade /990 score formula
 - expanded Pronunciation & Listening content
 - mobile primary-navigation contract
+- Part 7 bank structure, distractor feedback, anti-repeat selection and unified progress
 - Lyon 1 library helper presence
 
 ## Safe editing workflow
