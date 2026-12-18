@@ -3833,7 +3833,7 @@ window.TOEIC_BANK.VOCAB = [
       "comply with regulations",
       "comply with requirements"
     ],
-    "t": "Adverbes & adjectifs"
+    "t": "Droit & contrats"
   },
   {
     "w": "tentative",
@@ -3877,7 +3877,7 @@ window.TOEIC_BANK.VOCAB = [
       "comprehensive review",
       "comprehensive report"
     ],
-    "t": "Adverbes & adjectifs"
+    "t": "Adjectifs"
   }
 ];
 window.TOEIC_BANK.QUESTIONS = [
