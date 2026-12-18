@@ -327,7 +327,7 @@ function cleanBank(){
   Q.splice(0,Q.length,...unique);
   B.__htP3Cleaned=true;
   window.HT=window.HT||{};
-  HT.BANK_QUALITY={version:31,questions:Q.length,vocab:(B.VOCAB||[]).length,balanced:true,duplicatesRemoved:true,linguisticAudit:true,questionsReviewed:210,sourceConsolidated:true};
+  HT.BANK_QUALITY={version:31,questions:Q.length,vocab:(B.VOCAB||[]).length,balanced:true,duplicatesRemoved:true,linguisticAudit:true,questionsReviewed:222,sourceConsolidated:true};
   return HT.BANK_QUALITY;
 }
 function recommendationFor(part){const map={
