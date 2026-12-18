@@ -103,7 +103,7 @@ try{const sandbox={window:{},document:undefined,Set,Map,Array,String,Object,RegE
 // Known high-risk regressions.
 function text(name){const f=path.join(ROOT,name);return fs.existsSync(f)?fs.readFileSync(f,'utf8'):''}
 // Runtime linguistic layer must mirror the standalone audited patch.
-let kit=text('ht-kit.js');if(kit){if(!/sourceConsolidated:true/.test(kit)||!/questionsReviewed:210/.test(kit))err('ht-kit.js: v31 source-bank contract is missing');if(!/v33 — consolidated deployment bridge/.test(kit)||!/progress-core\.js/.test(kit)||!/HT\.RELEASE=33/.test(kit))err('ht-kit.js: v32 consolidation layer is missing');else ok();if(!/ainsi que ce site ont été créés par Eglantine Lecomte, avec l'assistance de ChatGPT/.test(kit))err('ht-kit.js: requested footer credit is missing');else ok();if(!/ht_sw_reloaded_v33/.test(kit))err('ht-kit.js: service-worker reload marker is stale');else ok()}
+let kit=text('ht-kit.js');if(kit){if(!/sourceConsolidated:true/.test(kit)||!/questionsReviewed:210/.test(kit))err('ht-kit.js: v31 source-bank contract is missing');if(!/v33 — consolidated deployment bridge/.test(kit)||!/progress-core\.js/.test(kit)||!/HT\.RELEASE=33/.test(kit))err('ht-kit.js: v33 consolidation layer is missing');else ok();if(!/ainsi que ce site ont été créés par Eglantine Lecomte, avec l'assistance de ChatGPT/.test(kit))err('ht-kit.js: requested footer credit is missing');else ok();if(!/ht_sw_reloaded_v33/.test(kit))err('ht-kit.js: service-worker reload marker is stale');else ok()}
 
 // Games, diagnostic and shared-tool regression checks.
 let kingdom=text('successful-toeic-kingdom.html');if(kingdom){if(/parseInt\s*\([^\n]{0,120}replace\(\/\[\^0-9\]/.test(kingdom))err('Successful Kingdom: old money parser returned');if(!/August/.test(kingdom)||!/December/.test(kingdom))err('Successful Kingdom: month list incomplete');if(!/serviceWorker\.register/.test(kingdom))err('Successful Kingdom: no service worker registration');else ok()}
@@ -156,7 +156,7 @@ let pron=text('prononciation-ecoute.html');if(pron){
   if(pron.includes('Please record the record.')||pron.includes('I will present the present.')||pron.includes('We expect sales to increase after the increase.'))err('Pronunciation: ambiguous noun/verb stress item returned');
   if(!pron.includes('speakItem(current')||!pron.includes('speakerVoice=new Map'))err('Pronunciation: mini-dialogue speaker separation missing');
   if(!pron.includes('Which stress pattern do you hear in record')||!pron.includes('RE-cord (noun)')||!pron.includes('re-CORD (verb)'))err('Pronunciation: stress prompts are not explicit enough');
-  if(!pron.includes('weak:[')||!pron.includes('Weak forms & connected speech')||!pron.includes('scoreBoard')||!pron.includes('three fifty'))err('Pronunciation: v32 weak-forms/number-trap/category-score expansion missing');else ok()
+  if(!pron.includes('weak:[')||!pron.includes('Weak forms & connected speech')||!pron.includes('scoreBoard')||!pron.includes('three fifty'))err('Pronunciation: weak-forms/number-trap/category-score expansion missing');else ok()
 }
 let backup=text('sauvegarde-progression.html');if(backup){if(!/VERSION=4/.test(backup)||!/HTProgress\.keys/.test(backup))err('Backup: P4 whitelist/version contract missing');if(/for\s*\([^)]*localStorage\.length/.test(backup))err('Backup: whole-origin localStorage export returned');else ok()}
 let sys=text('system-check.html');if(sys){if(!/Quality check v33/.test(sys)||!/homemade-toeic-v33/.test(sys)||!/Progression unifiée/.test(sys))err('System Check: v33/progress checks missing');if(!/__htcheck/.test(sys)||!/freshSeq/.test(sys))err('System Check: cache-busting deployment verification missing');if(/Aucune voix anglaise trouvée/.test(sys))err('System Check: speech synthesis false-negative wording returned');else ok()}
@@ -248,10 +248,10 @@ let sys=text('system-check.html');if(sys){if(!/Quality check v33/.test(sys)||!/h
   }
 }
 
-// v32 mobile navigation simplification.
+// mobile navigation simplification.
 {
   const home=text('index.html');
-  if(!/MOBILE_CORE=\["home","diagnostic","practice","dashboard"\]/.test(home)||!/mobileMoreBtn/.test(home)||!/Toutes les rubriques/.test(home))err('Mobile navigation: v32 More drawer missing');else ok();
+  if(!/MOBILE_CORE=\["home","diagnostic","practice","dashboard"\]/.test(home)||!/mobileMoreBtn/.test(home)||!/Toutes les rubriques/.test(home))err('Mobile navigation: More drawer missing');else ok();
 }
 
 // Lyon 1 library topic popovers — zero-regression guard.
