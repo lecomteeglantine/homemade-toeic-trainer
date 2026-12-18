@@ -33,6 +33,13 @@ let s=P.summary();eq(s.started,0,'empty started');eq(s.completed,0,'empty comple
 put('ht_toeic_diagnostic_v3',{version:3,attempt:{index:7,completed:false},lastResult:null,history:[]});
 eq(by('diagnostic').status,'in_progress','diagnostic resume status');eq(by('diagnostic').done,7,'diagnostic resume index');
 
+// All clues collected does not mean the final deduction has been solved.
+clear();
+put('detectiveAcademy_v2',{started:true,completed:[0,1,2,3,4],finished:false,chestOpened:false});
+eq(by('detective').status,'in_progress','detective final deduction pending');
+put('toeicEscapeGame_v2',{started:true,completed:[0,1,2,3,4],finished:false});
+eq(by('escape').status,'in_progress','escape final confirmation pending');
+
 // Complete fixtures for every game adapter.
 clear();
 put('l1toeic.v1',{global:{n:42,ok:31},mywords:['invoice'],a11y:{dyslexia:true},target:785,dailyGoal:15});
