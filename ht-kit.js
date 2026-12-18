@@ -293,7 +293,7 @@ function recommendationFor(part){const map={
   4:{title:"Annonces et monologues",text:"Travaille le but du message, les changements, horaires, chiffres et actions demandées.",href:"survival-island-listening.html",label:"Survival Island"},
   5:{title:"Grammaire et vocabulaire en contexte",text:"Renforce les formes grammaticales qui permettent d'éliminer rapidement les distracteurs.",href:"grammar-time-machine.html",label:"Grammar Time Machine"},
   6:{title:"Cohérence d'un texte",text:"Travaille les liens logiques, formes verbales et choix de mots dans un contexte plus long.",href:"constructeur-de-phrases.html",label:"Sentence Builder"},
-  7:{title:"Lecture et croisement d'informations",text:"Entraîne scanning, inférence et lecture de plusieurs documents sous pression.",href:"successful-toeic-kingdom.html",label:"Successful TOEIC Kingdom"}
+  7:{title:"Lecture et croisement d'informations",text:"Entraîne scanning, inférence et lecture de plusieurs documents sous pression.",href:"part7-reading.html",label:"Part 7 Reading Lab"}
 };return map[Number(part)]||null}
 function addSystemCheckLink(){
   if(!/(?:^|\/)homemade-toeic-trainer\/?(?:index\.html)?$/.test(location.pathname))return;
