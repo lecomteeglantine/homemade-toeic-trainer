@@ -201,6 +201,7 @@ function scan(){catalog();
  const accent=document.getElementById("segAccent");
  if(accent&&!document.getElementById("ht-video-accents")){const b=button("Les quatre accents du TOEIC",["accents"]);if(b){b.id="ht-video-accents";accent.after(b)}}
  const file=location.pathname.split("/").pop();
+ if(file==="grammar-time-machine.html"){for(const [id,keys,topic] of [["past-perfect",["past-perfect"],"Past perfect"],["present-tenses",["present"],"Present continuous"]]){const d=document.getElementById(id);if(d)decorate(d.querySelector("summary"),keys,topic)}}
  if(file==="prononciation-ecoute.html"){const h=document.querySelector("#panel h2");if(h){const topic=safeTitle(h.textContent);const keys=titleMap.get(norm(topic));if(keys)decorate(h,keys,topic)}}
  const route={
  "part6-text.html":["part6"],"part7-reading.html":["part7"],"phrasal-verb-city.html":["phrasal"],"zombie-prepositions-survival.html":["prepositions-place","prepositions-time","prepositions-work"],"grammar-time-machine.html":["present","past-simple","past-continuous","past-perfect","present-perfect","present-perfect-continuous","future-other"],"modal-galaxy-explorer.html":["modal-request","modal-form","modal-capacity","modal-obligation","modal-advice"],"corporate-mysteries.html":["part3","part4"],"successful-toeic-kingdom.html":["part7"],"diagnostic-toeic.html":["diagnostic"],"prononciation-ecoute.html":["accents","sound-traps","numbers-context","mini-dialogues","sentence-stress"],"survival-island-listening.html":["accents","sound-traps","numbers-context","mini-dialogues","sentence-stress"]
