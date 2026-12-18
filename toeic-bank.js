@@ -6876,5 +6876,173 @@ window.TOEIC_BANK.QUESTIONS = [
     ],
     "a": 1,
     "why": "attach = joindre (une pièce)."
+  },
+  {
+    "id": "X09-001",
+    "dom": "Vocabulaire",
+    "skill": "Collocation",
+    "stem": "Please settle the outstanding ____ shown on your invoice.",
+    "opts": [
+      "budget",
+      "salary",
+      "balance",
+      "deposit"
+    ],
+    "a": 2,
+    "why": "Outstanding balance = solde restant dû ; settle = régler."
+  },
+  {
+    "id": "X09-002",
+    "dom": "Vocabulaire",
+    "skill": "Collocation",
+    "stem": "As a goodwill gesture, the airline agreed to ____ the cancellation fee.",
+    "opts": [
+      "raise",
+      "charge",
+      "collect",
+      "waive"
+    ],
+    "a": 3,
+    "why": "Waive a fee = renoncer à percevoir des frais ; les autres verbes impliquent leur augmentation ou perception."
+  },
+  {
+    "id": "X09-003",
+    "dom": "Vocabulaire",
+    "skill": "Préposition figée",
+    "stem": "The company will reimburse staff ____ approved travel expenses.",
+    "opts": [
+      "for",
+      "at",
+      "with",
+      "on"
+    ],
+    "a": 0,
+    "why": "Reimburse someone for something = rembourser quelqu’un de ses dépenses."
+  },
+  {
+    "id": "X09-004",
+    "dom": "Vocabulaire",
+    "skill": "Collocation",
+    "stem": "The item is temporarily unavailable and is currently on back ____.",
+    "opts": [
+      "delivery",
+      "order",
+      "stock",
+      "supply"
+    ],
+    "a": 1,
+    "why": "On back order = en attente de réapprovisionnement."
+  },
+  {
+    "id": "X09-005",
+    "dom": "Vocabulaire",
+    "skill": "Collocation",
+    "stem": "The supplier needs six weeks between order placement and delivery. This is the ____.",
+    "opts": [
+      "overtime",
+      "opening time",
+      "lead time",
+      "turnover"
+    ],
+    "a": 2,
+    "why": "Lead time = délai entre commande et livraison ou production."
+  },
+  {
+    "id": "X09-006",
+    "dom": "Vocabulaire",
+    "skill": "Préposition figée",
+    "stem": "All visitors must comply ____ the laboratory safety rules.",
+    "opts": [
+      "to",
+      "at",
+      "for",
+      "with"
+    ],
+    "a": 3,
+    "why": "Comply with = se conformer à."
+  },
+  {
+    "id": "X09-007",
+    "dom": "Vocabulaire",
+    "skill": "Vocabulaire en contexte",
+    "stem": "The meeting date is still ____ and will be confirmed tomorrow.",
+    "opts": [
+      "tentative",
+      "permanent",
+      "mandatory",
+      "final"
+    ],
+    "a": 0,
+    "why": "Tentative = provisoire, non confirmé."
+  },
+  {
+    "id": "X09-008",
+    "dom": "Vocabulaire",
+    "skill": "Faux ami",
+    "stem": "After several unsuccessful attempts, the technician ____ restored the network.",
+    "opts": [
+      "currently",
+      "eventually",
+      "initially",
+      "occasionally"
+    ],
+    "a": 1,
+    "why": "Eventually = finalement, après un certain temps ; pas éventuellement."
+  },
+  {
+    "id": "X09-009",
+    "dom": "Vocabulaire",
+    "skill": "Faux ami",
+    "stem": "I thought the fee was $50, but it is ____ $75.",
+    "opts": [
+      "eventually",
+      "formerly",
+      "actually",
+      "potentially"
+    ],
+    "a": 2,
+    "why": "Actually = en fait ; introduit ici une rectification."
+  },
+  {
+    "id": "X09-010",
+    "dom": "Vocabulaire",
+    "skill": "Faux ami",
+    "stem": "The report covers every aspect of the merger and is therefore ____.",
+    "opts": [
+      "comprehensible",
+      "compulsory",
+      "comparable",
+      "comprehensive"
+    ],
+    "a": 3,
+    "why": "Comprehensive = exhaustif ; comprehensible = compréhensible."
+  },
+  {
+    "id": "X09-011",
+    "dom": "Vocabulaire",
+    "skill": "Collocation",
+    "stem": "The customer requested a full ____ after receiving a damaged product.",
+    "opts": [
+      "refund",
+      "revenue",
+      "receipt",
+      "salary"
+    ],
+    "a": 0,
+    "why": "Request a full refund = demander un remboursement intégral."
+  },
+  {
+    "id": "X09-012",
+    "dom": "Vocabulaire",
+    "skill": "Préposition figée",
+    "stem": "The new policy applies ____ all employees, including temporary staff.",
+    "opts": [
+      "for",
+      "to",
+      "with",
+      "on"
+    ],
+    "a": 1,
+    "why": "Apply to = s’appliquer à ; apply for = postuler ou demander."
   }
 ];
