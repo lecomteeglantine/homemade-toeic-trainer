@@ -296,4 +296,6 @@ const p6Test=spawnSync(process.execPath,[path.join(ROOT,'qa-part6.mjs')],{encodi
   if(!/lyon1-library\.js/.test(swlib)) err('Lyon 1 library: service worker does not cache/refresh the helper'); else ok();
 }
 
+// Video-library catalog integrity and wiring.
+{const vqa=spawnSync(process.execPath,[path.join(ROOT,'qa-videos.mjs')],{encoding:'utf8'});if(vqa.status!==0)err('Video library: '+(vqa.stderr||vqa.stdout).trim());else ok()}
 console.log(`\nHomemade TOEIC Trainer QA v34`);console.log(`Checks passed: ${checks}`);if(warnings.length){console.log(`Warnings (${warnings.length}):`);warnings.forEach(x=>console.log('  ⚠ '+x))}if(errors.length){console.error(`Errors (${errors.length}):`);errors.forEach(x=>console.error('  ✖ '+x));process.exit(1)}console.log('Result: PASS — no blocking regression found.');

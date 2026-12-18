@@ -34,5 +34,14 @@
     "skills": 4,
     "quick_questions": 4,
     "full_questions": 16
+  },
+  "videoLibrary": {
+    "version": 1,
+    "date": "2026-12-18",
+    "transcriptVerified": 11,
+    "languages": [
+      "FR",
+      "EN"
+    ]
   }
 }

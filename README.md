@@ -216,3 +216,7 @@ Prefer removing obsolete compatibility code over stacking another hotfix on top 
 This is an original educational resource. It is **not affiliated with ETS Global**. TOEIC and ETS are registered trademarks of ETS.
 
 © Eglantine Lecomte. Original teaching resources and site created by Eglantine Lecomte, with the assistance of ChatGPT.
+
+### Complément de la release 34 — Vidéothèque TOEIC
+
+La vidéothèque référence 11 vidéos TOEIC gratuites en français et anglais. Les segments sont indexés après consultation des transcriptions publiques. Les icônes apparaissent uniquement sur les notions et activités correspondantes, et les liens ouvrent directement le minutage utile sur YouTube. Recherche et filtre de langue dans Ressources. Le catalogue est évolutif. Aucun lecteur vidéo intégré ni copie des transcriptions.
