@@ -36,13 +36,13 @@
     "full_questions": 16
   },
   "videoLibrary": {
-    "version": 2,
+    "version": 3,
     "date": "2026-12-18",
-    "transcriptVerified": 23,
+    "transcriptVerified": 36,
     "languages": [
       "FR",
       "EN"
     ],
-    "clips": 196
+    "clips": 281
   }
 }
