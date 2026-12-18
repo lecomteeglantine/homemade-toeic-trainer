@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Homemade TOEIC Trainer — Progress Core contract QA v32. */
+/* Homemade TOEIC Trainer — Progress Core contract QA v33. */
 import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
@@ -27,7 +27,7 @@ const is=(v,m)=>{if(!v)throw new Error(m)};
 
 // Untouched baseline.
 clear();
-let s=P.summary();eq(s.started,0,'empty started');eq(s.completed,0,'empty completed');eq(s.activities.length,13,'activity adapter count');
+let s=P.summary();eq(s.started,0,'empty started');eq(s.completed,0,'empty completed');eq(s.activities.length,14,'activity adapter count');
 
 // Exact resume state: a partially completed diagnostic is in progress, not completed.
 put('ht_toeic_diagnostic_v3',{version:3,attempt:{index:7,completed:false},lastResult:null,history:[]});
@@ -48,16 +48,17 @@ put('phrasalVerbCity_v2',{completed:{d1:true,d2:true,d3:true,d4:true,d5:true,d6:
 put('modalGalaxyExplorer_v2',{completedPlanets:['ability','obligation','prohibition','advice','permission','possibility','deduction','pastmodals'],lifetimeAnswered:96,lifetimeCorrect:80,bestJourneyScore:710,active:null});
 put('toeicSentenceBuilder_v1',{best:6,solved:15});
 put('htt_pron',{pairs:{c:3,t:4},stress:{c:2,t:4}});
+put('toeicPart7Lab_v1',{version:1,completed:{S1:true,S2:true,S3:true,D1:true,D2:true,D3:true,T1:true,T2:true,T3:true},stats:{detail:{ok:8,n:10},inference:{ok:6,n:8},'cross-document':{ok:11,n:12}},session:null,errors:{}});
 storage.setItem('ht_accent','en-GB');storage.setItem('htoeic_speed_v1','0.9');
 s=P.summary();
-for(const id of ['diagnostic','corporate','kingdom','survival','zombie','detective','escape','grammar','phrasal','modal'])eq(by(id).status,'complete',`${id} completed`);
+for(const id of ['diagnostic','corporate','kingdom','survival','zombie','detective','escape','grammar','phrasal','modal','part7'])eq(by(id).status,'complete',`${id} completed`);
 for(const id of ['training','sentences','pronunciation'])eq(by(id).status,'in_progress',`${id} ongoing`);
 eq(by('pronunciation').done,8,'pronunciation c/t schema');
-eq(s.completed,10,'completed module count');eq(s.started,13,'started module count');
+eq(s.completed,11,'completed module count');eq(s.started,14,'started module count');
 
 // Snapshot is a whitelist, not the whole GitHub Pages origin.
 storage.setItem('foreign-site-secret','leave-me-alone');
-const snap=P.snapshot();is(!Object.prototype.hasOwnProperty.call(snap,'foreign-site-secret'),'snapshot leaked an unrelated localStorage key');is(Object.prototype.hasOwnProperty.call(snap,'modalGalaxyExplorer_v2'),'snapshot omitted TOEIC state');
+const snap=P.snapshot();is(!Object.prototype.hasOwnProperty.call(snap,'foreign-site-secret'),'snapshot leaked an unrelated localStorage key');is(Object.prototype.hasOwnProperty.call(snap,'modalGalaxyExplorer_v2'),'snapshot omitted TOEIC state');is(Object.prototype.hasOwnProperty.call(snap,'toeicPart7Lab_v1'),'snapshot omitted Part 7 state');
 
 // Reset clears every known progress key while preserving user-facing settings and other sites.
 P.reset({preserveSettings:true});
@@ -77,4 +78,4 @@ P.reset({preserveSettings:true});is(notifications>=1,'progress subscribers were 
 P.record('diagnostic',{status:'complete',done:24,total:24});
 eq(P.events().length,1,'event recording');is(P.events()[0].activity==='diagnostic','event activity');
 for(let i=0;i<100;i++)P.record('training',{i});is(P.events().length<=80,'event log is not bounded');
-console.log('Progress Core QA v32: PASS — 13 adapters, resume, completion, snapshot, reset and event log validated.');
+console.log('Progress Core QA v33: PASS — 14 adapters, resume, completion, snapshot, reset and event log validated.');
