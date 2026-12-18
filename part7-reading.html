@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Part 7 Reading Lab — entraînement TOEIC sur single, double et triple passages, avec scanning, inférence et croisement d'informations.">
+<meta name="theme-color" content="#4F7CFF">
+<title>Part 7 Reading Lab — Homemade TOEIC Trainer</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="ht-kit.css">
+<style>
+:root{--blue:#4f7cff;--blue2:#365ecf;--ink:#22324b;--muted:#607087;--line:#dfe5f5;--bg:#f6f8fc;--card:#fff;--green:#1f7a47;--green-bg:#edf8f1;--red:#a23f2d;--red-bg:#fff2ee;--amber:#9a6a0a;--amber-bg:#fff8df}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#f8faff,#f4f6fb);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}.wrap{max-width:1120px;margin:auto;padding:26px 18px 72px}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:200;background:#fff;padding:10px 14px;border-radius:10px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.back{color:var(--blue2);font-weight:800;text-decoration:none}.tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:#eaf0ff;color:#395ac2;padding:5px 9px;font-size:.74rem;font-weight:900;letter-spacing:.04em}.hero,.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 30px rgba(34,50,75,.07)}.hero{padding:26px}.hero h1{font-size:clamp(1.8rem,4vw,3rem);margin:.22em 0}.lead{color:var(--muted);max-width:850px}.facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.fact{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:.84rem;font-weight:750}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}.mode{appearance:none;text-align:left;background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;cursor:pointer;color:var(--ink);min-height:145px}.mode:hover{border-color:#9bb2ff;box-shadow:0 8px 22px rgba(79,124,255,.1)}.mode strong{display:block;font-size:1.05rem;margin:.5rem 0}.mode span{color:var(--muted);font-size:.86rem}.mode .ico{font-size:1.7rem}.dashboard{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.card{padding:20px}.card h2,.card h3{margin-top:0}.progline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 0}.bar{height:9px;background:#edf0f7;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);width:0}.skills{display:grid;gap:8px}.skillrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;font-size:.85rem;padding:6px 0;border-top:1px solid var(--line)}.btn{border:0;border-radius:13px;background:var(--blue);color:#fff;font:inherit;font-weight:850;padding:11px 15px;cursor:pointer}.btn:hover{background:var(--blue2)}.btn.ghost{background:#fff;color:var(--blue2);border:1px solid #b9c8fb}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.run-head{position:sticky;top:0;z-index:20;background:rgba(246,248,252,.96);backdrop-filter:blur(8px);padding:10px 0}.runbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.runbar .spacer{flex:1}.counter{font-weight:900}.timer{font-variant-numeric:tabular-nums;color:var(--muted)}.track{height:8px;background:#e6eaf3;border-radius:999px;overflow:hidden;flex-basis:100%}.track i{display:block;height:100%;background:linear-gradient(90deg,#4f7cff,#70a6ff);width:0}.pack-intro{margin:16px 0 12px}.pack-intro h2{margin:.25rem 0}.docs{display:grid;gap:12px}.docs.double{grid-template-columns:repeat(2,minmax(0,1fr))}.docs.triple{grid-template-columns:repeat(3,minmax(0,1fr))}.doc{background:#fff;border:1px solid #cfd7e6;border-radius:16px;padding:17px;box-shadow:0 8px 22px rgba(34,50,75,.06);overflow:auto}.doc-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;font-weight:900;color:#6b5ba7;margin-bottom:8px}.doc p{margin:.55em 0}.doc table{width:100%;border-collapse:collapse;font-size:.88rem}.doc th,.doc td{border:1px solid #dfe4ee;padding:6px 8px;text-align:left;vertical-align:top}.doc th{background:#f4f6fa}.mail-head,.notice-head{background:#f3f6fc;border-radius:10px;padding:9px 10px;margin-bottom:10px}.notice-head{font-weight:900;letter-spacing:.03em}.small{font-size:.82rem;color:var(--muted)}.question{margin-top:14px}.qmeta{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}.pill{border-radius:999px;padding:4px 8px;background:#eef2ff;color:#425ab4;font-size:.72rem;font-weight:850}.qtext{font-size:1.12rem;font-weight:850;margin:8px 0 14px}.opts{display:grid;gap:9px}.opt{width:100%;text-align:left;border:1px solid #cfd7e6;border-radius:13px;background:#fff;color:var(--ink);padding:11px 13px;font:inherit;cursor:pointer;display:flex;gap:10px;align-items:flex-start}.opt:hover:not(:disabled){border-color:#8fa9ff;background:#f8faff}.opt .key{flex:0 0 27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#edf1fa;font-weight:900}.opt.correct{border-color:#67a77f;background:var(--green-bg)}.opt.wrong{border-color:#d58b7a;background:var(--red-bg)}.opt:disabled{cursor:default}.feedback{margin-top:12px;border-radius:14px;padding:14px;display:none}.feedback.show{display:block}.feedback.good{background:var(--green-bg);border:1px solid #acd1b8}.feedback.bad{background:var(--red-bg);border:1px solid #ecc0b6}.feedback h3{margin:0 0 5px}.why-others{margin-top:10px;padding-top:10px;border-top:1px solid rgba(0,0,0,.1)}.why-others ul{margin:.4em 0;padding-left:1.2em}.result-hero{text-align:center}.scorebig{font-size:clamp(2.4rem,8vw,5rem);font-weight:950;color:var(--blue2);line-height:1}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.pack-result{border-top:1px solid var(--line);padding:8px 0;display:flex;justify-content:space-between;gap:10px}.review{margin-top:15px}.review details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}.notice{background:var(--amber-bg);border:1px solid #ead48b;color:#654c0a;border-radius:13px;padding:11px 13px;margin-top:12px}.hidden{display:none!important}:focus-visible{outline:3px solid #4f7cff;outline-offset:3px}@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.docs.triple{grid-template-columns:1fr}.dashboard,.result-grid{grid-template-columns:1fr}}@media(max-width:650px){.wrap{padding:18px 10px 58px}.hero,.card{border-radius:16px;padding:16px}.grid{grid-template-columns:1fr}.docs.double{grid-template-columns:1fr}.runbar .btn.ghost{font-size:.78rem;padding:8px 10px}.doc{padding:13px}.qtext{font-size:1rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<script src="part7-bank.js"></script>
+<script src="progress-core.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<main class="wrap" id="main">
+<div class="top"><a class="back" href="index.html">← Retour au TOEIC Trainer</a><span class="tag">Reading · Part 7</span></div>
+
+<section id="menu">
+  <article class="hero">
+    <span class="tag">Part 7 Reading Lab</span>
+    <h1>Lire vite, mais surtout croiser les bonnes informations.</h1>
+    <p class="lead">Entraînement ciblé sur de vrais formats de documents professionnels. Chaque session complète mélange un <strong>single passage</strong>, un <strong>double passage</strong> et un <strong>triple passage</strong>. Les textes et questions sont originaux.</p>
+    <div class="facts"><span class="fact">9 dossiers</span><span class="fact">36 questions</span><span class="fact">12 questions / session mixte</span><span class="fact">Corrections de chaque distracteur</span></div>
+    <div class="notice">Le vrai TOEIC L&amp;R comporte <strong>54 questions de Part 7</strong> : 29 sur single passages et 25 sur multiple passages. Ici, on travaille la compétence par sessions courtes, pas avec un faux test complet.</div>
+  </article>
+  <div class="grid">
+    <button class="mode" data-mode="mixed" type="button"><div class="ico">🧩</div><strong>Session mixte</strong><span>1 single + 1 double + 1 triple · 12 questions</span></button>
+    <button class="mode" data-mode="single" type="button"><div class="ico">📄</div><strong>Single passage</strong><span>Un document · 4 questions</span></button>
+    <button class="mode" data-mode="double" type="button"><div class="ico">📑</div><strong>Double passage</strong><span>Deux documents à relier · 4 questions</span></button>
+    <button class="mode" data-mode="triple" type="button"><div class="ico">🗂️</div><strong>Triple passage</strong><span>Trois documents · 4 questions</span></button>
+  </div>
+  <section class="dashboard">
+    <article class="card"><h2>Progression</h2><div class="progline"><span>Dossiers travaillés</span><strong id="packProgress">0 / 9</strong></div><div class="bar" role="progressbar" aria-label="Dossiers Part 7 travaillés" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" id="packBar"><i></i></div><div class="progline"><span>Questions répondues</span><strong id="answeredTotal">0</strong></div><div class="progline"><span>Réussite globale</span><strong id="accuracyTotal">—</strong></div><div class="actions"><button class="btn ghost" id="resumeBtn" type="button" disabled>Reprendre la session</button><button class="btn ghost" id="resetBtn" type="button">Réinitialiser Part 7</button></div></article>
+    <article class="card"><h2>Compétences</h2><div class="skills" id="skillStats"></div></article>
+  </section>
+</section>
+
+<section id="run" class="hidden">
+  <div class="run-head"><div class="runbar"><strong class="counter" id="counter"></strong><span class="timer" id="timer">00:00</span><span class="spacer"></span><button class="btn ghost" id="pauseBtn" type="button">Enregistrer et quitter</button><div class="track" role="progressbar" aria-label="Progression de la session" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="runProgress"><i></i></div></div></div>
+  <article class="pack-intro"><span class="tag" id="levelTag"></span><h2 id="packTitle"></h2><p class="small" id="packKind"></p></article>
+  <div class="docs" id="docs"></div>
+  <article class="card question" id="questionCard" tabindex="-1">
+    <div class="qmeta"><span class="pill" id="skillPill"></span><span class="pill" id="packQuestion"></span></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="opts" id="opts" role="radiogroup" aria-labelledby="qtext"></div>
+    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+    <div class="actions"><button class="btn" id="nextBtn" type="button" disabled>Question suivante</button></div>
+  </article>
+</section>
+
+<section id="result" class="hidden"></section>
+<div id="live" class="hidden" aria-live="polite"></div>
+</main>
+<footer class="wrap small" style="padding-top:0">Homemade TOEIC Trainer · Ressource pédagogique originale créée par Eglantine Lecomte, avec l'assistance de ChatGPT. Site indépendant, non affilié à ETS Global.</footer>
+<script>
+"use strict";
+const BANK=window.HTPart7Bank||{packs:[],skills:[]};
+const KEY="toeicPart7Lab_v1",VERSION=1;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const labels={detail:"Détail",purpose:"Intention / but",inference:"Inférence",vocab:"Vocabulaire en contexte",reference:"Référence",insertion:"Insertion de phrase","cross-document":"Croisement de documents"};
+function blank(){return{version:VERSION,completed:{},lastByLevel:{},stats:{},history:[],session:null,errors:{}}}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||"null");return x&&x.version===VERSION?Object.assign(blank(),x):blank()}catch(e){return blank()}}
+let state=load(),clock=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function announce(t){$("#live").textContent=t}
+function show(id){["menu","run","result"].forEach(x=>$("#"+x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function packs(level){return BANK.packs.filter(p=>p.level===level)}
+function choose(level){const pool=packs(level),last=state.lastByLevel[level],usable=pool.filter(p=>p.id!==last);return (usable.length?usable:pool)[Math.floor(Math.random()*(usable.length?usable:pool).length)]}
+function preparedPack(pack){
+  const targets=shuffle([0,1,2,3]);
+  const questions=pack.questions.map((q,qi)=>{
+    const correctText=q.opts[q.a],items=q.opts.map((text,i)=>({text,old:i})).filter(x=>x.old!==q.a),target=targets[qi%4];
+    const rest=shuffle(items);rest.splice(target,0,{text:correctText,old:q.a});
+    const dx={};rest.forEach((x,newI)=>{if(q.dx&&q.dx[x.old])dx[newI]=q.dx[x.old]});
+    return{id:q.id,skill:q.skill,q:q.q,opts:rest.map(x=>x.text),a:target,why:q.why,dx};
+  });
+  return{id:pack.id,level:pack.level,title:pack.title,kind:pack.kind,docs:pack.docs,questions};
+}
+function makeSession(mode){
+  let selected=mode==="mixed"?[choose("single"),choose("double"),choose("triple")]:[choose(mode)];
+  selected.forEach(p=>state.lastByLevel[p.level]=p.id);
+  return{mode,startedAt:Date.now(),elapsed:0,packIndex:0,qIndex:0,packs:selected.map(preparedPack),answers:[],answeredCurrent:false,selected:null};
+}
+function current(){const s=state.session,p=s&&s.packs[s.packIndex],q=p&&p.questions[s.qIndex];return{s,p,q}}
+function start(mode){state.session=makeSession(mode);save();runClock();render()}
+function runClock(){clearInterval(clock);if(!state.session)return;const base=state.session.elapsed||0,start=Date.now();clock=setInterval(()=>{if(!state.session)return;state.session.elapsed=base+(Date.now()-start);$("#timer").textContent=fmt(state.session.elapsed)},1000)}
+function stopClock(){if(state.session){const txt=$("#timer")?.textContent;if(txt){const a=txt.split(":").map(Number);state.session.elapsed=(a[0]*60+a[1])*1000}}clearInterval(clock);clock=null}
+function fmt(ms){const s=Math.floor(ms/1000),m=Math.floor(s/60);return String(m).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function totalQuestions(){return state.session?state.session.packs.reduce((n,p)=>n+p.questions.length,0):0}
+function absoluteIndex(){if(!state.session)return 0;let n=0;for(let i=0;i<state.session.packIndex;i++)n+=state.session.packs[i].questions.length;return n+state.session.qIndex}
+function render(){
+  const {s,p,q}=current();if(!s||!p||!q){finish();return}show("run");
+  const abs=absoluteIndex(),total=totalQuestions(),pct=Math.round(abs/total*100);
+  $("#counter").textContent=`Question ${abs+1} / ${total}`;$("#timer").textContent=fmt(s.elapsed||0);$("#runProgress").setAttribute("aria-valuenow",String(pct));$("#runProgress i").style.width=pct+"%";
+  $("#levelTag").textContent=p.level==="single"?"Single passage":p.level==="double"?"Double passage":"Triple passage";$("#packTitle").textContent=p.title;$("#packKind").textContent=p.kind;
+  const docs=$("#docs");docs.className="docs "+p.level;docs.innerHTML=p.docs.map(d=>'<article class="doc"><div class="doc-label">'+esc(d.label)+'</div>'+d.html+'</article>').join("");
+  $("#skillPill").textContent=labels[q.skill]||q.skill;$("#packQuestion").textContent=`Dossier ${s.packIndex+1} · question ${s.qIndex+1}/${p.questions.length}`;$("#qtext").textContent=q.q;
+  const opts=$("#opts");opts.innerHTML="";q.opts.forEach((o,i)=>{const b=document.createElement("button");b.type="button";b.className="opt";b.dataset.i=i;b.setAttribute("role","radio");b.setAttribute("aria-checked",s.selected===i?"true":"false");b.innerHTML='<span class="key">'+String.fromCharCode(65+i)+'</span><span>'+esc(o)+'</span>';b.disabled=s.answeredCurrent;b.onclick=()=>select(i);opts.appendChild(b)});
+  const fb=$("#feedback");fb.className="feedback";fb.innerHTML="";$("#nextBtn").disabled=!s.answeredCurrent;$("#nextBtn").textContent=abs===total-1?"Voir mon bilan":(s.qIndex===p.questions.length-1?"Dossier suivant":"Question suivante");
+  if(s.answeredCurrent)paintFeedback();
+  $("#questionCard").focus();announce(`Question ${abs+1} sur ${total}. ${labels[q.skill]||q.skill}.`);
+}
+function select(i){const {s,q}=current();if(!s||s.answeredCurrent)return;s.selected=i;s.answeredCurrent=true;const ok=i===q.a;s.answers.push({pack:s.packs[s.packIndex].id,id:q.id,skill:q.skill,selected:i,correct:q.a,ok});const st=state.stats[q.skill]||{ok:0,n:0};st.n++;if(ok)st.ok++;state.stats[q.skill]=st;if(ok)delete state.errors[q.id];else state.errors[q.id]=(state.errors[q.id]||0)+1;save();paintFeedback();$("#nextBtn").disabled=false;announce(ok?"Bonne réponse.":"Réponse incorrecte.")}
+function paintFeedback(){const {s,q}=current(),sel=s.selected,ok=sel===q.a;$$(".opt").forEach((b,i)=>{b.disabled=true;b.classList.toggle("correct",i===q.a);b.classList.toggle("wrong",i===sel&&!ok);b.setAttribute("aria-checked",i===sel?"true":"false")});const fb=$("#feedback");const wrong=Object.entries(q.dx||{}).filter(([i])=>Number(i)!==q.a).map(([i,t])=>'<li><b>'+String.fromCharCode(65+Number(i))+'</b> — '+esc(t)+'</li>').join("");fb.className="feedback show "+(ok?"good":"bad");fb.innerHTML='<h3>'+(ok?"✓ Bien vu":"✗ À revoir")+'</h3><p><strong>Bonne réponse : '+String.fromCharCode(65+q.a)+'.</strong> '+esc(q.why)+'</p>'+(!ok&&q.dx&&q.dx[sel]?'<p><strong>Pourquoi ton choix ne convient pas :</strong> '+esc(q.dx[sel])+'</p>':'')+(wrong?'<div class="why-others"><strong>Les autres distracteurs :</strong><ul>'+wrong+'</ul></div>':'')}
+function next(){const {s,p}=current();if(!s||!s.answeredCurrent)return;s.answeredCurrent=false;s.selected=null;if(s.qIndex<p.questions.length-1){s.qIndex++}else{state.completed[p.id]=true;s.packIndex++;s.qIndex=0}save();if(s.packIndex>=s.packs.length)finish();else render()}
+function finish(){if(!state.session){show("menu");refreshMenu();return}stopClock();const s=state.session,ans=s.answers.slice(),ok=ans.filter(a=>a.ok).length,total=ans.length;const packRows=s.packs.map(p=>{const pa=ans.filter(a=>a.pack===p.id);return{id:p.id,title:p.title,level:p.level,ok:pa.filter(a=>a.ok).length,n:pa.length}});const skills={};ans.forEach(a=>{skills[a.skill]=skills[a.skill]||{ok:0,n:0};skills[a.skill].n++;if(a.ok)skills[a.skill].ok++});const result={when:new Date().toISOString(),mode:s.mode,ok,n:total,elapsed:s.elapsed||0,packs:packRows,skills};state.history=(state.history||[]).concat([result]).slice(-12);state.session=null;save();renderResult(result)}
+function renderResult(r){show("result");const pct=r.n?Math.round(r.ok/r.n*100):0;const packHtml=r.packs.map(p=>'<div class="pack-result"><span>'+esc(p.title)+'</span><strong>'+p.ok+'/'+p.n+'</strong></div>').join("");const skillHtml=Object.entries(r.skills).map(([k,v])=>'<div class="skillrow"><span>'+esc(labels[k]||k)+'</span><strong>'+v.ok+'/'+v.n+'</strong></div>').join("");$("#result").innerHTML='<article class="hero result-hero"><span class="tag">Bilan Part 7</span><h1>Session terminée</h1><div class="scorebig">'+r.ok+' / '+r.n+'</div><p>'+pct+'% · '+fmt(r.elapsed)+'</p><div class="actions" style="justify-content:center"><button class="btn" id="againBtn" type="button">Nouvelle session mixte</button><button class="btn ghost" id="menuBtn" type="button">Retour au menu</button></div></article><div class="result-grid"><article class="card"><h2>Par dossier</h2>'+packHtml+'</article><article class="card"><h2>Par compétence</h2><div class="skills">'+skillHtml+'</div></article></div>';$("#againBtn").onclick=()=>start("mixed");$("#menuBtn").onclick=()=>{show("menu");refreshMenu()};refreshProgressCore()}
+function refreshProgressCore(){try{if(window.HTProgress){HTProgress.record("part7",{status:Object.keys(state.completed).length>=9?"complete":"in_progress",done:Object.keys(state.completed).length,total:9})}}catch(e){}}
+function refreshMenu(){const done=Object.keys(state.completed||{}).length,all=Object.values(state.stats||{}).reduce((a,v)=>{a.n+=v.n||0;a.ok+=v.ok||0;return a},{ok:0,n:0});$("#packProgress").textContent=done+" / 9";$("#packBar").setAttribute("aria-valuenow",String(done));$("#packBar i").style.width=Math.round(done/9*100)+"%";$("#answeredTotal").textContent=all.n;$("#accuracyTotal").textContent=all.n?Math.round(all.ok/all.n*100)+"%":"—";$("#resumeBtn").disabled=!state.session;$("#skillStats").innerHTML=BANK.skills.map(k=>{const v=state.stats[k]||{ok:0,n:0},pct=v.n?Math.round(v.ok/v.n*100):null;return '<div class="skillrow"><span>'+esc(labels[k]||k)+'</span><strong>'+(v.n?v.ok+'/'+v.n+' · '+pct+'%':'—')+'</strong></div>'}).join("")}
+$$("[data-mode]").forEach(b=>b.onclick=()=>start(b.dataset.mode));$("#resumeBtn").onclick=()=>{if(state.session){runClock();render()}};$("#pauseBtn").onclick=()=>{stopClock();save();show("menu");refreshMenu();announce("Session Part 7 enregistrée.")};$("#nextBtn").onclick=next;$("#resetBtn").onclick=()=>{if(!confirm("Effacer uniquement la progression Part 7 sur cet appareil ?"))return;state=blank();save();refreshMenu();announce("Progression Part 7 effacée.")};
+document.addEventListener("keydown",e=>{if($("#run").classList.contains("hidden"))return;if(["1","2","3","4"].includes(e.key)){const b=$$(".opt")[Number(e.key)-1];if(b&&!b.disabled)b.click()}if(["a","b","c","d"].includes(e.key.toLowerCase())){const b=$$(".opt")["abcd".indexOf(e.key.toLowerCase())];if(b&&!b.disabled)b.click()}});
+window.addEventListener("beforeunload",()=>{if(state.session){stopClock();save()}});
+refreshMenu();if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
