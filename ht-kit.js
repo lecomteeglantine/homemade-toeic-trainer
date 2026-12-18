@@ -59,14 +59,56 @@
 
   /* ---------- Strategies ---------- */
   HT.STRATEGIES=[
-    {part:"Partie 1",titre:"Photographies",strat:"Décris l'ACTION visible, pas ce que tu imagines. Élimine toute phrase dont l'action est fausse, même si un mot est correct.",repere:"le verbe (souvent en -ing) et qui fait quoi.",astuce:"Méfie-toi des mots proches : office / officer, copy / coffee."},
-    {part:"Partie 2",titre:"Question / Réponse",strat:"Repère le mot interrogatif dès le début : il commande la réponse logique.",repere:"where → lieu · when → temps · who → personne · why → raison · how → manière.",astuce:"Une réponse qui répète un mot entendu est souvent un piège."},
-    {part:"Partie 3",titre:"Conversations",strat:"Lis les 3 questions AVANT d'écouter : tu sais quoi guetter.",repere:"qui parle ? où ? que veut / propose la personne ?",astuce:"Les réponses suivent en général l'ordre des questions."},
-    {part:"Partie 4",titre:"Exposés & annonces",strat:"Une seule voix : identifie d'abord le type (annonce, message vocal, météo, pub).",repere:"le but du message, le public visé, l'action demandée.",astuce:"L'information est souvent reformulée."},
-    {part:"Partie 5",titre:"Phrases à compléter",strat:"Regarde d'abord la FORME attendue (grammaire) avant le sens.",repere:"la place du mot manquant : nom, verbe, adjectif, adverbe ?",astuce:"Les 4 options testent souvent la même racine."},
-    {part:"Partie 6",titre:"Textes à compléter",strat:"Lis tout le court texte : c'est la cohérence d'ensemble qui guide le choix.",repere:"connecteurs, temps des verbes, et la phrase entière à insérer.",astuce:"La phrase à insérer doit suivre logiquement ce qui précède."},
-    {part:"Partie 7",titre:"Compréhension de textes",strat:"Scanne les mots-clés de la question, puis retrouve-les dans le texte.",repere:"dates, noms propres, chiffres, mots-clés.",astuce:"Textes multiples = croise les documents et surveille le temps."}
-  ];
+  {
+    "part": "Partie 1",
+    "titre": "Photographies",
+    "strat": "Observe les personnes, objets et positions avant l’écoute. Pour chaque proposition, vérifie sujet, action et lieu. Élimine dès qu’un détail contredit la photo.",
+    "repere": "Présent en -ing, passif (is being loaded), état (is parked), prépositions.",
+    "astuce": "A truck is being loaded implique un chargement en cours ; a truck is parked décrit un état. Un mot entendu qui correspond à un objet ne suffit pas."
+  },
+  {
+    "part": "Partie 2",
+    "titre": "Question / Réponse",
+    "strat": "Identifie le type de question dès les premiers mots. Écoute aussi les auxiliaires et la négation. Choisis une réponse pragmatiquement logique, même indirecte.",
+    "repere": "Who, where, when, why, how long, how often ; questions fermées et demandes.",
+    "astuce": "When will the shipment arrive? — The supplier hasn’t confirmed yet. Cette réponse indirecte est cohérente ; une répétition de shipment ne garantit rien."
+  },
+  {
+    "part": "Partie 3",
+    "titre": "Conversations",
+    "strat": "Si le temps le permet, lis les trois questions avant l’écoute. Identifie la situation, puis le problème et la décision. Suis les changements de locuteur.",
+    "repere": "Paraphrases, intentions, prochaines actions, informations à croiser avec un graphique.",
+    "astuce": "We’re running low on paper = We need more supplies. Ne cherche pas uniquement les mots exacts de la question."
+  },
+  {
+    "part": "Partie 4",
+    "titre": "Exposés & annonces",
+    "strat": "Anticipe les questions, puis identifie le genre du message et son objectif. Repère les transitions et la consigne finale.",
+    "repere": "Public visé, raison du message, horaires, changements, action demandée.",
+    "astuce": "Due to maintenance, the entrance will be closed = l’accès est temporairement indisponible. Pour un graphique, vérifie l’étiquette et l’unité."
+  },
+  {
+    "part": "Partie 5",
+    "titre": "Phrases à compléter",
+    "strat": "Identifie la catégorie grammaticale attendue, puis vérifie la syntaxe et le sens. Si les options sont de même catégorie, privilégie le contexte et les collocations.",
+    "repere": "Sujet-verbe, temps, déterminants, suffixes, prépositions, connecteurs.",
+    "astuce": "The report was completed ___ (success/successful/successfully/succeed) : successfully modifie completed. Évite de consacrer trop de temps à un seul item."
+  },
+  {
+    "part": "Partie 6",
+    "titre": "Textes à compléter",
+    "strat": "Identifie le genre du document et son objectif. Lis autour de chaque blanc ; élargis au paragraphe entier pour les connecteurs et phrases à insérer.",
+    "repere": "Chronologie, pronoms référents, relations logiques, registre.",
+    "astuce": "However marque un contraste ; therefore une conséquence. Pour une phrase à insérer, vérifie à la fois ce qui précède et ce qui suit."
+  },
+  {
+    "part": "Partie 7",
+    "titre": "Compréhension de textes",
+    "strat": "Lis la question, repère les indices, puis vérifie la preuve dans le texte. Pour une question globale, lis aussi le début et la fin. Dans les dossiers multiples, croise les documents.",
+    "repere": "Paraphrases, dates, conditions, destinataires, inférences justifiées.",
+    "astuce": "Une confirmation de commande et un courriel de modification peuvent donner deux dates différentes : retiens celle qui répond à la question. Garde du temps pour les derniers dossiers."
+  }
+];
   HT.renderStrategies=function(container){if(!container)return;container.innerHTML="";var grid=el("div",{class:"ht-strat-grid"});HT.STRATEGIES.forEach(function(s){grid.appendChild(el("article",{class:"ht-card"},[el("div",{class:"ht-card-tag",text:s.part}),el("h3",{class:"ht-card-title",text:s.titre}),el("p",{class:"ht-line"},[el("strong",{text:"Stratégie : "}),document.createTextNode(s.strat)]),el("p",{class:"ht-line"},[el("strong",{text:"À repérer : "}),document.createTextNode(s.repere)]),el("p",{class:"ht-line ht-tip"},[el("strong",{text:"💡 Astuce : "}),document.createTextNode(s.astuce)])]));});container.appendChild(grid);};
 
   /* ---------- Gamification ---------- */
