@@ -201,6 +201,7 @@ function scan(){catalog();
  const accent=document.getElementById("segAccent");
  if(accent&&!document.getElementById("ht-video-accents")){const b=button("Les quatre accents du TOEIC",["accents"]);if(b){b.id="ht-video-accents";accent.after(b)}}
  const file=location.pathname.split("/").pop();
+ if(file==="phrasal-verb-city.html"){const d=document.getElementById("phrasal-grammar");if(d)decorate(d.querySelector("summary"),["phrasal"],"Types et sens des phrasal verbs")}
  if(file==="modal-galaxy-explorer.html"){const d=document.getElementById("modal-permission");if(d)decorate(d.querySelector("summary"),["modal-request"],"Demandes polies et permission")}
  if(file==="grammar-time-machine.html"){for(const [id,keys,topic] of [["past-perfect",["past-perfect"],"Past perfect"],["present-tenses",["present"],"Present continuous"]]){const d=document.getElementById(id);if(d)decorate(d.querySelector("summary"),keys,topic)}}
  if(file==="prononciation-ecoute.html"){const h=document.querySelector("#panel h2");if(h){const topic=safeTitle(h.textContent);const keys=titleMap.get(norm(topic));if(keys)decorate(h,keys,topic)}}
