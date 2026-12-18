@@ -201,6 +201,7 @@ function scan(){catalog();
  const accent=document.getElementById("segAccent");
  if(accent&&!document.getElementById("ht-video-accents")){const b=button("Les quatre accents du TOEIC",["accents"]);if(b){b.id="ht-video-accents";accent.after(b)}}
  const file=location.pathname.split("/").pop();
+ if(file==="constructeur-de-phrases.html"){for(const [id,key,topic] of [["sentence-connectors","connectors","Connecteurs de contraste"],["sentence-passive","passive","Passif : exemple TOEIC en description de photo"]]){const d=document.getElementById(id);if(d)decorate(d.querySelector("summary"),[key],topic)}}
  if(file==="zombie-prepositions-survival.html"){for(const [id,key,topic] of [["prep-time","prepositions-time","Prépositions de temps"],["prep-place","prepositions-place","Prépositions de lieu"],["prep-work","prepositions-work","Collocations professionnelles"]]){const d=document.getElementById(id);if(d)decorate(d.querySelector("summary"),[key],topic)}}
  if(file==="phrasal-verb-city.html"){const d=document.getElementById("phrasal-grammar");if(d)decorate(d.querySelector("summary"),["phrasal"],"Types et sens des phrasal verbs")}
  if(file==="modal-galaxy-explorer.html"){const d=document.getElementById("modal-permission");if(d)decorate(d.querySelector("summary"),["modal-request"],"Demandes polies et permission")}
