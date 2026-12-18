@@ -6,7 +6,7 @@ Live site: `https://lecomteeglantine.github.io/homemade-toeic-trainer/`
 
 ## Current release
 
-**Release 33 — 18 December 2026**
+**Release 34 — 18 December 2026**
 
 The trainer is local-first: learner progress is stored in the browser. No learner progress is sent to a server.
 
@@ -17,6 +17,7 @@ The short diagnostic reports raw performance (`/24`, Listening `/12`, Reading `/
 - `index.html` — main single-page trainer interface.
 - `diagnostic-toeic.html` — runner for the 24-question Listening & Reading mini-diagnostic.
 - `diagnostic-bank.js` — canonical A/B/C diagnostic bank (3 × 24 questions).
+- `part6-text.html` / `part6-bank.js` / `part6-lab.js` — dedicated Part 6 Text Completion Lab: 12 original texts, 48 questions.
 - `part7-reading.html` / `part7-bank.js` — dedicated Part 7 Reading Lab with 9 original document packs and 36 questions.
 - `audio/diag-*.mp3` — 24 fixed listening files; every learner hears the same recording.
 - `scripts/generate-diagnostic-audio.py` — reproducible neural-audio build script.
@@ -48,6 +49,7 @@ The repository also contains the autonomous games and tools:
 - Flashcards
 - Pronunciation & Listening
 - Part 7 Reading Lab
+- Part 6 Text Completion Lab
 
 Each autonomous module keeps its own score/state while `progress-core.js` exposes a common progress summary.
 
@@ -62,6 +64,7 @@ The unified progress contract currently recognises the keys declared in `progres
 - Sentence Builder
 - Pronunciation & Listening
 - Part 7 Reading Lab progress
+- Part 6 Text Completion Lab progress
 - audio accent and speed preferences
 
 Do **not** add or rename a progress key without updating:
@@ -105,6 +108,18 @@ The mini-diagnostic must remain clearly separate from practice.
 - No artificial conversion to /990.
 - Diagnostic results are stored locally and feed the dashboard.
 - Recommendations are pedagogical indications, not official score predictions.
+
+## Part 6 Text Completion Lab
+
+Release 34 adds genuine four-blank work documents: email, notice, memo, invitation, report, letter and policy update.
+
+- 12 original texts × 4 independently explained questions; grammar, vocabulary, connectors and sentence insertion appear in every text.
+- Quick session: 4 questions. Complete session: 16 questions across four texts, including all three difficulty bands.
+- Each text's answers are balanced A/B/C/D; display positions are reshuffled and persisted with canonical IDs, not copied document HTML.
+- Unseen texts are prioritised, immediate repeat avoided where possible, and all 12 texts can be completed.
+- Exact resume, timer, error review, session history, local reset and whitelisted backup through the `toeicPart6Lab_v1` key.
+- Progress Core includes 15 activities. Part 6 is recommended by the mini-diagnostic and dashboard when applicable.
+- Full offline core cache includes the Part 6 page, bank and runner.
 
 ## Part 7 Reading Lab
 
@@ -181,6 +196,7 @@ The QA suite guards, among other things:
 - expanded Pronunciation & Listening content
 - mobile primary-navigation contract
 - Part 7 bank structure, distractor feedback, anti-repeat selection and unified progress
+- Part 6 bank structure, four ordered blanks, four skills, answer balance, feedback and unified progress
 - Lyon 1 library helper presence
 
 ## Safe editing workflow
