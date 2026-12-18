@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 32,
-  "name": "Diagnostic Variants & Listening Hardening",
-  "date": "2026-12-17",
-  "notes": "Three equivalent mini-diagnostic variants, fixed multi-accent listening files, stronger Part 6 coverage, expanded pronunciation/listening practice and simplified mobile navigation.",
+  "release": 33,
+  "name": "Part 7 Reading Lab",
+  "date": "2026-12-18",
+  "notes": "Dedicated Part 7 training with 9 original document packs, 36 questions, single/double/triple passage sessions, distractor feedback and unified local progress.",
   "questionBankAudit": {
     "source_questions": 210,
     "linguistic_audit": 210,
@@ -17,6 +17,14 @@
     "reading_per_variant": 12,
     "fixed_audio_files": 25
   },
+  "part7": {
+    "version": 1,
+    "packs": 9,
+    "questions": 36,
+    "single_packs": 3,
+    "double_packs": 3,
+    "triple_packs": 3
+  },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v32"
+  "serviceWorkerCache": "homemade-toeic-v33"
 }
