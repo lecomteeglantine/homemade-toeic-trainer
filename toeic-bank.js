@@ -3768,6 +3768,116 @@ window.TOEIC_BANK.VOCAB = [
       "incoming consignment"
     ],
     "t": "Logistique"
+  },
+  {
+    "w": "outstanding balance",
+    "ipa": "/aʊtˈstæn.dɪŋ ˈbæl.əns/",
+    "fr": "solde restant dû",
+    "ex": "Please pay the outstanding balance by Friday.",
+    "col": [
+      "settle an outstanding balance",
+      "outstanding balance due"
+    ],
+    "t": "Finance & comptabilité"
+  },
+  {
+    "w": "waive",
+    "ipa": "/weɪv/",
+    "fr": "renoncer à percevoir (des frais)",
+    "ex": "The hotel agreed to waive the cancellation fee.",
+    "col": [
+      "waive a fee",
+      "waive a charge"
+    ],
+    "t": "Finance & comptabilité"
+  },
+  {
+    "w": "reimburse",
+    "ipa": "/ˌriː.ɪmˈbɜːs/",
+    "fr": "rembourser des dépenses",
+    "ex": "We will reimburse employees for travel expenses.",
+    "col": [
+      "reimburse expenses",
+      "reimburse someone for costs"
+    ],
+    "t": "Finance & comptabilité"
+  },
+  {
+    "w": "back order",
+    "ipa": "/ˈbæk ˌɔː.dər/",
+    "fr": "commande en attente de réapprovisionnement",
+    "ex": "The replacement part is on back order.",
+    "col": [
+      "on back order",
+      "place a back order"
+    ],
+    "t": "Logistique"
+  },
+  {
+    "w": "lead time",
+    "ipa": "/ˈliːd ˌtaɪm/",
+    "fr": "délai entre commande et livraison ou production",
+    "ex": "The supplier quoted a two-week lead time.",
+    "col": [
+      "reduce lead time",
+      "production lead time"
+    ],
+    "t": "Logistique"
+  },
+  {
+    "w": "comply",
+    "ipa": "/kəmˈplaɪ/",
+    "fr": "se conformer",
+    "ex": "All contractors must comply with safety regulations.",
+    "col": [
+      "comply with regulations",
+      "comply with requirements"
+    ],
+    "t": "Adverbes & adjectifs"
+  },
+  {
+    "w": "tentative",
+    "ipa": "/ˈten.tə.tɪv/",
+    "fr": "provisoire, non confirmé",
+    "ex": "We have set a tentative date for the meeting.",
+    "col": [
+      "tentative date",
+      "tentative agreement"
+    ],
+    "t": "Bureau & réunions"
+  },
+  {
+    "w": "eventually",
+    "ipa": "/ɪˈven.tʃu.ə.li/",
+    "fr": "finalement, à terme (et non éventuellement)",
+    "ex": "The supplier eventually delivered the missing items.",
+    "col": [
+      "eventually arrive",
+      "eventually agree"
+    ],
+    "t": "Adverbes & adjectifs"
+  },
+  {
+    "w": "actually",
+    "ipa": "/ˈæk.tʃu.ə.li/",
+    "fr": "en fait (et non actuellement)",
+    "ex": "The invoice is actually due next week.",
+    "col": [
+      "actually need",
+      "actually cost"
+    ],
+    "t": "Adverbes & adjectifs"
+  },
+  {
+    "w": "comprehensive",
+    "ipa": "/ˌkɒm.prɪˈhen.sɪv/",
+    "fr": "complet, exhaustif (et non compréhensif)",
+    "ex": "The auditor prepared a comprehensive report.",
+    "col": [
+      "comprehensive review",
+      "comprehensive report"
+    ],
+    "t": "Adverbes & adjectifs"
   }
 ];
 window.TOEIC_BANK.QUESTIONS = [
