@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 33,
-  "name": "Part 7 Reading Lab",
+  "release": 34,
+  "name": "Part 6 Text Completion Lab",
   "date": "2026-12-18",
-  "notes": "Dedicated Part 7 training with 9 original document packs, 36 questions, single/double/triple passage sessions, distractor feedback and unified local progress.",
+  "notes": "Dedicated Part 6 training with 12 original text packs and 48 questions, 4/16-question practice sessions, full distractor feedback, exact resume, local progress and offline integration.",
   "questionBankAudit": {
     "source_questions": 210,
     "linguistic_audit": 210,
@@ -26,5 +26,13 @@
     "triple_packs": 3
   },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v33"
+  "serviceWorkerCache": "homemade-toeic-v34",
+  "part6": {
+    "version": 1,
+    "packs": 12,
+    "questions": 48,
+    "skills": 4,
+    "quick_questions": 4,
+    "full_questions": 16
+  }
 }

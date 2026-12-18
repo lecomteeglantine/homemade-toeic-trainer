@@ -1,5 +1,5 @@
 /* ============================================================
-   Homemade TOEIC Trainer — Progress Core v1 (release v33)
+   Homemade TOEIC Trainer — Progress Core v1 (release v34)
    One read/write contract for all local progress. No server.
    ============================================================ */
 (function(global){
@@ -11,7 +11,7 @@
     "zombieGrammarSurvival_v2","zombieGrammarSurvival_v1","detectiveAcademy_v2","detectiveAcademy_v1",
     "toeicEscapeGame_v2","toeicEscapeGame_v1","grammarTimeMachine_v2","grammarTimeMachine_v1",
     "phrasalVerbCity_v2","phrasalVerbCity_v1","modalGalaxyExplorer_v2","modalGalaxyExplorer_v1",
-    "toeicSentenceBuilder_v1","htt_pron","toeicPart7Lab_v1","ht_accent","htoeic_speed_v1",EVENT_KEY
+    "toeicSentenceBuilder_v1","htt_pron","toeicPart7Lab_v1","toeicPart6Lab_v1","ht_accent","htoeic_speed_v1",EVENT_KEY
   ];
   function uniq(a){return Array.from(new Set(a));}
   function raw(key){try{return global.localStorage?global.localStorage.getItem(key):null}catch(e){return null}}
@@ -36,7 +36,8 @@
   function sentence(){var s=obj(json("toeicSentenceBuilder_v1")),solved=n(s.solved);return act("sentences","Sentence Builder",solved>0,false,solved,null,{bestStreak:n(s.best)});}
   function pron(){var s=obj(json("htt_pron")),answered=0,correct=0;Object.keys(s).forEach(function(k){var v=s[k];if(v&&typeof v==="object"){answered+=n(v.t||v.n||v.answered);correct+=n(v.c||v.ok||v.correct)}});return act("pronunciation","Pronunciation & Listening",answered>0,false,answered,null,{correct:correct});}
   function part7(){var s=obj(json("toeicPart7Lab_v1")),done=Object.keys(obj(s.completed)).length,stats=obj(s.stats),answered=0,correct=0;Object.keys(stats).forEach(function(k){var v=obj(stats[k]);answered+=n(v.n);correct+=n(v.ok)});return act("part7","Part 7 Reading Lab",done>0||answered>0||!!s.session,done>=9,done,9,{answered:answered,correct:correct,errors:Object.keys(obj(s.errors)).length});}
-  var ADAPTERS=[rootActivity,diagnostic,corporate,kingdom,survival,zombie,detective,escape,grammar,phrasal,modal,sentence,pron,part7];
+  function part6(){var s=obj(json("toeicPart6Lab_v1")),done=Object.keys(obj(s.completed)).filter(function(k){return /^P6-(?:0[1-9]|1[0-2])$/.test(k)&&s.completed[k]===true}).length,stats=obj(s.stats),answered=0,correct=0;["grammar","vocabulary","connector","sentence"].forEach(function(k){var v=obj(stats[k]);answered+=n(v.n);correct+=Math.min(n(v.ok),n(v.n))});return act("part6","Part 6 Text Completion Lab",done>0||answered>0||!!s.session,done>=12,done,12,{answered:answered,correct:correct,errors:Object.keys(obj(s.errors)).length});}
+  var ADAPTERS=[rootActivity,diagnostic,corporate,kingdom,survival,zombie,detective,escape,grammar,phrasal,modal,sentence,pron,part7,part6];
   function activities(){return ADAPTERS.map(function(fn){try{return fn()}catch(e){return {id:"unknown",label:"Unknown",status:"untouched",done:0,total:null,error:true}}});}
   function events(){var e=json(EVENT_KEY);return Array.isArray(e)?e:[]}
   var recording=false,lastSig={},listeners=[];
@@ -51,7 +52,7 @@
     if(preserve&&global.localStorage){var root={};if(keep.a11y)root.a11y=keep.a11y;if(keep.target!=null)root.target=keep.target;if(keep.dailyGoal!=null)root.dailyGoal=keep.dailyGoal;try{global.localStorage.setItem("l1toeic.v1",JSON.stringify(root));if(keep.accent!=null)global.localStorage.setItem("ht_accent",keep.accent);if(keep.speed!=null)global.localStorage.setItem("htoeic_speed_v1",keep.speed)}catch(e){}}
     notify("reset");return true;
   }
-  function activityForKey(key){var map={"l1toeic.v1":"training","ht_toeic_diagnostic_v3":"diagnostic","CORP_MYSTERIES_V2":"corporate","HT_TOEIC_KINGDOM_V1":"kingdom","HT_SURVIVAL_ISLAND_V1":"survival","zombieGrammarSurvival_v2":"zombie","detectiveAcademy_v2":"detective","toeicEscapeGame_v2":"escape","grammarTimeMachine_v2":"grammar","phrasalVerbCity_v2":"phrasal","modalGalaxyExplorer_v2":"modal","toeicSentenceBuilder_v1":"sentences","htt_pron":"pronunciation","toeicPart7Lab_v1":"part7"};return map[key]||null}
+  function activityForKey(key){var map={"l1toeic.v1":"training","ht_toeic_diagnostic_v3":"diagnostic","CORP_MYSTERIES_V2":"corporate","HT_TOEIC_KINGDOM_V1":"kingdom","HT_SURVIVAL_ISLAND_V1":"survival","zombieGrammarSurvival_v2":"zombie","detectiveAcademy_v2":"detective","toeicEscapeGame_v2":"escape","grammarTimeMachine_v2":"grammar","phrasalVerbCity_v2":"phrasal","modalGalaxyExplorer_v2":"modal","toeicSentenceBuilder_v1":"sentences","htt_pron":"pronunciation","toeicPart7Lab_v1":"part7","toeicPart6Lab_v1":"part6"};return map[key]||null}
   function installMonitor(){if(!global.Storage||!global.Storage.prototype||global.Storage.prototype.__htProgressPatched)return false;var p=global.Storage.prototype,orig=p.setItem;try{p.setItem=function(k,v){var ret=orig.apply(this,arguments);if(!recording){var id=activityForKey(String(k));if(id){var a=activities().find(function(x){return x.id===id}),sig=a?JSON.stringify([a.status,a.done,a.total,a.score,a.best,a.answered,a.correct]):String(v).length;if(lastSig[id]!==sig){lastSig[id]=sig;record(id,{status:a&&a.status,done:a&&a.done,total:a&&a.total});notify(String(k));}}}return ret};p.__htProgressPatched=true;return true}catch(e){return false}}
   var api={VERSION:VERSION,EVENT_KEY:EVENT_KEY,keys:function(){return KEYS.slice()},readJSON:json,activities:activities,summary:summary,snapshot:snapshot,reset:reset,record:record,events:events,subscribe:subscribe,installMonitor:installMonitor};
   global.HTProgress=api;installMonitor();
