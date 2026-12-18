@@ -219,4 +219,6 @@ This is an original educational resource. It is **not affiliated with ETS Global
 
 ### Complément de la release 34 — Vidéothèque TOEIC
 
-La vidéothèque référence 11 vidéos TOEIC gratuites en français et anglais. Les segments sont indexés après consultation des transcriptions publiques. Les icônes apparaissent uniquement sur les notions et activités correspondantes, et les liens ouvrent directement le minutage utile sur YouTube. Recherche et filtre de langue dans Ressources. Le catalogue est évolutif. Aucun lecteur vidéo intégré ni copie des transcriptions.
+La vidéothèque référence 23 vidéos TOEIC gratuites (196 passages horodatés) en français et anglais. Les segments sont indexés après consultation des transcriptions publiques. Les icônes apparaissent uniquement sur les notions et activités correspondantes, et les liens ouvrent directement le minutage utile sur YouTube. Recherche et filtre de langue dans Ressources. Le catalogue est évolutif. Aucun lecteur vidéo intégré ni copie des transcriptions.
+
+Deuxième enrichissement : stratégies Listening et Part 6, grammaire ciblée, faux amis et vocabulaire professionnel. Les icônes de vocabulaire utilisent des correspondances exactes ; les thèmes renvoient uniquement aux passages pertinents.
