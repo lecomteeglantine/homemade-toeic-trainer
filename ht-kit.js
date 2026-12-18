@@ -368,7 +368,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 /* ============================================================
    v30.9 — dashboard / unified-progress coherence hotfix
    - stale "Reprendre — Diagnostic" is shown only for a real unfinished attempt
-   - dashboard exposes all 13 Progress Core activities, including Sentence Builder
+   - dashboard exposes all 14 Progress Core activities, including Sentence Builder
      and Pronunciation & Listening
    - XP widget is explicitly labelled as gamified homepage practice only
    ============================================================ */
