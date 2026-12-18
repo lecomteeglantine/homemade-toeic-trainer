@@ -3,10 +3,10 @@
   "release": 34,
   "name": "Part 6 Text Completion Lab",
   "date": "2026-12-18",
-  "notes": "Dedicated Part 6 training with 12 original text packs and 48 questions, 4/16-question practice sessions, full distractor feedback, exact resume, local progress and offline integration.",
+  "notes": "Dedicated Part 6 training with 12 original text packs and 48 questions, 4/16-question practice sessions, full distractor feedback, exact resume, local progress and offline integration. Includes expanded professional vocabulary, 12 additional Part 5 questions, pronunciation lessons and seven strategy quizzes.",
   "questionBankAudit": {
-    "source_questions": 210,
-    "linguistic_audit": 210,
+    "source_questions": 222,
+    "linguistic_audit": 222,
     "runtime_quality_layer": 31
   },
   "diagnostic": {
