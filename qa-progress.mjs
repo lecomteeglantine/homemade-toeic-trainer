@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Homemade TOEIC Trainer — Progress Core contract QA v34. */
+/* Homemade TOEIC Trainer — Progress Core contract QA v35. */
 import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
@@ -27,7 +27,7 @@ const is=(v,m)=>{if(!v)throw new Error(m)};
 
 // Untouched baseline.
 clear();
-let s=P.summary();eq(s.started,0,'empty started');eq(s.completed,0,'empty completed');eq(s.activities.length,15,'activity adapter count');
+let s=P.summary();eq(s.started,0,'empty started');eq(s.completed,0,'empty completed');eq(s.activities.length,19,'activity adapter count');
 
 // Exact resume state: a partially completed diagnostic is in progress, not completed.
 put('ht_toeic_diagnostic_v3',{version:3,attempt:{index:7,completed:false},lastResult:null,history:[]});
@@ -69,6 +69,15 @@ for(const id of ['training','sentences','pronunciation'])eq(by(id).status,'in_pr
 eq(by('pronunciation').done,8,'pronunciation c/t schema');
 eq(s.completed,12,'completed module count');eq(s.started,15,'started module count');
 
+// Listening progress counts distinct valid questions, retries and latest accuracy per Part.
+put('toeicListeningLab_v1',{version:1,items:{'P1-01':{attempts:3,lastCorrect:true},'P1-02':{attempts:1,lastCorrect:false},'P1-99':{attempts:9,lastCorrect:true},'P4-18':{attempts:1,lastCorrect:true}}});
+eq(by('listening1').done,2,'distinct listening questions');eq(by('listening1').answered,4,'listening retries');eq(by('listening1').correct,1,'last answer accuracy');eq(by('listening4').total,18,'visual questions included');eq(by('listening4').done,1,'visual answer saved');
+eq(by('listening2').status,'untouched','separate part state');
+const listeningSnapshot=P.snapshot();is(Object.prototype.hasOwnProperty.call(listeningSnapshot,'toeicListeningLab_v1'),'snapshot omitted listening state');
+put('toeicListeningLab_v1',{version:1,items:Object.fromEntries(Array.from({length:8},(_,i)=>['P1-'+String(i+1).padStart(2,'0'),{attempts:1,lastCorrect:true}]))});
+eq(by('listening1').status,'complete','all Part 1 questions attempted');
+storage.setItem('toeicListeningLab_v1',listeningSnapshot.toeicListeningLab_v1);eq(by('listening1').done,2,'restored listening state');
+
 // Snapshot is a whitelist, not the whole GitHub Pages origin.
 storage.setItem('foreign-site-secret','leave-me-alone');
 const snap=P.snapshot();is(!Object.prototype.hasOwnProperty.call(snap,'foreign-site-secret'),'snapshot leaked an unrelated localStorage key');is(Object.prototype.hasOwnProperty.call(snap,'modalGalaxyExplorer_v2'),'snapshot omitted TOEIC state');is(Object.prototype.hasOwnProperty.call(snap,'toeicPart7Lab_v1'),'snapshot omitted Part 7 state');is(Object.prototype.hasOwnProperty.call(snap,'toeicPart6Lab_v1'),'snapshot omitted Part 6 state');
@@ -91,4 +100,4 @@ P.reset({preserveSettings:true});is(notifications>=1,'progress subscribers were 
 P.record('diagnostic',{status:'complete',done:24,total:24});
 eq(P.events().length,1,'event recording');is(P.events()[0].activity==='diagnostic','event activity');
 for(let i=0;i<100;i++)P.record('training',{i});is(P.events().length<=80,'event log is not bounded');
-console.log('Progress Core QA v34: PASS — 15 adapters, resume, completion, snapshot, reset and event log validated.');
+console.log('Progress Core QA v35: PASS — 19 adapters, resume, completion, snapshot, reset and event log validated.');

@@ -244,7 +244,7 @@
 (function(){"use strict";
 const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const dayKey=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const progressKeys=["l1toeic.v1","htoeic_gamify_v1","htoeic_errors_v1","toeicDaily_v1","ht_toeic_diagnostic_v3","CORP_MYSTERIES_V2","CORP_MYSTERIES_V1","HT_TOEIC_KINGDOM_V1","HT_SURVIVAL_ISLAND_V1","zombieGrammarSurvival_v1","zombieGrammarSurvival_v2","detectiveAcademy_v1","detectiveAcademy_v2","toeicEscapeGame_v1","toeicEscapeGame_v2","grammarTimeMachine_v1","grammarTimeMachine_v2","phrasalVerbCity_v1","phrasalVerbCity_v2","modalGalaxyExplorer_v1","modalGalaxyExplorer_v2","toeicSentenceBuilder_v1","htt_pron","ht_accent","htoeic_speed_v1"];
+const progressKeys=["l1toeic.v1","htoeic_gamify_v1","htoeic_errors_v1","toeicDaily_v1","ht_toeic_diagnostic_v3","CORP_MYSTERIES_V2","CORP_MYSTERIES_V1","HT_TOEIC_KINGDOM_V1","HT_SURVIVAL_ISLAND_V1","zombieGrammarSurvival_v1","zombieGrammarSurvival_v2","detectiveAcademy_v1","detectiveAcademy_v2","toeicEscapeGame_v1","toeicEscapeGame_v2","grammarTimeMachine_v1","grammarTimeMachine_v2","phrasalVerbCity_v1","phrasalVerbCity_v2","modalGalaxyExplorer_v1","modalGalaxyExplorer_v2","toeicSentenceBuilder_v1","htt_pron","toeicPart7Lab_v1","toeicPart6Lab_v1","toeicListeningLab_v1","ht_accent","htoeic_speed_v1"];
 window.HT=window.HT||{};HT.PROGRESS_KEYS=progressKeys;HT.localDateKey=dayKey;
 HT.resetAllProgress=function(){let keep={};try{let root=JSON.parse(localStorage.getItem("l1toeic.v1")||"{}");keep.a11y=root.a11y;keep.target=root.target;keep.dailyGoal=root.dailyGoal}catch(e){}progressKeys.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});try{let root={};if(keep.a11y)root.a11y=keep.a11y;if(keep.target!=null)root.target=keep.target;if(keep.dailyGoal!=null)root.dailyGoal=keep.dailyGoal;localStorage.setItem("l1toeic.v1",JSON.stringify(root))}catch(e){}};
 function diagDB(){try{return JSON.parse(localStorage.getItem("ht_toeic_diagnostic_v3")||"null")}catch(e){return null}}
@@ -303,7 +303,7 @@ function exposeDataAPI(){
 }
 function addUpdateNotice(){
   if(!onRoot()||!("serviceWorker" in navigator))return;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{try{if(sessionStorage.getItem('ht_sw_reloaded_v34'))return;sessionStorage.setItem('ht_sw_reloaded_v34','1');location.reload();}catch(e){}});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{try{if(sessionStorage.getItem('ht_sw_reloaded_v35'))return;sessionStorage.setItem('ht_sw_reloaded_v35','1');location.reload();}catch(e){}});
 }
 function init(){exposeDataAPI();cleanHomepageCopy();hardenReset();addUpdateNotice();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
@@ -360,13 +360,13 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 
 /* ============================================================
-   v34 — consolidated deployment bridge
+   v35 — consolidated deployment bridge
    Loads the shared progress contract on the legacy monolithic
    homepage, hard-disables legacy diagnostic/scoring entry points,
    and exposes one release/version contract to all pages.
    ============================================================ */
 (function(){"use strict";
-  window.HT=window.HT||{};HT.RELEASE=34;
+  window.HT=window.HT||{};HT.RELEASE=35;
   const root=()=>/(?:^|\/)homemade-toeic-trainer\/?(?:index\.html)?$/.test(location.pathname);
   const $=(s,r)=>(r||document).querySelector(s);
   function loadProgress(cb){
@@ -385,7 +385,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     ];
     const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
     while(n=walker.nextNode()){if(!n.nodeValue||!n.nodeValue.trim())continue;let v=n.nodeValue;patterns.forEach(p=>{v=v.replace(p[0],p[1])});if(v!==n.nodeValue)n.nodeValue=v;}
-    const about=$('#about .card');if(about&&!about.querySelector('[data-ht-release]')){const p=document.createElement('p');p.dataset.htRelease='34';p.className='disclaimer';p.style.marginTop='12px';p.textContent='Version pédagogique stabilisée v34 · progression stockée uniquement sur cet appareil.';about.appendChild(p);}
+    const about=$('#about .card');if(about&&!about.querySelector('[data-ht-release]')){const p=document.createElement('p');p.dataset.htRelease='35';p.className='disclaimer';p.style.marginTop='12px';p.textContent='Version pédagogique stabilisée v35 · progression stockée uniquement sur cet appareil.';about.appendChild(p);}
     const credit=[...document.querySelectorAll('footer .disclaimer')].find(el=>/Tout le contenu pédagogique, les parcours et le système d['’]entraînement/i.test(el.textContent||''));if(credit)credit.textContent="© Eglantine Lecomte. Tout le contenu pédagogique, les parcours et le système d'entraînement ainsi que ce site ont été créés par Eglantine Lecomte, avec l'assistance de ChatGPT.";
   }
   function hardDisableLegacy(){if(!root())return;
@@ -399,20 +399,21 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     HT.progressSnapshot=()=>HTProgress.snapshot();
     HT.resetAllProgress=()=>HTProgress.reset({preserveSettings:true});
     if(!root())return;
-    const host=$('#dashFull');if(!host)return;
+    const host=$('#dashboard');if(!host)return;
     let box=host.querySelector('[data-ht-platform-progress]');if(!box){box=document.createElement('div');box.dataset.htPlatformProgress='1';box.className='card';box.style.marginTop='16px';host.appendChild(box);}
-    const s=HTProgress.summary(),core=s.activities.filter(a=>['diagnostic','corporate','kingdom','survival','zombie','detective','escape','grammar','phrasal','modal'].includes(a.id));
+    if(box.querySelector('[data-ht-progress-rows]'))return;
+    const s=HTProgress.summary(),core=s.activities;
     const complete=core.filter(a=>a.status==='complete').length,started=core.filter(a=>a.status!=='untouched').length;
     box.innerHTML='<span class="pill blue">Progression de la plateforme</span><h3 style="margin-top:10px">'+complete+' activité'+(complete>1?'s':'')+' terminée'+(complete>1?'s':'')+' sur '+core.length+'</h3><p>'+started+' activité'+(started>1?'s':'')+' commencée'+(started>1?'s':'')+'. Les jeux gardent leurs propres scores, mais le reset et la sauvegarde utilisent désormais un registre commun.</p>';
   }
-  function init(){scrub();hardDisableLegacy();loadProgress(()=>{mountProgress();if(!HT.__progressSubscribed&&HTProgress.subscribe){HT.__progressSubscribed=true;HTProgress.subscribe(()=>mountProgress());}try{HTProgress.record('platform',{release:34,event:'loaded'})}catch(e){}});}
+  function init(){scrub();hardDisableLegacy();loadProgress(()=>{mountProgress();if(!HT.__progressSubscribed&&HTProgress.subscribe){HT.__progressSubscribed=true;HTProgress.subscribe(()=>mountProgress());}try{HTProgress.record('platform',{release:35,event:'loaded'})}catch(e){}});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
 /* ============================================================
    v30.9 — dashboard / unified-progress coherence hotfix
    - stale "Reprendre — Diagnostic" is shown only for a real unfinished attempt
-   - dashboard exposes all 15 Progress Core activities, including Sentence Builder
+   - dashboard exposes all 19 Progress Core activities, including Sentence Builder
      and Pronunciation & Listening
    - XP widget is explicitly labelled as gamified homepage practice only
    ============================================================ */
@@ -443,6 +444,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     return "Non commencé";
   }
   function progressValue(a){
+    if(/^listening[1-4]$/.test(a.id))return a.done+" / "+a.total+" travaillées · "+a.correct+" correctes au dernier essai";
     if(a.id==="diagnostic"&&a.status==="complete")return a.done+" / "+(a.total||24)+" correctes";
     if(a.id==="sentences")return a.done+" phrase"+(a.done>1?"s":"")+" résolue"+(a.done>1?"s":"");
     if(a.id==="pronunciation")return a.done+" exercice"+(a.done>1?"s":"")+" répondu"+(a.done>1?"s":"");
@@ -461,7 +463,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   }
   function renderUnifiedProgress(){
     if(!root()||!window.HTProgress)return;
-    const host=$("#dashFull");if(!host)return;
+    const host=$("#dashboard");if(!host)return;
     const s=HTProgress.summary(),acts=s.activities||[];
     let box=host.querySelector("[data-ht-platform-progress]");
     if(!box){box=document.createElement("div");box.dataset.htPlatformProgress="1";box.className="card";box.style.marginTop="16px";host.appendChild(box);}
@@ -469,7 +471,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     const progress=acts.filter(a=>a.status==="in_progress").length;
     const started=acts.filter(a=>a.status!=="untouched");
     const rows=started.length?started.map(a=>'<div style="display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)"><strong>'+a.label+'</strong><span>'+progressValue(a)+'</span><span class="pill '+(a.status==="complete"?'green':'blue')+'">'+statusText(a)+'</span></div>').join(''):'<p style="margin:10px 0 0">Aucune activité commencée pour le moment.</p>';
-    box.innerHTML='<span class="pill blue">Progression unifiée</span><h3 style="margin-top:10px">'+complete+' module'+(complete>1?'s':'')+' terminé'+(complete>1?'s':'')+' · '+progress+' en cours · '+acts.length+' suivis</h3><p>Cette vue regroupe le diagnostic, les jeux, Sentence Builder, Pronunciation & Listening et l’entraînement principal. Les scores propres à chaque jeu restent conservés.</p><div data-ht-progress-rows>'+rows+'</div>';
+    box.innerHTML='<span class="pill blue">Progression unifiée</span><h3 style="margin-top:10px">'+complete+' module'+(complete>1?'s':'')+' terminé'+(complete>1?'s':'')+' · '+progress+' en cours · '+acts.length+' suivis</h3><p>Cette vue regroupe le diagnostic, les jeux, Sentence Builder, Pronunciation & Listening, les ateliers Listening Parts 1 à 4 et l’entraînement principal. Les scores propres à chaque jeu restent conservés.</p><div data-ht-progress-rows>'+rows+'</div>';
     clarifyGamification();
   }
   document.addEventListener("click",function(e){
