@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 34,
-  "name": "Part 6 Text Completion Lab",
-  "date": "2026-12-18",
-  "notes": "Dedicated Part 6 training with 12 original text packs and 48 questions, 4/16-question practice sessions, full distractor feedback, exact resume, local progress and offline integration. Includes expanded professional vocabulary, 12 additional Part 5 questions, pronunciation lessons and seven strategy quizzes.",
+  "release": 35,
+  "name": "Listening Parts 1–4 — visual documents and unified progress",
+  "date": "2026-12-19",
+  "notes": "Preserves v34 Part 6 and all previous content. Listening Parts 1–4 now have 56 targeted questions, per-question local progress, backup/reset integration, and four new audio-plus-document situations using existing browser speech synthesis.",
   "questionBankAudit": {
     "source_questions": 222,
     "linguistic_audit": 222,
@@ -26,7 +26,7 @@
     "triple_packs": 5
   },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v34",
+  "serviceWorkerCache": "homemade-toeic-v35",
   "part6": {
     "version": 1,
     "packs": 12,
@@ -44,5 +44,18 @@
       "EN"
     ],
     "clips": 281
+  },
+  "listening": {
+    "version": 1,
+    "questions": 56,
+    "parts": [
+      8,
+      12,
+      18,
+      18
+    ],
+    "visualPacks": 4,
+    "lessons": 24,
+    "progressKey": "toeicListeningLab_v1"
   }
 }
