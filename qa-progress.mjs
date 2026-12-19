@@ -56,6 +56,11 @@ put('modalGalaxyExplorer_v2',{completedPlanets:['ability','obligation','prohibit
 put('toeicSentenceBuilder_v1',{best:6,solved:15});
 put('htt_pron',{pairs:{c:3,t:4},stress:{c:2,t:4}});
 put('toeicPart7Lab_v1',{version:1,completed:{S1:true,S2:true,S3:true,D1:true,D2:true,D3:true,T1:true,T2:true,T3:true},stats:{detail:{ok:8,n:10},inference:{ok:6,n:8},'cross-document':{ok:11,n:12}},session:null,errors:{}});
+eq(by('part7').status,'in_progress','legacy nine packs preserved but new packs outstanding');
+eq(by('part7').done,9,'legacy nine packs retained');eq(by('part7').total,12,'expanded total');
+const legacyP7=JSON.parse(storage.getItem('toeicPart7Lab_v1'));
+put('toeicPart7Lab_v1',{...legacyP7,completed:{...legacyP7.completed,D4:true,T4:true,T5:true}});
+eq(by('part7').done,12,'all expanded packs retained');
 put('toeicPart6Lab_v1',{version:1,completed:Object.fromEntries(Array.from({length:12},(_,i)=>['P6-'+String(i+1).padStart(2,'0'),true])),stats:{grammar:{ok:8,n:10},sentence:{ok:6,n:8}},session:null,errors:{}});
 storage.setItem('ht_accent','en-GB');storage.setItem('htoeic_speed_v1','0.9');
 s=P.summary();

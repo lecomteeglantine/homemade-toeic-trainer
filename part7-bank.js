@@ -1,6 +1,6 @@
 /* Homemade TOEIC Trainer — Part 7 Reading Lab bank v1 / release 33
-   Original pedagogical content. 9 document packs × 4 questions = 36 questions.
-   Three single passages, three double passages, three triple passages.
+   Original pedagogical content. 12 document packs × 4 questions = 48 questions.
+   Three single passages, four double passages, five triple passages.
 */
 (function(global){"use strict";
 const P=[
@@ -147,6 +147,47 @@ const P=[
  {id:"T3Q2",skill:"cross-document",q:"What should Dr Khan do before lunch?",opts:["Move his supplier meeting","Go to the information desk about accessible access","Cancel the 10:30 workshop","Ask for the lift to reopen early"],a:1,why:"Because he cannot use stairs and wants the Studio A case study, the venue notice instructs him to visit the information desk before lunch.",dx:{0:"His supplier meeting near Hall 2 is not affected.",2:"The morning workshop occurs before the lift closure begins at 1 p.m.",3:"The notice offers a video-link alternative, not early lift reopening."}},
  {id:"T3Q3",skill:"inference",q:"Why is the 1:15 p.m. panel convenient for Dr Khan?",opts:["It is on the ground floor.","It finishes before lunch.","It is near a supplier he needs to meet.","It is the only afternoon session."],a:2,why:"He says the supplier is exhibiting near Hall 2, the location of the procurement panel.",dx:{0:"The email stresses location near the supplier, not floor level.",1:"The panel is after lunch.",3:"There are several afternoon sessions."}},
  {id:"T3Q4",skill:"cross-document",q:"Which session is most directly affected by both the lift notice and Dr Khan’s injury?",opts:["The keynote","The risk workshop","The procurement panel","The remote-monitoring case study"],a:3,why:"Remote Monitoring is in Studio A at 2:45 p.m., during the lift outage, and Dr Khan cannot use stairs.",dx:{0:"Hall 1 is unaffected and the keynote is before the outage.",1:"Studio B is affected later, but the 10:30 workshop happens before 1 p.m.",2:"Hall 2 is not affected by the lift maintenance."}}
+ ]
+},
+{
+ id:"D4",level:"double",title:"Meeting-room reservation",kind:"Booking request + confirmation",
+ docs:[
+ {label:"Booking request",html:`<div class="mail-head"><b>From:</b> Nadia Ellis<br><b>To:</b> Fenwick Conference Centre<br><b>Subject:</b> Room request — 12 June</div><p>We need a room for 18 delegates from 9 a.m. until 1 p.m. on 12 June. A screen is essential, and we would prefer a room with natural light. Please provide tea and coffee for everyone at 10:30. Our budget is £280, including refreshments.</p><p>If a room is unavailable, the only alternative date is 13 June.</p>`},
+ {label:"Confirmation",html:`<div class="notice-head">FENWICK — RESERVATION FC-614</div><p><b>12 June, 9 a.m.–1 p.m.</b></p><p>Room Maple: capacity 20; screen included; no windows. Room hire: £210. Refreshments: £3 per delegate. Total: £264.</p><p>Room Oak (capacity 16, natural light) is available at the same time. Room Cedar (capacity 24, screen and windows) is available on 14 June only.</p><p>Refreshments will be served at 10:30. Please confirm by 5 June.</p>`}
+ ],
+ questions:[
+ {id:"D4Q1",skill:"cross-document",q:"Which preference has the centre been unable to meet with the confirmed room?",opts:["Natural light","A screen","Space for 18 delegates","The requested date"],a:0,why:"The request expresses a preference for natural light, whereas Maple has no windows.",dx:{1:"Maple includes a screen.",2:"Maple seats 20, enough for 18.",3:"The booking is for 12 June, as requested."}},
+ {id:"D4Q2",skill:"cross-document",q:"How much of Ms Ellis’s budget remains after the confirmed booking?",opts:["£70","£16","£54","£26"],a:1,why:"The budget is £280 and the confirmed total is £264, leaving £16.",dx:{0:"This subtracts only room hire, omitting refreshments.",2:"This is the refreshment charge (18 × £3).",3:"£280 minus £264 is £16, not £26."}},
+ {id:"D4Q3",skill:"cross-document",q:"Why would Room Oak be unsuitable for the group?",opts:["It is unavailable on 12 June.","It lacks natural light.","It cannot seat all attendees.","It exceeds the budget."],a:2,why:"Oak seats only 16, whereas the request specifies 18 delegates.",dx:{0:"Oak is available at the requested time.",1:"Oak has natural light.",3:"No price for Oak is given."}},
+ {id:"D4Q4",skill:"inference",q:"Why is Room Cedar not a viable alternative?",opts:["It has no screen.","It has insufficient capacity.","It is available only in the afternoon.","It is unavailable on either acceptable date."],a:3,why:"Cedar is available only on 14 June, but the client can use only 12 or 13 June.",dx:{0:"Cedar has a screen.",1:"Its capacity is 24, sufficient for 18.",2:"No afternoon-only restriction is stated."}}
+ ]
+},
+{
+ id:"T4",level:"triple",title:"Replacement stock and product codes",kind:"Order + catalogue + dispatch email",
+ docs:[
+ {label:"Purchase order",html:`<div class="notice-head">LARK &amp; FIELD — PO 582</div><p>10 × CT-40, 6 × CT-60, 4 × CT-90. Delivery requested by 8 August. Buyer: Simon Reid.</p><p>All containers are for a new temperature-controlled storage area.</p>`},
+ {label:"Product catalogue",html:`<div class="notice-head">BIRCH INDUSTRIAL — PRODUCT RANGE</div><table><tr><th>Code</th><th>Description</th><th>Price</th></tr><tr><td>CT-40</td><td>Insulated crate, 40 litres</td><td>£32</td></tr><tr><td>CT-60</td><td>Insulated crate, 60 litres</td><td>£45</td></tr><tr><td>CT-90</td><td>Insulated crate, 90 litres</td><td>£62</td></tr></table><p>CT-60B is a blue 60-litre crate with identical insulation and price to CT-60.</p>`},
+ {label:"Dispatch email",html:`<div class="mail-head"><b>From:</b> Birch Industrial<br><b>To:</b> Simon Reid<br><b>Subject:</b> PO 582 — part shipment</div><p>All small and large crates will arrive on 7 August. Only four standard medium crates are currently in stock; they will arrive with that shipment. We can supply the remaining medium crates in blue by 8 August if you approve the substitution by noon tomorrow. Otherwise, the outstanding units will arrive on 15 August.</p>`}
+ ],
+ questions:[
+ {id:"T4Q1",skill:"cross-document",q:"Which product is affected by the stock shortage?",opts:["CT-60","CT-40","CT-90","CT-60B"],a:0,why:"The catalogue identifies CT-60 as the medium 60-litre crate; the email says only four standard medium crates are in stock.",dx:{1:"All small crates will arrive.",2:"All large crates will arrive.",3:"CT-60B is the proposed substitute, not the ordered product in short supply."}},
+ {id:"T4Q2",skill:"cross-document",q:"How many crates will arrive on 7 August?",opts:["20","18","16","14"],a:1,why:"10 small + 4 standard medium + 4 large crates = 18.",dx:{0:"20 is the full order, including two outstanding crates.",2:"16 counts the small and medium quantities originally ordered, not the actual shipment.",3:"14 omits the four available medium crates."}},
+ {id:"T4Q3",skill:"cross-document",q:"What would approving the blue crates change?",opts:["The insulation specification","The unit price","The colour of two units","The number of units originally ordered"],a:2,why:"Two of the six medium crates are missing; CT-60B differs in colour but has the same insulation and price.",dx:{0:"The catalogue states identical insulation.",1:"The price is identical.",3:"The substitute fulfils the outstanding two units without changing the order quantity."}},
+ {id:"T4Q4",skill:"cross-document",q:"If Mr Reid does not approve the substitution, what will happen?",opts:["All crates will arrive on 15 August.","The order will be cancelled.","Two large crates will arrive after the deadline.","Two medium crates will arrive after the requested deadline."],a:3,why:"The order requires delivery by 8 August; two outstanding CT-60 crates will instead arrive on 15 August.",dx:{0:"18 crates arrive on 7 August.",1:"The supplier will deliver the outstanding units later.",2:"The large crates are arriving on 7 August."}}
+ ]
+},
+{
+ id:"T5",level:"triple",title:"Trade fair registration conditions",kind:"Registration terms + receipt + email",
+ docs:[
+ {label:"Registration terms",html:`<div class="notice-head">NORWOOD RETAIL FORUM — 21 SEPTEMBER</div><p>Standard registration: £140. Workshop supplement: £35. Full payment is required to confirm a place.</p><p>Standard registration fees are refundable if cancellation is received by 7 September, less a £20 administration charge. Workshop supplements are non-refundable. After 7 September, no refund is available, but a colleague may attend instead at no extra charge if their details are received by 18 September.</p>`},
+ {label:"Receipt",html:`<div class="notice-head">RECEIPT NF-817</div><p>Delegate: Priya Mehta<br>Standard registration: £140<br>Workshop: Stock Forecasting £35<br>Total paid: £175<br>Payment received: 30 August</p>`},
+ {label:"Email",html:`<div class="mail-head"><b>From:</b> Priya Mehta<br><b>To:</b> Registration team<br><b>Date:</b> 10 September<br><b>Subject:</b> NF-817</div><p>I can no longer attend the forum. My colleague Ben Atkinson is available on 21 September and would like to take my place, including the workshop. Please let me know whether I need to pay to change the delegate name.</p>`}
+ ],
+ questions:[
+ {id:"T5Q1",skill:"cross-document",q:"Which registration has Ms Mehta purchased?",opts:["A standard place with a workshop","A standard place only","A workshop without forum admission","Two standard places"],a:0,why:"The receipt lists one standard registration and the Stock Forecasting workshop supplement.",dx:{1:"The receipt includes a £35 workshop.",2:"The receipt includes £140 standard registration.",3:"Only one delegate and one standard fee are listed."}},
+ {id:"T5Q2",skill:"cross-document",q:"How much would Ms Mehta receive if she cancelled on the date of her email?",opts:["£120","£0","£140","£175"],a:1,why:"Her email is dated 10 September, after the 7 September refund deadline. No refund is available.",dx:{0:"£120 would be the eligible standard refund before or on 7 September.",2:"The standard charge is not refundable after 7 September.",3:"Workshop supplements are non-refundable and the standard deadline has passed."}},
+ {id:"T5Q3",skill:"cross-document",q:"What should Ms Mehta do to avoid an additional charge for her colleague’s attendance?",opts:["Cancel the booking and purchase a new one.","Submit a refund request by 18 September.","Provide his details by 18 September.","Pay the workshop supplement again."],a:2,why:"The terms permit a free substitution after 7 September if the replacement delegate’s details arrive by 18 September.",dx:{0:"A substitution is available without a new booking.",1:"18 September is the substitution deadline, not the refund deadline.",3:"The supplement has already been paid; the substitution is at no extra charge."}},
+ {id:"T5Q4",skill:"cross-document",q:"Had Ms Mehta cancelled on 6 September instead, what refund would the terms allow?",opts:["£175","£140","£155","£120"],a:3,why:"The standard fee of £140 less the £20 administration charge gives £120; the £35 workshop supplement is non-refundable.",dx:{0:"This wrongly includes the workshop and ignores the charge.",1:"This ignores the £20 charge.",2:"This deducts the charge but incorrectly refunds the workshop."}}
  ]
 }
 ];

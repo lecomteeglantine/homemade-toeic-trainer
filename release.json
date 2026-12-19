@@ -19,11 +19,11 @@
   },
   "part7": {
     "version": 1,
-    "packs": 9,
-    "questions": 36,
+    "packs": 12,
+    "questions": 48,
     "single_packs": 3,
-    "double_packs": 3,
-    "triple_packs": 3
+    "double_packs": 4,
+    "triple_packs": 5
   },
   "progressCore": 1,
   "serviceWorkerCache": "homemade-toeic-v34",
