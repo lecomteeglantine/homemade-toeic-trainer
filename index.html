@@ -974,10 +974,23 @@ html[data-focus="on"] .focus-hide{ display:none !important; }
 
 <!-- LISTENING -->
 <section class="view" id="listening" aria-labelledby="li-h">
-  <span class="eyebrow">Écoute · Part 2</span>
+  <span class="eyebrow">Écoute · Parts 1 et 2</span>
   <h1 id="li-h">Entraînement à l'écoute</h1>
   <div class="ht-speedbar" data-ht-speed></div>
-  <p class="lead">Comme dans la Partie 2 du TOEIC : écoute la question, puis choisis la meilleure réponse. Tu peux réécouter autant que tu veux.</p>
+  <p class="lead">Entraîne-toi à décrire des photographies et à comprendre des questions-réponses. Tu peux réécouter autant que tu veux.</p>
+  <!-- Listening Parts 1–2: original targeted training, no new media files -->
+  <div class="card" id="p12lab">
+    <h2>Parts 1 et 2 · Méthode et entraînement ciblé</h2>
+    <p>Photographies et questions-réponses : 12 leçons, 20 nouvelles questions et correction de chaque proposition.</p>
+    <div id="p12lessons"></div>
+    <p class="disclaimer">Voix de synthèse du navigateur déjà utilisée sur ce site ; aucun nouvel enregistrement. Transcription disponible à tout moment. Les scores de cet atelier sont propres à la session.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">
+      <button type="button" class="btn primary" id="p12start1">Part 1 · 8 questions sur photographies</button>
+      <button type="button" class="btn primary" id="p12start2">Part 2 · 12 questions-réponses</button>
+    </div>
+    <div id="p12body"></div>
+  </div>
+  <h2>Part 2 · Entraînement initial</h2>
   <div id="voiceWarn2" class="note" hidden style="margin-bottom:10px"></div>
   <div id="listenBody"></div>
 </section>
@@ -2458,6 +2471,79 @@ function finishExam(timedOut){
 /* ============================================================
    Listening Lab (Part 2) — synthèse vocale, 100% statique
    ============================================================ */
+// Listening Parts 1–2: independent practice session; existing mock images are referenced, not copied.
+(function(){
+  const bank={"lessons":[[["Action ou état ?","Repère ce que la personne fait réellement. Le présent progressif décrit une action en cours (She is writing); be + adjectif décrit un état (The door is open). Ne confonds pas un geste observable avec une intention."],["La voix passive","Dans Boxes are stacked on shelves, l'accent porte sur les objets, pas sur l'auteur de l'action. Are being stacked décrit une opération en cours ; are stacked décrit le résultat visible."],["Les prépositions de lieu","Observe les repères : next to (à côté), behind (derrière), opposite (en face), between (entre), on (sur). A notebook is next to a mug : vérifie la position de chaque objet."],["Les quantités et les sujets","Some people signifie certaines personnes, all signifie toutes. Vérifie le singulier et le pluriel : One person is seated n'équivaut pas à Everyone is seated."],["Les mots proches","Ne décide pas à partir d'un seul mot : desk (bureau) et deck (pont), shelves (étagères) et shells (coquilles), load (charger) et road (route). Confronte chaque phrase à la scène entière."],["Les inférences abusives","Une photo montre des faits, pas nécessairement les métiers, les intentions ou les relations. Préfère A man is holding a document à A manager is signing a contract si rien ne prouve sa fonction ni la signature."]],[["Les réponses indirectes","Une réponse peut être pertinente sans répéter la question. Where is the manager? — She has stepped out for lunch. On comprend qu'elle est absente, sans adresse précise."],["Les questions négatives","Ne traduis pas mécaniquement yes/no. Haven’t you sent it yet? — Not yet. En anglais, Yes, I have confirme que l'action a été réalisée ; No, I haven’t indique le contraire."],["Les questions à choix","Would you prefer Monday or Friday? appelle un choix, une préférence ou une autre proposition. Either day is fine convient aussi. Un simple Yes répond rarement au choix proposé."],["Les demandes et suggestions","Could you…? demande une action ; Why don’t we…? propose une action. Could you send the file? — Certainly, I’ll send it now. Ne traite pas ces formulations comme de simples questions de capacité ou de cause."],["Les sons proches","Écoute toute la phrase : price/prize, file/fill, seat/sheet. Un son ressemblant ne garantit pas la pertinence. How much does it cost? n'appelle pas une réponse sur un concours."],["La répétition trompeuse","Un distracteur reprend parfois un mot exact de la question mais change le sens. When is the board meeting? — The board is made of wood. Meeting et board doivent être interprétés en contexte."]]],"parts":[[[0,["A cup is sitting next to a notebook.","A woman is standing beside a filing cabinet.","Some papers are being held up to the window.","The laptop is closed."],0,["La tasse est posée à côté du carnet.","La femme est assise, non debout.","Personne ne tient de feuilles devant la fenêtre.","L'ordinateur est ouvert."]],[1,["The passageway is blocked by a trolley.","Shelving runs along both sides of an aisle.","A worker is climbing a ladder.","The boxes have been placed outdoors."],1,["L'allée centrale est dégagée ; aucun chariot n'est visible.","Les rayonnages bordent bien les deux côtés de l'allée.","Il n'y a pas de personne sur une échelle.","Les cartons sont à l'intérieur d'un entrepôt."]],[2,["All the people are facing the window.","A screen is being carried out of the room.","A man is pointing towards a chart.","The chairs have been arranged in a circle."],2,["Les personnes assises sont tournées vers le présentateur.","L'écran est fixé devant le groupe ; il n'est pas transporté.","Le présentateur désigne un graphique sur l'écran.","Les chaises sont orientées vers l'écran plutôt qu'en cercle."]],[3,["Everyone is seated on a bench.","A bus is parked beside the shelter.","People are crossing the road.","Several people are standing near a glass shelter."],3,["La plupart des personnes sont debout.","Aucun bus n'est visible.","Les personnes restent sur le trottoir.","Plusieurs personnes sont debout à proximité de l'abribus vitré."]],[4,["A man is holding a plate near a table.","The diners are clearing away the glasses.","A customer is standing by the door.","The table is completely empty."],0,["L'homme tient effectivement une assiette près de la table.","Les clients ne débarrassent pas les verres.","Les clients au premier plan sont assis.","Des verres et autres objets sont sur la table."]],[5,["The men are seated on a platform.","One of the men is holding some sheets of paper.","The men are painting a finished wall.","The men are carrying a ladder together."],1,["Les trois hommes sont debout.","L'homme au centre tient des feuilles.","Aucune action de peinture n'est visible.","Aucune échelle n'est portée par les hommes."]],[0,["A plant is resting on top of the laptop.","The desk has been cleared of all objects.","A pen is lying on a notebook.","The woman is talking on a telephone."],2,["La plante se trouve à droite du portable, pas dessus.","Le bureau contient plusieurs objets.","Le stylo est posé sur le carnet au premier plan.","Aucun téléphone n'est tenu par la femme."]],[3,["The shelter has no roof.","All the people are wearing identical uniforms.","A bicycle is leaning against the shelter.","One person is sitting while others are standing."],3,["L'abribus a un toit bien visible.","Les personnes portent des vêtements différents.","Aucun vélo n'est visible.","Une personne est assise tandis que d'autres sont debout."]]],[["Haven’t you sent the revised invoice yet?",["I’ll send it this afternoon.","It was quite expensive.","The office closes at six."],0,["La réponse indique que l'envoi reste à faire et précise quand.","Le prix ne répond pas à la question sur l'envoi.","Les horaires du bureau ne renseignent pas sur la facture."]],["Would you rather meet on Tuesday or Thursday?",["Yes, I met her yesterday.","Thursday works better for me.","The meeting room is upstairs."],1,["La réponse évoque une rencontre passée, pas un choix de jour.","Le locuteur exprime sa préférence pour jeudi.","Le lieu ne répond pas au choix de date."]],["Who’s covering reception while Emma is away?",["The reception desk is downstairs.","She’ll be away for a week.","I believe Daniel is."],2,["La réponse donne un lieu, pas le remplaçant.","La durée de l'absence ne désigne personne.","Daniel est identifié comme remplaçant ; is reprend covering reception."]],["Why don’t we reschedule the training session?",["Tomorrow afternoon would suit everyone.","The trainers are in the cupboard.","It lasted three hours."],0,["La proposition d'un nouveau créneau répond à la suggestion.","Trainers peut signifier baskets ; ce n'est pas le sujet.","La durée passée ne répond pas à la proposition de reporter."]],["How much does the annual subscription cost?",["It’s available online.","Just under eighty pounds.","I subscribed last week."],1,["Le canal de souscription ne précise pas le prix.","Le montant demandé est donné : un peu moins de 80 livres.","La date de souscription ne donne pas le prix."]],["Could you print a copy of the agenda?",["The printer is next to the window.","It’s a quarterly meeting.","Of course. I’ll bring one along."],2,["La localisation de l'imprimante ne répond pas à la demande d'imprimer.","La fréquence de la réunion est hors sujet.","La personne accepte la demande de préparer un exemplaire."]],["Where can I pick up my visitor badge?",["At the security desk by the entrance.","It expires at midnight.","I visited last month."],0,["Le lieu de retrait est indiqué.","La date ou l'heure d'expiration ne donne pas le lieu.","Le mot visited détourne l'attention vers une visite passée."]],["Didn’t the supplier confirm the delivery date?",["The confirmation number is on the form.","Not yet. I’m still waiting for their reply.","The delivery van is white."],1,["Le numéro de confirmation ne précise pas si la date a été confirmée.","Not yet indique clairement que la confirmation n'a pas encore eu lieu.","La couleur du véhicule ne répond pas à la question."]],["When will the new office furniture arrive?",["There’s a chair in the lobby.","The office is on the third floor.","Sometime before the end of the week."],2,["La présence d'une chaise ne donne aucune date d'arrivée.","La localisation du bureau est hors sujet.","La réponse indique la période de livraison."]],["Would you like me to book a taxi?",["No, thanks. I’ve already arranged transport.","The book is on my desk.","The driver has a valid licence."],0,["La personne refuse poliment parce que le transport est déjà organisé.","Book est ici un verbe (réserver), pas un nom (livre).","Le permis du chauffeur ne répond pas à l'offre."]],["Which file should I attach to the email?",["I filled in the form this morning.","The updated budget spreadsheet.","I’ll check my inbox later."],1,["Filled ressemble à file mais n'identifie aucun fichier à joindre.","Le tableur budgétaire actualisé est le fichier demandé.","Consulter la boîte de réception ne désigne pas le fichier."]],["Why was the workshop cancelled?",["The workshop is in Room 12.","It was scheduled for Friday.","The presenter couldn’t attend."],2,["Le lieu ne donne pas la cause de l'annulation.","La date prévue n'explique pas l'annulation.","L'impossibilité pour l'intervenant d'être présent explique l'annulation."]]]]};
+  const byId=id=>document.getElementById(id);
+  const root=byId('p12body'), lessons=byId('p12lessons');
+  const pictures=FULLMOCK.listening.filter(q=>q.image);
+  const letters='ABCD';
+  let part=0, step=0, score=0, chosen=null, transcript=!Speech.ok;
+  function node(tag,parent,content,cls){
+    const x=document.createElement(tag); if(cls)x.className=cls;
+    if(content!==undefined)x.textContent=content; parent.appendChild(x);return x;
+  }
+  function button(parent,label,action,cls='btn'){
+    const b=node('button',parent,label,cls);b.type='button';b.addEventListener('click',action);return b;
+  }
+  function play(parent,label,phrase){
+    if(Speech.ok)button(parent,label,e=>Speech.say(phrase,e.currentTarget));
+  }
+  ['Part 1 · Photographies','Part 2 · Questions-réponses'].forEach((title,i)=>{
+    const group=node('details',lessons);group.style.margin='10px 0';
+    node('summary',group,title+' — 6 leçons').style.cursor='pointer';
+    bank.lessons[i].forEach(([heading,body])=>{
+      const d=node('details',group);d.style.margin='8px 0 8px 12px';
+      node('summary',d,heading).style.cursor='pointer';node('p',d,body);
+    });
+  });
+  function start(i){part=i;step=0;score=0;chosen=null;transcript=!Speech.ok;render(true);}
+  function render(focus){
+    root.replaceChildren();
+    const pool=bank.parts[part];
+    if(step===pool.length){
+      const h=node('h3',root,'Résultat : '+score+' / '+pool.length);h.tabIndex=-1;
+      node('p',root,'Entraînement terminé. Reprends les leçons, puis réessaie si nécessaire.');
+      button(root,'Recommencer',()=>start(part),'btn primary');if(focus)h.focus();return;
+    }
+    const [prompt,options,answer,feedback]=pool[step];
+    const h=node('h3',root,'Part '+(part+1)+' · Question '+(step+1)+' / '+pool.length);h.tabIndex=-1;
+    if(part===0){
+      const img=node('img',root);img.src=pictures[prompt].image;
+      img.alt='Photographie de l’exercice '+(step+1);
+      img.style.cssText='display:block;width:100%;max-width:400px;height:auto;margin:8px auto;border-radius:8px';
+      node('p',root,'Écoute les quatre propositions. Choisis celle qui décrit le mieux la photo.');
+    }else{
+      play(root,'🔊 Écouter la question',prompt);
+      if(transcript||chosen!==null)node('p',root,prompt);
+      else node('p',root,'Écoute la question, puis les trois réponses possibles.');
+    }
+    if(chosen===null&&Speech.ok){
+      const toggle=button(root,transcript?'Masquer la transcription':'Afficher la transcription',()=>{transcript=!transcript;render(false);byId('p12toggle').focus();});
+      toggle.id='p12toggle';toggle.setAttribute('aria-pressed',String(transcript));
+    }
+    options.forEach((option,i)=>{
+      const row=node('div',root);row.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0';
+      play(row,'🔊 '+letters[i],option);
+      const b=button(row,letters[i]+(transcript||chosen!==null?' — '+option:' · Choisir'),()=>{
+        chosen=i;if(i===answer)score++;render(true);
+      },'btn'+(chosen===i?' primary':''));
+      b.style.cssText='flex:1 1 180px;white-space:normal;text-align:left;overflow-wrap:anywhere';
+      b.disabled=chosen!==null;
+      if(chosen!==null){
+        const p=node('p',root,(i===answer?'✓ ':'✗ ')+letters[i]+' — '+feedback[i]);p.style.margin='2px 0 12px';
+      }
+    });
+    if(chosen!==null){
+      const result=node('p',root,chosen===answer?'Bonne réponse !':'Bonne réponse : '+letters[answer]+'.');result.setAttribute('role','status');
+      button(root,step+1===pool.length?'Voir le résultat':'Question suivante',()=>{step++;chosen=null;render(true);},'btn primary');
+    }
+    if(focus)h.focus();
+  }
+  byId('p12start1').addEventListener('click',()=>start(0));
+  byId('p12start2').addEventListener('click',()=>start(1));
+})();
+
 let listenState=null;
 function startListen(){
   if(!Speech.ok){ const w=$("#voiceWarn2"); if(w){ w.hidden=false; w.textContent="L'audio n'est pas disponible sur ce navigateur. Tu peux quand même lire les questions et t'entraîner."; } }
@@ -2486,7 +2572,7 @@ function renderListen(){
   });
   card.appendChild(opts);
   c.appendChild(card);
-  setTimeout(()=>{ try{ Speech.say(q.prompt,play); }catch(e){} }, 300);
+  // Audio déclenché uniquement par le bouton de lecture.
 }
 function answerListen(idx,opts,card,q){
   const ok=idx===q.a;
