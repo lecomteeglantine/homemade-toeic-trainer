@@ -228,7 +228,7 @@ let sys=text('system-check.html');if(sys){if(!/Quality check v34/.test(sys)||!/h
       const sb={window:{}};vm.createContext(sb);vm.runInContext(bankText,sb,{filename:'part7-bank.js'});
       const B=sb.window.HTPart7Bank,packs=B?.packs||[],ids=new Set(),qids=new Set(),levels={single:0,double:0,triple:0};
       if(B?.version!==1)err('Part 7: bank version 1 missing');
-      if(packs.length!==9)err(`Part 7: expected 9 packs, found ${packs.length}`);
+      if(packs.length!==12)err(`Part 7: expected 12 packs, found ${packs.length}`);
       let totalQ=0;
       for(const p of packs){
         levels[p.level]=(levels[p.level]||0)+1;
@@ -237,8 +237,8 @@ let sys=text('system-check.html');if(sys){if(!/Quality check v34/.test(sys)||!/h
         if(!Array.isArray(p.questions)||p.questions.length!==4)err(`Part 7 ${p.id}: expected 4 questions`);
         (p.questions||[]).forEach((q,qi)=>{totalQ++;if(!q.id||qids.has(q.id))err(`Part 7: missing/duplicate question id ${q.id}`);qids.add(q.id);if(!Array.isArray(q.opts)||q.opts.length!==4||q.a!==qi)err(`Part 7 ${q.id}: source A/B/C/D balance contract broken`);if(!q.why||!q.dx||Object.keys(q.dx).length!==3)err(`Part 7 ${q.id}: distractor feedback incomplete`)});
       }
-      if(totalQ!==36)err(`Part 7: expected 36 questions, found ${totalQ}`);
-      if(levels.single!==3||levels.double!==3||levels.triple!==3)err(`Part 7: level distribution must be 3/3/3, found ${levels.single}/${levels.double}/${levels.triple}`);
+      if(totalQ!==48)err(`Part 7: expected 48 questions, found ${totalQ}`);
+      if(levels.single!==3||levels.double!==4||levels.triple!==5)err(`Part 7: level distribution must be 3/4/5, found ${levels.single}/${levels.double}/${levels.triple}`);
       if(!/toeicPart7Lab_v1/.test(page)||!/choose\(level\)/.test(page)||!/lastByLevel/.test(page)||!/why-others/.test(page)||!/serviceWorker\.register/.test(page))err('Part 7: session/resume/feedback/service-worker contract incomplete');
       if(!/part7-reading\.html/.test(home))err('Part 7: homepage card missing');
       if(!/part7-reading\.html/.test(sw)||!/part7-bank\.js/.test(sw))err('Part 7: service worker cache coverage missing');
