@@ -564,7 +564,7 @@ html[data-focus="on"] .focus-hide{ display:none !important; }
         <div class="sh-paths">
           <div class="sh-path">
             <div class="pl"><span aria-hidden="true">🎧</span> Listening faible</div>
-            <div class="lk"><button class="btn ghost small" data-nav="listening">Part 1 / Part 2</button><button class="btn ghost small" data-nav="pron">Pronunciation Academy</button></div>
+            <div class="lk"><button class="btn ghost small" data-nav="listening">Parts 1 à 4</button><button class="btn ghost small" data-nav="pron">Pronunciation Academy</button></div>
           </div>
           <div class="sh-path">
             <div class="pl"><span aria-hidden="true">📖</span> Reading faible</div>
@@ -974,10 +974,10 @@ html[data-focus="on"] .focus-hide{ display:none !important; }
 
 <!-- LISTENING -->
 <section class="view" id="listening" aria-labelledby="li-h">
-  <span class="eyebrow">Écoute · Parts 1 et 2</span>
+  <span class="eyebrow">Écoute · Parts 1 à 4</span>
   <h1 id="li-h">Entraînement à l'écoute</h1>
   <div class="ht-speedbar" data-ht-speed></div>
-  <p class="lead">Entraîne-toi à décrire des photographies et à comprendre des questions-réponses. Tu peux réécouter autant que tu veux.</p>
+  <p class="lead">Entraîne-toi aux quatre parties Listening : photographies, questions-réponses, conversations et annonces. Tu peux réécouter autant que tu veux.</p>
   <!-- Listening Parts 1–2: original targeted training, no new media files -->
   <div class="card" id="p12lab">
     <h2>Parts 1 et 2 · Méthode et entraînement ciblé</h2>
@@ -989,6 +989,18 @@ html[data-focus="on"] .focus-hide{ display:none !important; }
       <button type="button" class="btn primary" id="p12start2">Part 2 · 12 questions-réponses</button>
     </div>
     <div id="p12body"></div>
+  </div>
+  <!-- Listening Parts 3–4: original conversations and talks; no new media files -->
+  <div class="card" id="p34lab">
+    <h2>Parts 3 et 4 · Méthode et entraînement ciblé</h2>
+    <p>Conversations et annonces : 12 leçons, 8 situations professionnelles, 24 questions avec correction de chaque proposition.</p>
+    <div id="p34lessons"></div>
+    <p class="disclaimer">Lecture sur demande par les voix de synthèse du navigateur déjà utilisées sur le site. Selon les voix disponibles, les interlocuteurs peuvent avoir la même voix ; la hauteur est alors adaptée. Transcription disponible à tout moment. Les scores de cet atelier sont propres à la session.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">
+      <button type="button" class="btn primary" id="p34start3">Part 3 · 4 conversations</button>
+      <button type="button" class="btn primary" id="p34start4">Part 4 · 4 annonces</button>
+    </div>
+    <div id="p34body"></div>
   </div>
   <h2>Part 2 · Entraînement initial</h2>
   <div id="voiceWarn2" class="note" hidden style="margin-bottom:10px"></div>
@@ -1201,6 +1213,32 @@ const Speech = (function(){
     getAccent(){ return accent; },
     setAccent(a){ accent = a; try{ localStorage.setItem("ht_accent", a); }catch(e){} },
     availableAccents,
+    // Parts 3–4: queue existing browser voices by speaker on learner request.
+    sayTurns(turns, btn){
+      if(!ok){ toast("Audio non disponible sur ce navigateur"); return; }
+      try{
+        window.speechSynthesis.cancel();
+        const base=pick();
+        const lang=(base?.lang||accent||"en-US").replace("_","-").toLowerCase();
+        const matching=voices.filter(v=>(v.lang||"").replace("_","-").toLowerCase()===lang);
+        const candidates=base?[base,...matching.filter(v=>v!==base)]:matching;
+        const speakers=[...new Set(turns.map(t=>t[0]))];
+        if(btn)btn.classList.add("speaking");
+        turns.forEach(([speaker,phrase],i)=>{
+          const index=speakers.indexOf(speaker);
+          const u=new SpeechSynthesisUtterance(phrase);
+          const v=candidates.length?candidates[index%candidates.length]:base;
+          if(v){u.voice=v;u.lang=v.lang;}else u.lang=accent||"en-US";
+          u.rate=.92;
+          u.pitch=speakers.length>candidates.length&&speakers.length>1 ? [1,.87,1.14][index%3]:1;
+          if(btn){
+            if(i===turns.length-1)u.onend=()=>btn.classList.remove("speaking");
+            u.onerror=()=>btn.classList.remove("speaking");
+          }
+          window.speechSynthesis.speak(u);
+        });
+      }catch(e){if(btn)btn.classList.remove("speaking");toast("Lecture audio impossible");}
+    },
     say(text, btn){
       if(!ok){ toast("Audio non disponible sur ce navigateur"); return; }
       try{
@@ -2542,6 +2580,95 @@ function finishExam(timedOut){
   }
   byId('p12start1').addEventListener('click',()=>start(0));
   byId('p12start2').addEventListener('click',()=>start(1));
+})();
+
+// Listening Parts 3–4: independent session, existing speech engine, no media downloads.
+(function(){
+  const bank={"lessons":[[["Anticipating questions","Lis les trois questions avant l'écoute. Repère les mots interrogatifs (Who, Why, When, What will…) pour savoir si tu dois chercher une personne, un motif, un horaire ou une action. Ne choisis pas de réponse avant d'avoir entendu le contexte."],["Identifying speakers","Repère les indices liés aux fonctions : invoice, shipment, front desk, application. Une personne peut ne jamais nommer son métier ; les tâches et les informations qu'elle donne permettent d'identifier son rôle."],["Listening for purpose","Demande-toi pourquoi l'échange a lieu : signaler un problème, obtenir une confirmation, négocier ou organiser. Le premier sujet évoqué n'est pas forcément le but principal de la conversation."],["Paraphrasing","Une bonne réponse reformule souvent ce que tu entends : We’re running behind schedule = The work has been delayed. Ne te laisse pas attirer par un distracteur qui répète un mot exact mais contredit le sens."],["Understanding implied meaning","Interprète les répliques dans leur contexte. I have another appointment at three peut signifier que le créneau de 15 h ne convient pas. Ne déduis que ce que les paroles permettent réellement d'établir."],["Following multiple speakers","Associe chaque interlocuteur à sa tâche ou à sa décision. Dans un dialogue à trois, écoute les prénoms, les demandes et les engagements : I’ll handle the booking versus Could you send the slides?"]],[["Identifying the type of talk","Les premières secondes donnent souvent le genre du document : This is a reminder, Attention passengers, Thank you for calling. Identifie si tu écoutes une annonce, une publicité, un message vocal ou un discours."],["Identifying the target audience","Repère les apostrophes et le vocabulaire : delegates, customers, passengers, applicants. Distingue les personnes auxquelles le message s'adresse de celles simplement mentionnées."],["Signposting","Écoute les marqueurs d'organisation : first, however, instead, finally, please note. However ou instead signalent souvent un changement ; les informations précédentes peuvent ne plus être valables."],["Numbers, dates and times","Note mentalement la fonction de chaque chiffre : départ initial, nouvel horaire, prix, réduction, numéro de quai. Ne retiens pas seulement le nombre : fifteen et fifty se distinguent aussi par leur accentuation."],["Listening for instructions","Repère les impératifs et les verbes modaux : Please proceed to…, You must…, You don’t need to…. Distingue clairement obligation, possibilité et interdiction."],["Identifying next steps","Repère ce que l'auditeur ou l'orateur fera ensuite, et à quelles conditions : Once you receive the confirmation, reply by Friday. Sépare les actions déjà accomplies, prévues et conditionnelles."]]],"parts":[[{"title":"A delayed delivery","turns":[["A","Good morning, this is Harris from the purchasing department at Fenwick Design. We ordered twenty desk lamps for our new office, and they were due to arrive on Monday. We haven't received them."],["B","I'm sorry about that. The shipment was held up because our distribution centre closed for maintenance. The lamps should reach you on Thursday morning."],["A","We have a photo shoot on Wednesday, so we'll need at least five lamps before then."],["B","I can arrange for five to be collected from our local showroom this afternoon. The remaining fifteen will be delivered on Thursday."],["A","That works. I'll ask our office assistant to collect them."]],"questions":[["Why is Harris contacting the supplier?",["To enquire about an overdue order","To cancel a maintenance contract","To hire a photographer","To return damaged lamps"],0,["Il signale que les lampes attendues lundi ne sont pas arrivées.","La maintenance explique le retard ; aucun contrat n'est annulé.","La séance photo est une contrainte de calendrier, non l'objet de l'appel.","Aucune lampe n'a encore été reçue ni signalée endommagée."]],["What caused the delay?",["An incorrect delivery address","Temporary closure of a distribution centre","A shortage of office space","A problem with the showroom's lighting"],1,["Aucune erreur d'adresse n'est mentionnée.","L'entrepôt a fermé pour maintenance.","Le nouveau bureau ne manque pas d'espace selon le dialogue.","L'éclairage du showroom n'est pas en cause."]],["What will the office assistant do?",["Take photographs on Wednesday","Deliver fifteen lamps on Thursday","Collect five lamps from the showroom","Repair the lamps"],2,["La séance photo est prévue mais cette tâche n'est pas attribuée à l'assistant.","La livraison des quinze lampes relève du fournisseur.","Harris annonce qu'il demandera à l'assistant de récupérer les cinq lampes.","Aucune réparation n'est nécessaire."]]]},{"title":"A job interview","turns":[["A","Thanks for coming in, Ms Patel. We're looking for someone to coordinate our customer training programme. I see you've worked in a hotel for three years."],["B","Yes. I organised induction sessions for new reception staff, as well as dealing with guests. I'm particularly interested in developing training materials."],["A","That's useful. The role also involves visiting our branches twice a month, usually by train. Would that be a problem?"],["B","Not at all. I already commute by rail. I would need to give my current employer four weeks' notice, though."],["A","Understood. We'll interview the remaining candidates on Friday and contact you early next week."]],"questions":[["What position is being discussed?",["Hotel receptionist","Railway customer adviser","Branch accountant","Customer training coordinator"],3,["La candidate a travaillé dans un hôtel, mais ce n'est pas le poste proposé.","Le train est un moyen de transport, non le secteur du poste.","Aucune fonction comptable n'est évoquée.","Le recruteur annonce un poste de coordination de formations clients."]],["What experience does Ms Patel mention?",["Organising introductory training for staff","Managing a railway station","Opening new hotel branches","Preparing annual accounts"],0,["Elle a organisé des sessions d'intégration pour les nouveaux réceptionnistes.","Elle voyage en train, mais n'a pas géré de gare.","Les visites de succursales concernent le futur poste.","Aucune expérience comptable n'est citée."]],["What does Ms Patel imply about her availability?",["She cannot travel for work.","She cannot start immediately.","She is free only on Fridays.","She has already left her employer."],1,["Elle accepte les déplacements en train.","Elle doit respecter un préavis de quatre semaines.","Vendredi est la date des autres entretiens.","Elle parle de son employeur actuel."]]]},{"title":"A hotel reservation","turns":[["A","Good afternoon. I'm calling about a booking for two nights, from the fourteenth of June, under the name Clarke."],["B","Certainly. That's a standard double room, including breakfast. How can I help?"],["A","My conference has been extended by a day. Could I stay until the seventeenth? I'll also need somewhere quiet to join an online meeting."],["B","The double room is available for the extra night, at the same rate. There is a small meeting room on the first floor, which guests can reserve for an hour free of charge."],["A","Excellent. Please add the night. I'll reserve the meeting room when I check in."],["B","Of course. I'll email your updated confirmation shortly."]],"questions":[["Why does the caller contact the hotel?",["To change the type of room","To complain about breakfast","To extend his stay","To cancel his conference"],2,["Il conserve sa chambre double.","Le petit déjeuner est inclus et ne fait l'objet d'aucune plainte.","Il souhaite partir le 17 juin au lieu du 16.","Sa conférence est prolongée, pas annulée."]],["What is offered free of charge?",["An extra night's accommodation","A conference registration","Unlimited use of the meeting room","One hour in a meeting room"],3,["La nuit supplémentaire est facturée au tarif initial.","L'hôtel ne propose pas l'inscription à la conférence.","La gratuité porte sur une heure, pas une durée illimitée.","La réception propose une heure gratuite dans une petite salle."]],["What will the receptionist do next?",["Send a revised booking confirmation","Reserve the meeting room immediately","Organise an online conference","Change the breakfast service"],0,["La réceptionniste promet d'envoyer la confirmation mise à jour.","Le client réservera lui-même cette salle à son arrivée.","La réunion en ligne est organisée par le client.","Aucune modification du petit déjeuner n'est demandée."]]]},{"title":"A project meeting","turns":[["A","Thanks for joining us. The launch of our new website is still planned for the eighth of July, but the client has asked to see the revised homepage on Thursday."],["B","I can finish the design by Wednesday lunchtime. The product photographs are ready, but I need the updated prices before I can complete the page."],["C","I've received those from the sales team. I'll send you the final spreadsheet as soon as we finish here."],["A","Great. Nina, please send me the homepage when you've added the prices. I'll check it before forwarding it to the client."],["B","No problem. I'll leave the payment screens until Friday."],["C","And I'll let the sales team know that the launch date hasn't changed."]],"questions":[["What is the main reason for the meeting?",["To postpone the website launch","To coordinate preparation of a revised homepage","To recruit additional sales staff","To choose a new photographer"],1,["La date de lancement du 8 juillet reste inchangée.","L'équipe organise la nouvelle page demandée pour jeudi.","Aucun recrutement n'est évoqué.","Les photos sont déjà prêtes."]],["What does Nina need to complete her work?",["A new payment system","Approval of the launch date","A spreadsheet containing current prices","Photographs of the products"],2,["Les écrans de paiement sont reportés à vendredi.","La date est déjà fixée.","Elle attend les tarifs actualisés, que C lui enverra.","Les photos sont prêtes."]],["What will the first speaker do?",["Inform the sales team","Finish the payment screens","Update the spreadsheet","Review the homepage before sending it to the client"],3,["Cette tâche revient au troisième interlocuteur.","Nina s'occupera des écrans de paiement.","Le troisième interlocuteur possède déjà le tableur final.","Le premier interlocuteur demande à vérifier la page avant de la transmettre."]]]}],[{"title":"A railway station announcement","turns":[["A","Attention passengers travelling to Bristol on the nine twenty service. Due to engineering work near Westbury, your train will now leave from platform six, rather than platform two. Departure is expected at nine thirty-five. Passengers with onward connections from Bristol should speak to a member of staff at the information desk before boarding. If you have already purchased a ticket for the nine twenty service, you do not need to exchange it. We apologise for the inconvenience."]],"questions":[["Who is the announcement intended for?",["Passengers travelling to Bristol","Railway maintenance staff","Visitors to a tourist information centre","Passengers arriving from Westbury"],0,["L'annonce s'adresse aux voyageurs du train à destination de Bristol.","Les travaux expliquent le changement mais les agents ne sont pas destinataires.","Le guichet d'information concerne les voyageurs.","Le train va à Bristol ; il ne s'agit pas d'une annonce pour les arrivées."]],["From which platform will the train depart?",["Two","Six","Nine","Thirty-five"],1,["Le quai 2 était prévu initialement.","Le nouveau quai annoncé est le 6.","Nine correspond aux heures annoncées.","Thirty-five indique les minutes du nouvel horaire."]],["What should passengers with onward connections do?",["Buy a new ticket","Wait on the original platform","Consult a member of staff before boarding","Travel to Westbury first"],2,["Le billet existant reste valable.","Le quai a changé.","L'annonce demande de consulter un agent au guichet avant l'embarquement.","Aucun détour individuel par Westbury n'est demandé."]]]},{"title":"A company voicemail","turns":[["A","Hello, you've reached the technical support team at Linton Office Systems. Our telephone lines are currently experiencing unusually high demand. If your printer or scanner is not working, please consult the troubleshooting guide on our website before requesting a service visit. For enquiries about invoices, press two and you'll be transferred to our accounts team. If you wish to speak to a technician, leave your name, telephone number and equipment model after the tone. We aim to return calls within two working hours. Please note that our offices close at five thirty today."]],"questions":[["Why might callers hear this message?",["The company has moved premises.","All service contracts have expired.","Technicians are attending a conference.","The telephone lines are unusually busy."],3,["Aucun déménagement n'est annoncé.","Les contrats ne sont pas mentionnés.","La raison de l'absence de réponse immédiate n'est pas une conférence.","La demande téléphonique est exceptionnellement forte."]],["What should someone with a faulty printer do first?",["Read the online troubleshooting guide","Press two to contact accounts","Request a replacement printer","Visit the office before five thirty"],0,["Le message recommande le guide en ligne avant toute demande d'intervention.","Le service comptable traite les factures.","Aucun remplacement n'est annoncé.","L'heure de fermeture ne constitue pas une consigne de déplacement."]],["What information are callers asked to leave for a technician?",["The amount on their last invoice","Their equipment model","The date they bought their office","Their preferred payment method"],1,["Les factures relèvent du service comptable.","Il faut indiquer le modèle de l'appareil en plus du nom et du téléphone.","La date d'achat du bureau n'est pas demandée.","Aucun mode de paiement n'est requis."]]]},{"title":"A radio advertisement","turns":[["A","Is your team looking for a flexible place to work? Brookfield Business Hub offers fully equipped desks, private meeting rooms and high-speed internet, just five minutes from the central train station. Throughout March, new members who sign up for a three-month membership will receive a twenty per cent discount on their first month. Meeting rooms are available to book separately. To see the facilities before making a decision, join one of our free guided tours, every Tuesday and Thursday at twelve noon. Book your tour through our website. We look forward to welcoming you."]],"questions":[["What is being advertised?",["A railway season ticket","An internet repair service","A shared workspace","A training course"],2,["La gare sert de repère géographique.","Internet est une prestation comprise, pas l'objet principal de la publicité.","Le message présente des bureaux et espaces de réunion flexibles.","Aucune formation n'est proposée."]],["What is a condition for receiving the discount?",["Booking a private meeting room","Taking a tour on Thursday","Paying for a full year","Signing up for three months during March"],3,["Les salles se réservent séparément.","La visite est facultative et gratuite.","L'offre concerne trois mois et non un an.","Les nouveaux membres s'inscrivant pour trois mois en mars bénéficient de la réduction sur le premier mois."]],["How can people arrange to visit the facilities?",["Make a tour booking online","Buy a ticket at the railway station","Send a printed application","Telephone the meeting room staff"],0,["Il faut réserver la visite guidée sur le site internet.","La gare n'est qu'un repère.","Aucun formulaire papier n'est demandé.","La méthode annoncée est la réservation en ligne."]]]},{"title":"A conference announcement","turns":[["A","Good morning, delegates, and welcome to the Northway Retail Conference. Before today's programme begins, I'd like to draw your attention to a couple of changes. The session on sustainable packaging was originally scheduled for Room Four at eleven o'clock. It will now take place in the main auditorium at the same time, as more people have registered than expected. The afternoon workshop on customer feedback remains in Room Two, but will begin at two fifteen instead of two. Lunch will be served in the exhibition area from twelve thirty. Updated programmes are available at the registration desk. Please collect one during the morning break."]],"questions":[["What is the purpose of the announcement?",["To invite people to register for next year's conference","To inform delegates about programme changes","To explain how packaging is manufactured","To introduce a new catering company"],1,["L'annonce concerne la conférence en cours.","L'orateur présente deux modifications du programme.","L'emballage durable est le sujet d'une session, pas celui de l'annonce.","Le déjeuner est mentionné sans présentation d'un prestataire."]],["Why has the sustainable packaging session been moved?",["The speaker will arrive late.","Room Four is being renovated.","More participants registered than anticipated.","The exhibition area is closed."],2,["Aucun retard d'intervenant n'est mentionné.","Aucun travail n'est signalé.","Le nombre d'inscrits est supérieur aux attentes.","La zone d'exposition accueillera le déjeuner."]],["What are delegates asked to do during the morning break?",["Attend the lunchtime exhibition","Return to Room Four","Book a meeting with the organiser","Collect a revised programme"],3,["Le déjeuner commence à 12 h 30.","La session de la salle 4 a changé de lieu.","L'annonce ne demande pas de rendez-vous.","Les participants doivent récupérer un programme actualisé au bureau d'inscription."]]]}]]};
+  const byId=id=>document.getElementById(id);
+  const root=byId('p34body'), lessons=byId('p34lessons');
+  const letters='ABCD';
+  let part=0, step=0, score=0, selected=[], checked=false, transcript=!Speech.ok, started=false;
+  function node(tag,parent,content,cls){
+    const x=document.createElement(tag);if(cls)x.className=cls;
+    if(content!==undefined)x.textContent=content;parent.appendChild(x);return x;
+  }
+  function button(parent,label,action,cls='btn'){
+    const b=node('button',parent,label,cls);b.type='button';b.addEventListener('click',action);return b;
+  }
+  function stop(){
+    if(Speech.ok){try{window.speechSynthesis.cancel();}catch(e){}}
+    root.querySelectorAll('.speaking').forEach(b=>b.classList.remove('speaking'));
+  }
+  ['Part 3 · Conversations','Part 4 · Annonces'].forEach((title,i)=>{
+    const group=node('details',lessons);group.style.margin='10px 0';
+    node('summary',group,title+' — 6 leçons').style.cursor='pointer';
+    bank.lessons[i].forEach(([heading,body])=>{
+      const d=node('details',group);d.style.margin='8px 0 8px 12px';
+      node('summary',d,heading).style.cursor='pointer';node('p',d,body);
+    });
+  });
+  function resetChoices(){selected=[null,null,null];checked=false;}
+  function start(i){stop();part=i;step=0;score=0;started=true;transcript=!Speech.ok;resetChoices();render(true);}
+  function render(focus){
+    root.replaceChildren();
+    const pool=bank.parts[part];
+    if(step===pool.length){
+      const h=node('h3',root,'Part '+(part+3)+' · Résultat : '+score+' / '+(pool.length*3));h.tabIndex=-1;
+      node('p',root,'Entraînement terminé. Reprends les leçons, puis réessaie si nécessaire.');
+      button(root,'Recommencer',()=>start(part),'btn primary');if(focus)h.focus();return;
+    }
+    const pack=pool[step];
+    const title=node('h3',root,'Part '+(part+3)+' · '+(part===0?'Conversation':'Annonce')+' '+(step+1)+' / '+pool.length);title.tabIndex=-1;
+    node('p',root,'Lis les trois questions, écoute le document, puis sélectionne une réponse par question.');
+    const controls=node('div',root);controls.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:8px 0';
+    if(Speech.ok){
+      button(controls,'🔊 Écouter '+(part===0?'la conversation':'l’annonce'),e=>{stop();Speech.sayTurns(pack.turns,e.currentTarget);},'btn primary');
+      button(controls,'Arrêter la lecture',()=>stop());
+    }
+    const transcriptBox=node('div',root,undefined,'note');transcriptBox.style.margin='10px 0';transcriptBox.id='p34transcript';transcriptBox.hidden=!(transcript||checked);
+    node('p',transcriptBox,pack.title);
+    pack.turns.forEach(([speaker,line])=>node('p',transcriptBox,(part===0?'Interlocuteur '+speaker+' : ':'')+line));
+    if(Speech.ok&&!checked){
+      const toggle=button(controls,transcript?'Masquer la transcription':'Afficher la transcription',()=>{
+        transcript=!transcript;transcriptBox.hidden=!transcript;toggle.textContent=transcript?'Masquer la transcription':'Afficher la transcription';toggle.setAttribute('aria-pressed',String(transcript));
+      });
+      toggle.setAttribute('aria-pressed',String(transcript));toggle.setAttribute('aria-controls','p34transcript');
+    }
+    const groups=[];
+    pack.questions.forEach(([question,options,answer,feedback],qi)=>{
+      const field=node('fieldset',root);field.style.cssText='min-width:0;margin:12px 0;padding:10px;border:1px solid currentColor;border-radius:8px';
+      node('legend',field,(step*3+qi+1)+'. '+question).style.cssText='max-width:100%;overflow-wrap:anywhere';
+      const opts=[];
+      options.forEach((option,i)=>{
+        const b=button(field,letters[i]+' — '+option,()=>{
+          selected[qi]=i;opts.forEach((x,j)=>{x.setAttribute('aria-pressed',String(j===i));x.classList.toggle('primary',j===i);});
+          submit.disabled=selected.some(x=>x===null);
+        },'btn'+(selected[qi]===i?' primary':''));
+        b.style.cssText='display:block;width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere;margin:6px 0';
+        b.setAttribute('aria-pressed',String(selected[qi]===i));b.disabled=checked;opts.push(b);
+        if(checked){const p=node('p',field,(i===answer?'✓ ':'✗ ')+letters[i]+' — '+feedback[i]);p.style.margin='4px 0 10px';}
+      });
+      if(checked)node('p',field,selected[qi]===answer?'Bonne réponse !':'Bonne réponse : '+letters[answer]+'.');
+      groups.push(opts);
+    });
+    let submit;
+    if(!checked){
+      submit=button(root,'Vérifier mes trois réponses',()=>{
+        if(checked||selected.some(x=>x===null))return;
+        stop();checked=true;score+=pack.questions.filter((q,i)=>selected[i]===q[2]).length;render(true);
+      },'btn primary');submit.disabled=selected.some(x=>x===null);
+    }else{
+      const total=pack.questions.filter((q,i)=>selected[i]===q[2]).length;
+      const result=node('p',root,'Résultat de ce document : '+total+' / 3');result.setAttribute('role','status');
+      button(root,step+1===pool.length?'Voir le résultat':'Document suivant',()=>{stop();step++;resetChoices();render(true);},'btn primary');
+    }
+    if(focus)title.focus();
+  }
+  byId('p34start3').addEventListener('click',()=>start(0));
+  byId('p34start4').addEventListener('click',()=>start(1));
+  // Stop this lab's playback when leaving the Listening view via site navigation.
+  document.addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(started&&n&&n.getAttribute('data-nav')!=='listening'&&root.querySelector('.speaking'))stop();});
 })();
 
 let listenState=null;
