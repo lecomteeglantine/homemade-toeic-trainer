@@ -2470,7 +2470,7 @@ function fmtTime(s){ s=Math.max(0,s); const m=Math.floor(s/60), x=s%60; return m
 function renderChronoMenu(){
   if(typeof mock!=="undefined" && mock) stopMock();
   const r=$("#chronoRun"); if(r) r.hidden=true; const rr=$("#chronoResult"); if(rr) rr.hidden=true;
-  const m=$("#chronoMenu"); m.hidden=false; m.innerHTML=""; m.insertAdjacentHTML("beforeend", '<div class="card" style="border-left:5px solid var(--teal);margin-bottom:16px"><span class="pill teal">Nouveau</span><h3 style="margin:12px 0 6px">Simulation longue · 200 questions</h3><p style="margin:0 0 12px">Listening : 100 questions, 45 min ; Reading : 100 questions, 75 min. Écoute approchée par synthèse vocale, transcription et navigation possibles. Résultat brut, pas un test officiel.</p><button class="btn primary" onclick="startMock()">Lancer la simulation longue</button></div>');
+  const m=$("#chronoMenu"); m.hidden=false; m.innerHTML=""; m.insertAdjacentHTML("beforeend", '<div class="card" style="border-left:5px solid var(--teal);margin-bottom:16px"><span class="pill teal">Nouveau</span><h3 style="margin:12px 0 6px">Simulation longue · 200 questions</h3><p style="margin:0 0 12px">Listening : 100 questions, 45 min ; Reading : 100 questions, 75 min. Écoute approchée par synthèse vocale, audio unique et transcription au bilan ; navigation possible. Résultat brut, pas un test officiel.</p><button class="btn primary" onclick="startMock()">Lancer la simulation longue</button></div>');
   const opts=[{n:10,s:300,label:"Rapide"},{n:15,s:480,label:"Standard"},{n:24,s:720,label:"Complet"}];
   const grid=el("div",{class:"grid g3"});
   opts.forEach(o=>{
@@ -2484,7 +2484,7 @@ function renderChronoMenu(){
   m.insertAdjacentHTML("beforeend",'<div class="note" style="margin-top:14px">Le minuteur tourne m\u00eame si tu changes de question. \u00c0 z\u00e9ro, l\'examen se termine automatiquement.</div>');
 }
 function startExam(n,secs){
- const pool=shuffle(QUESTIONS.slice()).slice(0,n);exam={pool,i:0,sel:new Array(pool.length).fill(null),left:secs,duration:secs,deadline:Date.now()+secs*1000,timer:null,w60:false,w10:false};
+ let pool=shuffle(QUESTIONS.slice()).slice(0,n);if(window.HT&&typeof HT.chronoBalance==='function')pool=HT.chronoBalance(pool,Math.random);exam={pool,i:0,sel:new Array(pool.length).fill(null),left:secs,duration:secs,deadline:Date.now()+secs*1000,timer:null,w60:false,w10:false};
  $("#chronoMenu").hidden=true;$("#chronoResult").hidden=true;$("#chronoRun").hidden=false;
  exam.timer=setInterval(tickExam,1000);renderExamQ();
 }
@@ -4458,7 +4458,7 @@ go("home");
 })();
 </script>
 
-<script src="ht-kit.js?v=20261220-44"></script>
+<script src="ht-kit.js?v=20261220-44b"></script>
 <script src="ht-errors.js"></script>
 <script>
 /* ===================== DÉFI DU JOUR + SÉRIE (ajouté) =====================
