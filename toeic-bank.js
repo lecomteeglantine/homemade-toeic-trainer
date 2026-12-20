@@ -1,7 +1,7 @@
 /* ============================================================
-   Homemade TOEIC Trainer — shared TOEIC bank v31
-   Consolidated on 2026-12-17.
-   Linguistic audit is integrated directly in this source file.
+   Homemade TOEIC Trainer — shared TOEIC bank v36
+   Individual distractor audit completed on 2026-12-20.
+   All 222 questions contain explicit per-distractor explanations in this source file.
    Correct-answer positions are deterministically balanced A/B/C/D.
    Per-option diagnostic explanations are remapped with their options.
    ============================================================ */
@@ -3893,19 +3893,19 @@ window.TOEIC_BANK.QUESTIONS = [
       "have been"
     ],
     "a": 0,
-    "why": "« Manager » est un sujet singulier → verbe singulier → is.",
+    "why": "Le sujet singulier the manager exige is.",
     "dx": {
       "1": {
         "t": "forme",
-        "note": "« are » ne s'accorde pas avec le sujet singulier the manager."
+        "note": "Are s’accorde avec un sujet pluriel ou you, non the manager."
       },
       "2": {
         "t": "temps",
-        "note": "Pour une affirmation ordinaire au passé avec un sujet singulier, on attendrait was ; ici aucun contexte ne justifie de toute façon un passé ou un irréel en were."
+        "note": "Were n’est pas le prétérit ordinaire d’un sujet singulier ; il faudrait was."
       },
       "3": {
         "t": "temps",
-        "note": "« have been » impose un present perfect inutile ici : le présent simple suffit."
+        "note": "Have been exige un sujet pluriel ou I/you ; au present perfect avec ce sujet, ce serait has been."
       }
     }
   },
@@ -3921,7 +3921,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "have"
     ],
     "a": 1,
-    "why": "Le sujet est « the list » (singulier), pas « applicants » → is."
+    "why": "Is s’accorde avec le noyau singulier list.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Are est pluriel ; le sujet est the list et non applicants."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Were est une forme passée plurielle ; une affirmation au passé avec the list demanderait was."
+      },
+      "3": {
+        "t": "temps",
+        "note": "Have ne peut pas introduire à lui seul l’adjectif available ; un perfect copulatif demanderait has been."
+      }
+    }
   },
   {
     "id": "A03-001",
@@ -3935,7 +3949,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "having"
     ],
     "a": 2,
-    "why": "« Each » est singulier → has."
+    "why": "Has s’accorde avec each employee, sujet singulier.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Have ne s’accorde pas avec each employee, sujet singulier."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Are est pluriel ; en outre, have au sens de possession s’emploie normalement au présent simple."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Having n’est pas un verbe conjugué ; la phrase principale en exige un."
+      }
+    }
   },
   {
     "id": "A05-002",
@@ -3949,7 +3977,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "is"
     ],
     "a": 3,
-    "why": "« The number of… » prend un verbe singulier → is."
+    "why": "Is s’accorde avec the number of complaints, dont le noyau est number.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Are ne s’accorde pas avec the number, singulier."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Were serait pluriel dans une déclaration au passé ; le sujet est the number."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Have been est pluriel ; la forme singulière serait has been."
+      }
+    }
   },
   {
     "id": "B01-001",
@@ -3963,7 +4005,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "attends"
     ],
     "a": 0,
-    "why": "Après une préposition (for), on utilise le gérondif → attending."
+    "why": "Attending est la forme en -ing exigée après la préposition for.",
+    "dx": {
+      "1": {
+        "t": "forme",
+        "note": "Attend est une base verbale, non la forme nominale attendue après for."
+      },
+      "2": {
+        "t": "temps",
+        "note": "Attended est un participe passé/prétérit, non un gérondif."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Attends est une forme conjuguée de troisième personne ; on ne conjugue pas ainsi après for."
+      }
+    }
   },
   {
     "id": "B05-001",
@@ -3977,7 +4033,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "hired"
     ],
     "a": 1,
-    "why": "« decide » est suivi de l'infinitif → to hire."
+    "why": "Decide to + base verbale est la construction correcte.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Decide ne se construit pas directement avec la base hire."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Decide n’est pas suivi directement d’un gérondif pour annoncer une décision d’agir."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Hired est du passé/participe ; le complément de decided doit être un infinitif."
+      }
+    }
   },
   {
     "id": "C01-001",
@@ -3991,7 +4061,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "has submit"
     ],
     "a": 2,
-    "why": "Action subie au passé → was submitted."
+    "why": "Was submitted est le passif au prétérit : le rapport a été remis hier.",
+    "dx": {
+      "0": {
+        "t": "temps",
+        "note": "Submitted seul est un prétérit actif qui ferait du rapport l’auteur de la soumission."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Submitting est une forme non conjuguée ; il manque le verbe qui porte le temps et la voix."
+      },
+      "3": {
+        "t": "temps",
+        "note": "Has submit est incorrect : le perfect exige un participe passé, et le passif has been submitted."
+      }
+    }
   },
   {
     "id": "C02-001",
@@ -4005,7 +4089,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "be completed"
     ],
     "a": 3,
-    "why": "Après un modal, le passif se construit avec be + participe passé : must be completed. Le complément by every applicant confirme que le formulaire reçoit l’action."
+    "why": "Must be completed = modal + be + participe passé ; every applicant est l’agent.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Must complete est actif : le formulaire ne peut pas remplir lui-même quelque chose et by every applicant indique l’agent."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Must completed omet be et met un participe après le modal au lieu d’une base verbale."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Be complete décrit un état ; by every applicant exige une action effectuée par chacun, non cet adjectif."
+      }
+    }
   },
   {
     "id": "D03-001",
@@ -4019,7 +4117,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "since"
     ],
     "a": 0,
-    "why": "« by » = au plus tard (date limite) ; « until » = jusqu'à."
+    "why": "By fixe la date limite : au plus tard vendredi.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Until marque la durée continue jusqu’à vendredi ; submit est un événement ponctuel."
+      },
+      "2": {
+        "t": "sens",
+        "note": "During demande une période et signifie pendant ; il ne signifie pas au plus tard."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Since exprime un point de départ dans le passé, pas une échéance future."
+      }
+    }
   },
   {
     "id": "D05-001",
@@ -4033,7 +4145,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "While"
     ],
     "a": 1,
-    "why": "« Despite » est suivi d'un nom → Despite the delay."
+    "why": "Despite introduit le nom the delay et exprime la concession.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Although introduit une proposition avec sujet et verbe, pas le groupe nominal the delay."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Because demande une proposition : because the project was delayed ; devant un nom, because of."
+      },
+      "3": {
+        "t": "forme",
+        "note": "While demande une proposition ; il ne peut pas introduire the delay seul."
+      }
+    }
   },
   {
     "id": "D06-001",
@@ -4047,7 +4173,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "while"
     ],
     "a": 2,
-    "why": "« because of » + nom ; « because » + sujet et verbe."
+    "why": "Because of + nom exprime la cause de l’annulation.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Because doit être suivi d’une proposition complète, par exemple because the weather was bad."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Although introduit une concession et nécessite sujet et verbe."
+      },
+      "3": {
+        "t": "sens",
+        "note": "While introduit une proposition temporelle ou contrastive, non bad weather seul."
+      }
+    }
   },
   {
     "id": "E04-001",
@@ -4061,7 +4201,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "hold"
     ],
     "a": 3,
-    "why": "Collocation correcte : hold a meeting."
+    "why": "Hold a meeting signifie tenir/organiser une réunion.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Catch signifie attraper ou prendre un transport ; on ne catch pas une réunion."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Realise signifie prendre conscience ou réaliser un projet, pas organiser une réunion."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Support signifie soutenir ; il ne signifie pas tenir une réunion."
+      }
+    }
   },
   {
     "id": "E08-001",
@@ -4075,13 +4229,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "programme"
     ],
     "a": 0,
-    "why": "Expression figée : ahead of schedule (en avance)."
+    "why": "Ahead of schedule signifie avant l’échéance prévue.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Planning désigne la planification, non l’expression de l’avance sur un calendrier."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Organisation désigne une structure ou l’organisation d’une activité."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Programme désigne un programme d’activités, non la locution usuelle pour une livraison en avance."
+      }
+    }
   },
   {
     "id": "E09-001",
     "dom": "Collocations",
     "skill": "Service client",
-    "stem": "A customer submitted a ____.",
+    "stem": "A customer who was unhappy with the service submitted a formal ____.",
     "opts": [
       "accusation",
       "complaint",
@@ -4089,7 +4257,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "regret"
     ],
     "a": 1,
-    "why": "On dit submit/file a complaint."
+    "why": "Submit a complaint signifie déposer une réclamation.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Accusation commencerait par an et signifie une accusation, plus grave qu’une réclamation."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Dissatisfaction désigne le mécontentement ; on l’exprime, on dépose une complaint."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Regret désigne le regret ; submit a regret n’est pas l’expression d’une réclamation."
+      }
+    },
+    "legacyStem": "A customer submitted a ____."
   },
   {
     "id": "E10-001",
@@ -4103,7 +4286,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "attend"
     ],
     "a": 2,
-    "why": "Make a decision est la collocation standard. En anglais britannique, take a decision existe aussi : il n'est donc pas utilisé comme distracteur."
+    "why": "Make a decision signifie prendre une décision (take a decision est aussi possible en anglais britannique).",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Perform s’emploie avec une tâche, une opération ou une performance, pas une décision."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Conduct s’emploie notamment avec an investigation ou a survey."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Attend signifie assister à un événement, non prendre une décision."
+      }
+    }
   },
   {
     "id": "E10-002",
@@ -4117,7 +4314,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "take"
     ],
     "a": 3,
-    "why": "Take responsibility for = assumer la responsabilité de."
+    "why": "Take responsibility for signifie assumer la responsabilité de.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Perform signifie effectuer une tâche ; on assume une responsabilité plutôt qu’on ne l’effectue."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Attend signifie être présent à un événement ou s’occuper de quelqu’un avec to."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Raise signifie soulever ou augmenter ; il ne signifie pas assumer la responsabilité."
+      }
+    }
   },
   {
     "id": "E11-001",
@@ -4131,7 +4342,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "conduct"
     ],
     "a": 0,
-    "why": "Meet a deadline = respecter une date limite."
+    "why": "Meet a deadline signifie respecter une échéance.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Perform signifie effectuer une tâche ; une échéance n’est pas une tâche à exécuter."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Attend signifie assister à un événement ; le délai doit être respecté."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Conduct signifie mener une activité ou une enquête, non respecter une échéance."
+      }
+    }
   },
   {
     "id": "E11-002",
@@ -4145,7 +4370,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "delivered"
     ],
     "a": 1,
-    "why": "Reach an agreement = parvenir à un accord."
+    "why": "Reach an agreement signifie parvenir à un accord.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Perform signifie exécuter une tâche, pas parvenir à un accord."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Attend signifie assister à un événement ; un accord n’est pas une réunion."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Deliver signifie livrer/remettre quelque chose, non parvenir à un compromis."
+      }
+    }
   },
   {
     "id": "E12-001",
@@ -4159,7 +4398,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "conduct"
     ],
     "a": 2,
-    "why": "Place an order = passer une commande."
+    "why": "Place an order signifie passer une commande.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Attend signifie assister à un événement, pas commander."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Reach signifie atteindre un objectif ou un accord, pas passer une commande."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Conduct signifie mener une activité, une enquête ou une expérience."
+      }
+    }
   },
   {
     "id": "E12-002",
@@ -4173,7 +4426,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "raise"
     ],
     "a": 3,
-    "why": "Raise awareness = sensibiliser / accroître la sensibilisation."
+    "why": "Raise awareness of signifie faire mieux connaître ou sensibiliser à.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Reach signifie atteindre une cible ; on accroît la prise de conscience avec raise."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Attend signifie assister à un événement, non sensibiliser."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Conduct signifie mener une enquête ou une activité."
+      }
+    }
   },
   {
     "id": "E13-001",
@@ -4182,12 +4449,26 @@ window.TOEIC_BANK.QUESTIONS = [
     "stem": "Next month, the marketing team will ____ a survey of existing clients to measure satisfaction.",
     "opts": [
       "conduct",
-      "postpone",
+      "raise",
       "attend",
       "reach"
     ],
     "a": 0,
-    "why": "Conduct a survey = mener une enquête."
+    "why": "Conduct a survey signifie réaliser une enquête.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Raise s’emploie avec awareness, funds ou a question, non pour mener une enquête."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Attend signifie assister à un événement ; l’équipe mène ici l’enquête."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Reach signifie atteindre une cible, non administrer une enquête."
+      }
+    }
   },
   {
     "id": "E13-002",
@@ -4201,7 +4482,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "lift"
     ],
     "a": 1,
-    "why": "launch a product = lancer un produit."
+    "why": "Launch a product signifie lancer un produit sur le marché.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Raise signifie augmenter ou soulever ; on raise funds, pas un nouveau produit."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Throw signifie jeter ou lancer physiquement, non commercialiser."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Lift signifie soulever ou lever ; il ne signifie pas mettre un produit sur le marché."
+      }
+    }
   },
   {
     "id": "E14-001",
@@ -4215,7 +4510,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "gather"
     ],
     "a": 2,
-    "why": "attract customers = attirer des clients."
+    "why": "Attract customers signifie attirer des clients grâce à un avantage commercial.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Call signifie appeler ; les prix bas ne téléphonent pas aux clients."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Invite signifie inviter explicitement ; le mécanisme des prix est d’attirer des acheteurs."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Gather signifie rassembler ; le contexte concerne l’attrait commercial, non un rassemblement."
+      }
+    }
   },
   {
     "id": "E14-002",
@@ -4229,7 +4538,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "handle"
     ],
     "a": 3,
-    "why": "Handle a complaint = traiter / gérer une réclamation."
+    "why": "Handle complaints signifie gérer les réclamations et chercher une solution.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Hold signifie tenir ou détenir ; les réclamations doivent être traitées."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Reach signifie atteindre ; il ne décrit pas la gestion d’une réclamation."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Attend seul signifie assister à ; attend to a complaint serait possible, mais to manque ici."
+      }
+    }
   },
   {
     "id": "E15-001",
@@ -4243,7 +4566,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "postpone"
     ],
     "a": 0,
-    "why": "Attend a conference = assister à une conférence. Assist signifie aider."
+    "why": "Attend a conference signifie assister à une conférence.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Assist signifie aider ; en anglais, assister à un événement se traduit par attend."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Schedule signifie programmer ; les 300 délégués viennent en personne, ils ne fixent pas la date."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Postpone signifie reporter ; ce n’est pas le rôle de délégués qui viennent assister à l’événement."
+      }
+    }
   },
   {
     "id": "E15-002",
@@ -4257,7 +4594,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "speak"
     ],
     "a": 1,
-    "why": "give a presentation = faire une présentation."
+    "why": "Give a presentation signifie faire une présentation.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Tell introduit une personne ou un récit : tell a story, mais non tell a presentation."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Say introduit des paroles ou un propos, non une présentation en tant qu’activité."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Speak s’emploie par exemple dans speak to the board, pas speak a presentation."
+      }
+    }
   },
   {
     "id": "E16-001",
@@ -4271,7 +4622,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "reach"
     ],
     "a": 2,
-    "why": "Sign a contract = signer un contrat."
+    "why": "Sign a contract signifie apposer sa signature pour formaliser le contrat.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Attend signifie assister ; un contrat n’est pas un événement auquel on assiste."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Conduct signifie mener une activité, non signer un document."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Reach s’emploie avec an agreement, mais sign avec le document contractuel final."
+      }
+    }
   },
   {
     "id": "E16-002",
@@ -4285,7 +4650,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "fill"
     ],
     "a": 3,
-    "why": "Fill a vacant position = pourvoir un poste vacant."
+    "why": "Fill a vacant position signifie pourvoir un poste vacant.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Finish signifie terminer un travail ; un poste vacant doit être pourvu."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Arrange signifie organiser une activité, non recruter pour un poste vacant."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Attend signifie assister à un événement."
+      }
+    }
   },
   {
     "id": "E17-001",
@@ -4299,7 +4678,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "high"
     ],
     "a": 0,
-    "why": "boost sales = doper les ventes."
+    "why": "Boost sales signifie stimuler fortement les ventes.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Grow up signifie grandir au sens de devenir adulte ; grow sales, sans up, serait possible."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Raise up signifie soulever ou élever physiquement ; raise sales sans up serait plus envisageable."
+      },
+      "3": {
+        "t": "sens",
+        "note": "High est un adjectif ou adverbe, non un verbe transitif ici."
+      }
+    }
   },
   {
     "id": "E17-002",
@@ -4313,7 +4706,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "short"
     ],
     "a": 1,
-    "why": "cut costs = réduire les coûts."
+    "why": "Cut costs signifie réduire les coûts.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Lower down désigne plutôt un déplacement vers le bas ; lower costs sans down serait correct."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Decrease costs serait possible sans down ; decrease down costs n’est pas la construction."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Short est un adjectif ; short costs ne signifie pas réduire les coûts."
+      }
+    }
   },
   {
     "id": "E18-001",
@@ -4327,7 +4734,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "large"
     ],
     "a": 2,
-    "why": "heavy traffic = circulation dense."
+    "why": "Heavy traffic signifie une circulation dense, susceptible de ralentir le trajet.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Strong qualifie par exemple un vent ou un argument, pas la densité de la circulation."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Big ne s’emploie pas normalement pour quantifier du trafic routier."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Large qualifie une taille ou un ensemble ; on dit heavy traffic ou a large volume of traffic."
+      }
+    }
   },
   {
     "id": "E18-002",
@@ -4341,13 +4762,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "competitive"
     ],
     "a": 3,
-    "why": "competitive prices = prix compétitifs."
+    "why": "Competitive prices sont des prix suffisamment attractifs par rapport à la concurrence.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Concurrent signifie simultané, non avantageux face à la concurrence."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Competing décrit des offres qui sont en concurrence entre elles ; le prix attractif est competitive."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Rival qualifie un concurrent ou son offre, pas le caractère avantageux des prix."
+      }
+    }
   },
   {
     "id": "E18-003",
     "dom": "Collocations",
     "skill": "Adjectif + nom",
-    "stem": "Make sure your passport is ____ before travelling.",
+    "stem": "Check that your passport has not expired. It must be ____ before you travel.",
     "opts": [
       "valid",
       "valuable",
@@ -4355,13 +4790,28 @@ window.TOEIC_BANK.QUESTIONS = [
       "value"
     ],
     "a": 0,
-    "why": "a valid passport = un passeport en cours de validité."
+    "why": "Valid signifie en cours de validité, donc non expiré.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Valuable signifie précieux ou de grande valeur, pas en cours de validité."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Available signifie disponible ; cela ne garantit pas que le passeport soit encore valable."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Value est un nom ou un verbe ; après be on attend ici un adjectif."
+      }
+    },
+    "legacyStem": "Make sure your passport is ____ before travelling."
   },
   {
     "id": "E18-004",
     "dom": "Collocations",
     "skill": "Adjectif + nom",
-    "stem": "We are working to a very ____ schedule this month.",
+    "stem": "There is no spare time between tasks: we are working to a very ____ schedule this month.",
     "opts": [
       "narrow",
       "tight",
@@ -4369,7 +4819,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "wide"
     ],
     "a": 1,
-    "why": "A tight schedule = un emploi du temps très serré."
+    "why": "Tight schedule signifie un calendrier serré, sans marge de temps.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Narrow signifie étroit, mais ne décrit pas usuellement un calendrier chargé."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Loose schedule signifierait un programme flexible, contraire à no spare time."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Wide signifie large au sens de largeur ou d’étendue, pas serré dans le temps."
+      }
+    },
+    "legacyStem": "We are working to a very ____ schedule this month."
   },
   {
     "id": "E19-001",
@@ -4383,7 +4848,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "by"
     ],
     "a": 2,
-    "why": "in advance = à l'avance."
+    "why": "In advance signifie avant le moment prévu, à l’avance.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "On advance n’est pas la locution signifiant à l’avance."
+      },
+      "1": {
+        "t": "sens",
+        "note": "At advance n’est pas la locution idiomatique."
+      },
+      "3": {
+        "t": "sens",
+        "note": "By advance n’est pas la locution usuelle ; by introduit généralement une échéance précise."
+      }
+    }
   },
   {
     "id": "E19-002",
@@ -4397,7 +4876,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "in"
     ],
     "a": 3,
-    "why": "in charge of = responsable de."
+    "why": "In charge of signifie responsable de.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "On charge of n’est pas l’expression correcte."
+      },
+      "1": {
+        "t": "sens",
+        "note": "At charge of n’est pas une expression anglaise usuelle."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Under the charge of signifierait sous la responsabilité de, mais under charge of ne décrit pas le responsable."
+      }
+    }
   },
   {
     "id": "E19-003",
@@ -4406,12 +4899,26 @@ window.TOEIC_BANK.QUESTIONS = [
     "stem": "I'm writing ____ behalf of the marketing department.",
     "opts": [
       "on",
-      "in",
+      "for",
       "at",
       "by"
     ],
     "a": 0,
-    "why": "on behalf of = au nom de."
+    "why": "On behalf of signifie au nom de ou pour le compte de.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "For behalf of n’est pas une locution standard ; for the marketing department serait une autre construction."
+      },
+      "2": {
+        "t": "sens",
+        "note": "At behalf of n’est pas la locution standard."
+      },
+      "3": {
+        "t": "sens",
+        "note": "By behalf of n’est pas la construction idiomatique."
+      }
+    }
   },
   {
     "id": "E19-004",
@@ -4422,16 +4929,30 @@ window.TOEIC_BANK.QUESTIONS = [
       "in",
       "on",
       "at",
-      "to"
+      "by"
     ],
     "a": 1,
-    "why": "on schedule = dans les temps."
+    "why": "On schedule signifie conformément au calendrier prévu.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "In schedule n’est pas l’expression pour arriver dans les temps."
+      },
+      "2": {
+        "t": "sens",
+        "note": "At schedule n’est pas l’expression usuelle."
+      },
+      "3": {
+        "t": "sens",
+        "note": "By schedule n’est pas la locution idiomatique pour une arrivée dans les temps."
+      }
+    }
   },
   {
     "id": "E20-001",
     "dom": "Collocations",
     "skill": "Réunions",
-    "stem": "Could you ____ the minutes during the meeting?",
+    "stem": "Could you ____ the minutes during the meeting, recording the decisions as they are made?",
     "opts": [
       "make",
       "bring",
@@ -4439,7 +4960,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "hold"
     ],
     "a": 2,
-    "why": "Take the minutes = rédiger le compte rendu officiel d'une réunion. En anglais britannique, do the minutes existe également : do a donc été retiré des distracteurs."
+    "why": "Take the minutes signifie rédiger le compte rendu officiel d’une réunion.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Make the minutes n’est pas la tournure standard pour prendre les notes officielles."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Bring the minutes signifierait apporter un compte rendu existant, non consigner les décisions en cours."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Hold signifie tenir une réunion, mais il ne s’emploie pas pour consigner ses décisions."
+      }
+    },
+    "legacyStem": "Could you ____ the minutes during the meeting?"
   },
   {
     "id": "E20-002",
@@ -4453,7 +4989,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "raise"
     ],
     "a": 3,
-    "why": "Raise funds = lever des fonds."
+    "why": "Raise funds signifie lever des fonds auprès de sources de financement.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Attend signifie assister à un événement, non obtenir de l’argent."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Hold funds signifie détenir des fonds, pas les obtenir auprès d’investisseurs."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Conduct signifie mener une activité ou une enquête."
+      }
+    }
   },
   {
     "id": "E20-003",
@@ -4467,7 +5017,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "gained"
     ],
     "a": 0,
-    "why": "meet a target = atteindre un objectif."
+    "why": "Meet a target signifie atteindre un objectif ; met est le prétérit de meet.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Reach a target serait correct sans up ; reached up their targets ne convient pas."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Arrive est normalement intransitif et introduit un lieu avec at/in."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Gain signifie acquérir quelque chose, mais ne désigne pas le respect d’un objectif chiffré."
+      }
+    }
   },
   {
     "id": "E20-004",
@@ -4481,7 +5045,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "give"
     ],
     "a": 1,
-    "why": "make an appointment = prendre rendez-vous."
+    "why": "Make an appointment signifie prendre rendez-vous.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Take an appointment n’est pas la tournure standard en anglais britannique pour prendre rendez-vous."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Do an appointment ne signifie pas fixer un rendez-vous."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Give an appointment pourrait désigner le fait d’attribuer un rendez-vous à quelqu’un ; l’usager souhaite ici en prendre un."
+      }
+    }
   },
   {
     "id": "F04-001",
@@ -4495,7 +5073,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "set up"
     ],
     "a": 2,
-    "why": "put off = reporter."
+    "why": "Put off signifie reporter à plus tard.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Carry out signifie effectuer ; until next week indique ici un report, pas une exécution."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Look into signifie examiner un problème, non déplacer la date d’une réunion."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Set up signifie organiser ou instaurer, mais ne signifie pas repousser une date à la semaine suivante."
+      }
+    }
   },
   {
     "id": "F05-001",
@@ -4509,13 +5101,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "called off"
     ],
     "a": 3,
-    "why": "call off = annuler."
+    "why": "Call off signifie annuler ; called off est ici le participe passé au passif.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Back up signifie sauvegarder ou soutenir, non annuler."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Fill out signifie remplir un formulaire."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Log in signifie se connecter à un système."
+      }
+    }
   },
   {
     "id": "F06-001",
     "dom": "Phrasal verbs",
     "skill": "Carry out",
-    "stem": "The engineers will ____ a series of safety tests.",
+    "stem": "The engineers will ____ the safety tests, recording the results before approval is granted.",
     "opts": [
       "carry out",
       "put off",
@@ -4523,7 +5129,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "set up"
     ],
     "a": 0,
-    "why": "carry out = effectuer, réaliser (une tâche, un test)."
+    "why": "Carry out signifie effectuer les essais et non simplement les préparer.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Put off signifie reporter, ce qui ne permet pas de relever les résultats avant l’autorisation."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Look into signifie enquêter sur un problème, non réaliser les essais eux-mêmes."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Set up signifie mettre en place le matériel ou le dispositif, pas exécuter les essais et noter leurs résultats."
+      }
+    },
+    "legacyStem": "The engineers will ____ a series of safety tests."
   },
   {
     "id": "F07-001",
@@ -4537,7 +5158,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "hand in"
     ],
     "a": 1,
-    "why": "set up = créer, configurer, mettre en place."
+    "why": "Set up signifie créer ou configurer un nouveau compte.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Fill out signifie compléter un formulaire, pas configurer un compte."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Take over signifie prendre le contrôle d’une activité existante."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Hand in signifie remettre un document."
+      }
+    }
   },
   {
     "id": "F08-001",
@@ -4551,7 +5186,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "run out"
     ],
     "a": 2,
-    "why": "Fill in a form est la formulation britannique courante ; fill out est également fréquent, notamment en anglais américain."
+    "why": "Fill in signifie remplir un formulaire en anglais britannique ; fill out est aussi courant, notamment aux États-Unis.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Bring up signifie évoquer un sujet ou élever un enfant."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Back up signifie sauvegarder ou soutenir."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Run out signifie être à court ou s’épuiser, et prend of devant le produit manquant."
+      }
+    }
   },
   {
     "id": "F09-001",
@@ -4565,7 +5214,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "look into"
     ],
     "a": 3,
-    "why": "look into = examiner, enquêter sur."
+    "why": "Look into signifie examiner/enquêter sur une réclamation.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Put off signifie reporter ; le service annonce une investigation suivie d’une réponse."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Call off signifie annuler un événement, non enquêter sur une réclamation."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Take off signifie décoller, enlever ou connaître un démarrage rapide."
+      }
+    }
   },
   {
     "id": "F10-001",
@@ -4579,13 +5242,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "log in"
     ],
     "a": 0,
-    "why": "turn down = refuser, décliner."
+    "why": "Turn down a job offer signifie refuser une offre d’emploi.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Hand out signifie distribuer des documents ou objets, non refuser."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Set up signifie créer ou organiser, non décliner une offre."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Log in signifie se connecter à un compte informatique."
+      }
+    }
   },
   {
     "id": "F11-001",
     "dom": "Phrasal verbs",
     "skill": "Take over",
-    "stem": "A larger firm will ____ the company next year.",
+    "stem": "The sale has been agreed: a larger firm will ____ the company next year and become its new owner.",
     "opts": [
       "take off",
       "take over",
@@ -4593,13 +5270,28 @@ window.TOEIC_BANK.QUESTIONS = [
       "carry out"
     ],
     "a": 1,
-    "why": "take over = reprendre, racheter (une entreprise)."
+    "why": "Take over signifie prendre le contrôle ou racheter l’entreprise.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Take off signifie décoller ou retirer quelque chose, non reprendre une entreprise."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Look into signifie examiner ou enquêter ; cela n’implique pas l’acquisition."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Carry out signifie effectuer une tâche ou une opération, non prendre possession de l’entreprise."
+      }
+    },
+    "legacyStem": "A larger firm will ____ the company next year."
   },
   {
     "id": "F12-001",
     "dom": "Phrasal verbs",
     "skill": "Lay off",
-    "stem": "The factory had to ____ 50 workers after the merger.",
+    "stem": "To reduce staffing costs after the merger, the factory had to ____ 50 workers.",
     "opts": [
       "hand in",
       "back up",
@@ -4607,7 +5299,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "go over"
     ],
     "a": 2,
-    "why": "lay off = licencier (pour raisons économiques)."
+    "why": "Lay off signifie licencier pour des raisons économiques, notamment de réduction des coûts.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Hand in signifie remettre un document, non licencier du personnel."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Back up signifie soutenir ou sauvegarder ; la réduction des effectifs vise au contraire des suppressions de postes."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Go over signifie revoir ou passer en revue, non supprimer des postes."
+      }
+    },
+    "legacyStem": "The factory had to ____ 50 workers after the merger."
   },
   {
     "id": "F13-001",
@@ -4621,7 +5328,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "hand in"
     ],
     "a": 3,
-    "why": "hand in = rendre, remettre (un document)."
+    "why": "Hand in signifie remettre un document avant la date limite.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Hand out signifie distribuer ; les stagiaires doivent remettre leur propre travail."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Run out signifie manquer de quelque chose et prend of devant le nom."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Check in signifie s’enregistrer, notamment à l’hôtel ou à l’aéroport."
+      }
+    }
   },
   {
     "id": "F14-001",
@@ -4635,13 +5356,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "sign up"
     ],
     "a": 0,
-    "why": "hand out = distribuer."
+    "why": "Hand out signifie distribuer les brochures aux visiteurs.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Bring up signifie évoquer un sujet ; une brochure doit être distribuée."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Fill out signifie compléter un formulaire, et non donner une brochure au public."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Sign up signifie s’inscrire à une activité, généralement avec for."
+      }
+    }
   },
   {
     "id": "F15-001",
     "dom": "Phrasal verbs",
     "skill": "Run out of",
-    "stem": "The office has ____ printer paper again.",
+    "stem": "We cannot print any documents because the office has ____ printer paper again.",
     "opts": [
       "cut back on",
       "run out of",
@@ -4649,7 +5384,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "put up with"
     ],
     "a": 1,
-    "why": "run out of = être à court de, manquer de."
+    "why": "Run out of signifie ne plus avoir de papier du tout.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Cut back on signifie réduire l’utilisation ; cela n’implique pas une absence totale de papier."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Catch up on signifie rattraper un retard, non épuiser des fournitures."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Put up with signifie supporter une situation désagréable, pas être à court de fournitures."
+      }
+    },
+    "legacyStem": "The office has ____ printer paper again."
   },
   {
     "id": "F16-001",
@@ -4663,7 +5413,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "take off"
     ],
     "a": 2,
-    "why": "go over = passer en revue, revoir."
+    "why": "Go over signifie examiner à nouveau les chiffres.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Come up with signifie inventer ou proposer ; one more time indique ici une relecture, pas une création."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Drop off signifie déposer quelque chose."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Take off signifie décoller ou retirer quelque chose, non relire des chiffres."
+      }
+    }
   },
   {
     "id": "F17-001",
@@ -4677,7 +5441,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "brought up"
     ],
     "a": 3,
-    "why": "bring up = soulever (un sujet, un point)."
+    "why": "Brought up signifie soulevé ou évoqué un point lors de la discussion.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Set up signifie créer ou organiser ; ce n’est pas l’expression pour évoquer un point."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Filled out signifie rempli un formulaire."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Logged in signifie s’est connecté à un système."
+      }
+    }
   },
   {
     "id": "F18-001",
@@ -4691,13 +5469,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "carry out"
     ],
     "a": 0,
-    "why": "back up = sauvegarder."
+    "why": "Back up signifie sauvegarder une copie des fichiers avant une opération risquée.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Check out signifie vérifier, examiner ou quitter un hôtel ; examiner ne crée pas de copie."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Turn down signifie refuser ou réduire un réglage."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Carry out signifie effectuer une tâche, mais ne signifie pas copier des fichiers pour les protéger."
+      }
+    }
   },
   {
     "id": "F19-001",
     "dom": "Phrasal verbs",
     "skill": "Drop off",
-    "stem": "Could you ____ these documents at reception?",
+    "stem": "These documents are ready to be delivered. Could you ____ them at reception?",
     "opts": [
       "pick up",
       "drop off",
@@ -4705,7 +5497,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "go over"
     ],
     "a": 1,
-    "why": "drop off = déposer (quelque chose quelque part)."
+    "why": "Drop off signifie déposer les documents à destination.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Pick up signifie récupérer ; les documents sont déjà prêts à être déposés à l’accueil."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Run out signifie manquer de quelque chose et ne peut pas prendre them ainsi."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Go over signifie examiner ou relire, non livrer."
+      }
+    },
+    "legacyStem": "Could you ____ these documents at reception?"
   },
   {
     "id": "F20-001",
@@ -4719,7 +5526,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "hand in"
     ],
     "a": 2,
-    "why": "pick up = aller chercher, récupérer (quelqu'un/quelque chose)."
+    "why": "Pick up signifie aller chercher quelqu’un à un point de rendez-vous.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Bring up signifie évoquer un sujet ou élever un enfant ; il ne décrit pas le trajet depuis l’aéroport."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Fill out signifie remplir un formulaire."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Hand in signifie remettre un document, non aller chercher des visiteurs."
+      }
+    }
   },
   {
     "id": "F21-001",
@@ -4733,7 +5554,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "check in"
     ],
     "a": 3,
-    "why": "check in = s'enregistrer (hôtel, aéroport)."
+    "why": "Check in signifie s’enregistrer à l’arrivée à l’hôtel.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Take over signifie reprendre le contrôle d’une activité."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Lay off signifie licencier du personnel."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Look into signifie enquêter sur quelque chose et requiert un complément."
+      }
+    }
   },
   {
     "id": "F22-001",
@@ -4747,7 +5582,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "cut back on"
     ],
     "a": 0,
-    "why": "get back to (someone) = recontacter, répondre à quelqu'un."
+    "why": "Get back to someone signifie recontacter quelqu’un une fois les informations obtenues.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Catch up on signifie rattraper un retard accumulé ; on catch up on work, pas on you dans ce sens."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Put up with signifie supporter quelqu’un ou quelque chose, non répondre."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Cut back on signifie réduire une consommation ou une dépense."
+      }
+    }
   },
   {
     "id": "F23-001",
@@ -4761,7 +5610,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "turn down"
     ],
     "a": 1,
-    "why": "catch up on = rattraper (du retard sur)."
+    "why": "Catch up on signifie rattraper le retard pris dans ses courriels.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Come up with signifie inventer une idée ou solution, non traiter une boîte de réception en retard."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Sign up for signifie s’inscrire à un service ou programme."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Turn down signifie refuser ou réduire un réglage, pas rattraper des courriels."
+      }
+    }
   },
   {
     "id": "F24-001",
@@ -4775,7 +5638,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "set up"
     ],
     "a": 2,
-    "why": "cut back on = réduire, diminuer (des dépenses)."
+    "why": "Cut back on signifie réduire les dépenses de déplacement.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Carry out signifie effectuer une tâche ; les frais ne sont pas une opération à réaliser."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Hand out signifie distribuer quelque chose, non réaliser des économies."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Set up signifie créer ou mettre en place, pas diminuer."
+      }
+    }
   },
   {
     "id": "F25-001",
@@ -4789,7 +5666,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "come up with"
     ],
     "a": 3,
-    "why": "Come up with = trouver / concevoir une idée ou une solution. From scratch indique qu'il faut la créer, pas simplement la revoir."
+    "why": "Come up with signifie élaborer ou trouver une nouvelle idée ou solution.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Go over signifie revoir une stratégie existante ; from scratch indique qu’elle reste à créer."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Drop off signifie déposer un objet."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Check in signifie s’enregistrer ou prendre des nouvelles, non concevoir une stratégie."
+      }
+    }
   },
   {
     "id": "F26-001",
@@ -4803,13 +5694,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "ran out"
     ],
     "a": 0,
-    "why": "point out = signaler, faire remarquer."
+    "why": "Pointed out signifie a signalé les erreurs repérées.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Handed in signifie a remis un document, non signalé des erreurs."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Backed up signifie a étayé ou sauvegardé quelque chose, non identifié des erreurs."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Ran out signifie s’est épuisé ; il faudrait ran out of suivi de ce qui manque."
+      }
+    }
   },
   {
     "id": "F27-001",
     "dom": "Phrasal verbs",
     "skill": "Sort out",
-    "stem": "Could you ____ this billing issue for the client?",
+    "stem": "The customer needs the error corrected, not merely discussed. Could you ____ this billing issue?",
     "opts": [
       "take off",
       "sort out",
@@ -4817,13 +5722,28 @@ window.TOEIC_BANK.QUESTIONS = [
       "sign up"
     ],
     "a": 1,
-    "why": "sort out = régler, résoudre (un problème)."
+    "why": "Sort out signifie régler le problème et rétablir une facturation correcte.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Take off signifie décoller ou retirer quelque chose ; il ne signifie pas résoudre une erreur de facturation."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Bring up signifie évoquer le problème ; la consigne demande de le résoudre, pas seulement d’en parler."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Sign up signifie s’inscrire, et ne décrit pas la résolution d’un problème."
+      }
+    },
+    "legacyStem": "Could you ____ this billing issue for the client?"
   },
   {
     "id": "F28-001",
     "dom": "Phrasal verbs",
     "skill": "Follow up",
-    "stem": "Remember to ____ on your application next week.",
+    "stem": "You have already submitted your application. Remember to ____ on it next week to ask about the outcome.",
     "opts": [
       "catch up",
       "fill out",
@@ -4831,7 +5751,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "turn down"
     ],
     "a": 2,
-    "why": "follow up (on) = relancer, faire un suivi."
+    "why": "Follow up on signifie relancer pour obtenir des informations sur la suite.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Catch up on signifie rattraper un retard ; l’inscription est déjà envoyée et il faut prendre des nouvelles."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Fill out signifie remplir ; fill out on it est incorrect et le formulaire est déjà envoyé."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Turn down signifie refuser ; turn down on it n’est pas la construction."
+      }
+    },
+    "legacyStem": "Remember to ____ on your application next week."
   },
   {
     "id": "F29-001",
@@ -4845,13 +5780,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "sign up for"
     ],
     "a": 3,
-    "why": "Sign up for = s'inscrire à. Le contexte précise qu'il faut réserver une place."
+    "why": "Sign up for signifie s’inscrire à un programme de formation.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Hand in signifie remettre un document, pas réserver une place dans une formation."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Look into signifie se renseigner ; cela ne suffit pas pour garantir une place."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Lay off signifie licencier."
+      }
+    }
   },
   {
     "id": "F30-001",
     "dom": "Phrasal verbs",
     "skill": "Find out",
-    "stem": "We need to ____ why sales dropped last month.",
+    "stem": "We do not yet know the reason for last month's fall in sales. We need to ____ why sales dropped.",
     "opts": [
       "find out",
       "put off",
@@ -4859,13 +5808,28 @@ window.TOEIC_BANK.QUESTIONS = [
       "check in"
     ],
     "a": 0,
-    "why": "find out = découvrir, apprendre (une information)."
+    "why": "Find out signifie découvrir l’information encore inconnue.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Put off signifie reporter, non découvrir une cause."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Go over signifie revoir ou examiner une information déjà disponible ; ici on cherche la cause inconnue."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Check in signifie s’enregistrer ou prendre des nouvelles ; il n’introduit pas une interrogation indirecte ainsi."
+      }
+    },
+    "legacyStem": "We need to ____ why sales dropped last month."
   },
   {
     "id": "F31-001",
     "dom": "Phrasal verbs",
     "skill": "Take off",
-    "stem": "Sales really began to ____ after the ad campaign.",
+    "stem": "Orders tripled after the advertising campaign: sales really began to ____ afterwards.",
     "opts": [
       "break down",
       "take off",
@@ -4873,7 +5837,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "drop off"
     ],
     "a": 1,
-    "why": "take off = décoller, démarrer fort (ventes, activité)."
+    "why": "Take off signifie décoller, connaître une augmentation rapide des ventes.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Break down signifie tomber en panne ou se décomposer, non augmenter fortement."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Hand out signifie distribuer quelque chose ; les ventes ne distribuent pas d’objets."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Drop off signifie diminuer ; le succès de la campagne indique au contraire une hausse."
+      }
+    },
+    "legacyStem": "Sales really began to ____ after the ad campaign."
   },
   {
     "id": "F32-001",
@@ -4887,7 +5866,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "signed up"
     ],
     "a": 2,
-    "why": "break down = tomber en panne."
+    "why": "Broke down signifie est tombé en panne.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Checked in signifie s’est enregistré ; un véhicule ne s’enregistre pas sur l’autoroute ainsi."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Handed out signifie a distribué quelque chose et exige un objet."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Signed up signifie s’est inscrit à une activité ou un service."
+      }
+    }
   },
   {
     "id": "F33-001",
@@ -4901,7 +5894,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "turned out"
     ],
     "a": 3,
-    "why": "turn out = s'avérer, se révéler (finalement)."
+    "why": "Turned out to be signifie s’est finalement avéré être.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Ran out signifie s’est épuisé ou a manqué de quelque chose ; ne se construit pas avec to be ainsi."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Filled out signifie a complété un formulaire."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Logged in signifie s’est connecté à un système."
+      }
+    }
   },
   {
     "id": "G06-001",
@@ -4915,7 +5922,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "invoice"
     ],
     "a": 0,
-    "why": "Dans ce contexte, shipment désigne l'envoi / la cargaison : consignment est le synonyme le plus précis."
+    "why": "Consignment désigne un envoi de marchandises, comme shipment dans cette phrase.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Payment désigne un paiement, pas le contenu expédié."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Supplier désigne le fournisseur, non l’envoi."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Invoice désigne la facture qui peut accompagner l’envoi."
+      }
+    }
   },
   {
     "id": "G10-001",
@@ -4929,7 +5950,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "reduced"
     ],
     "a": 1,
-    "why": "postpone ≈ delay (reporter), pas annuler."
+    "why": "Delayed signifie retardé/reporté, comme postponed dans ce contexte.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Cancelled signifie annulé définitivement ou supprimé, non simplement reporté."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Organised signifie organisé, sans notion de report."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Reduced signifie réduit, sans changement de date nécessaire."
+      }
+    }
   },
   {
     "id": "G11-001",
@@ -4943,7 +5978,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "store"
     ],
     "a": 2,
-    "why": "purchase ≈ buy (acheter)."
+    "why": "Buy signifie acheter, comme purchase.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Sell signifie vendre, l’action inverse de buy."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Return signifie rendre ou retourner un produit."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Store signifie entreposer ou stocker."
+      }
+    }
   },
   {
     "id": "G12-001",
@@ -4957,21 +6006,50 @@ window.TOEIC_BANK.QUESTIONS = [
       "help"
     ],
     "a": 3,
-    "why": "assist ≈ help (aider). Attention : assist ≠ « assister à » (= attend)."
+    "why": "Help signifie aider, comme assist.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Attend signifie assister à un événement, faux ami d’assist pour un francophone."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Watch signifie regarder ou surveiller."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Replace signifie remplacer."
+      }
+    }
   },
   {
     "id": "G13-001",
     "dom": "Synonymes",
     "skill": "Paraphrases",
-    "stem": "« require » est le plus proche de :",
+    "stem": "In “This job requires experience”, “requires” is closest in meaning to:",
     "opts": [
-      "need",
-      "offer",
-      "reduce",
-      "accept"
+      "needs",
+      "offers",
+      "reduces",
+      "accepts"
     ],
     "a": 0,
-    "why": "require ≈ need (exiger, demander)."
+    "why": "Needs signifie nécessite ; le poste exige de l’expérience.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Offers signifie propose ou offre, non exige."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Reduces signifie réduit, et ne désigne pas une condition nécessaire."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Accepts signifie accepte ; cela ne signifie pas que l’expérience est exigée."
+      }
+    },
+    "legacyStem": "« require » est le plus proche de :"
   },
   {
     "id": "G14-001",
@@ -4985,7 +6063,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "send"
     ],
     "a": 1,
-    "why": "obtain ≈ get/acquire (obtenir)."
+    "why": "Get signifie obtenir, comme obtain.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Lose signifie perdre, sens opposé d’obtenir."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Share signifie partager."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Send signifie envoyer, non obtenir."
+      }
+    }
   },
   {
     "id": "G15-001",
@@ -4999,7 +6091,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "repeat"
     ],
     "a": 2,
-    "why": "modify ≈ change/alter (modifier)."
+    "why": "Change signifie modifier ou changer, comme modify.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Cancel signifie annuler ; modify conserve l’objet en le modifiant."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Approve signifie approuver."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Repeat signifie répéter sans nécessairement modifier."
+      }
+    }
   },
   {
     "id": "G16-001",
@@ -5013,7 +6119,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "continue"
     ],
     "a": 3,
-    "why": "Comme verbe, resume = continue/restart, reprendre après une interruption. À ne pas confondre avec le nom résumé / CV."
+    "why": "Continue signifie continuer après une interruption, le sens de resume ici.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Finish signifie terminer, alors que la réunion va reprendre."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Summarise signifie résumer ; le verbe resume ne signifie pas faire un résumé."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Reduce signifie réduire."
+      }
+    }
   },
   {
     "id": "G17-001",
@@ -5027,7 +6147,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "empty"
     ],
     "a": 0,
-    "why": "sufficient ≈ enough (suffisant)."
+    "why": "Enough signifie suffisant, comme sufficient.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Extra signifie supplémentaire, au-delà d’une quantité déjà définie."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Limited signifie limité, pas nécessairement suffisant."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Empty signifie vide, sans contenu."
+      }
+    }
   },
   {
     "id": "G18-001",
@@ -5041,7 +6175,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "damaged"
     ],
     "a": 1,
-    "why": "Dans ce contexte, complimentary = free of charge, offert. Le mot peut aussi signifier « élogieux » dans d'autres contextes."
+    "why": "Free signifie gratuit dans ce contexte : le petit-déjeuner est offert.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Expensive signifie coûteux, opposé à offert."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Optional signifie facultatif ; le mot ne précise pas le prix."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Damaged signifie endommagé."
+      }
+    }
   },
   {
     "id": "G19-001",
@@ -5055,7 +6203,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "polite"
     ],
     "a": 2,
-    "why": "Dans prompt reply, prompt signifie rapide / sans délai."
+    "why": "Quick signifie rapide ; prompt reply est une réponse donnée sans délai.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Late signifie tardif, contraire à prompt."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Careful signifie soigneux, sans idée de rapidité."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Polite signifie poli, sans préciser le délai de réponse."
+      }
+    }
   },
   {
     "id": "G20-001",
@@ -5069,7 +6231,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "dependable"
     ],
     "a": 3,
-    "why": "reliable ≈ dependable/trustworthy (fiable)."
+    "why": "Dependable signifie digne de confiance, fiable, comme reliable.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Cheap signifie bon marché, pas nécessairement fiable."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Modern signifie moderne, sans indication de fiabilité."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Temporary signifie temporaire."
+      }
+    }
   },
   {
     "id": "G21-001",
@@ -5083,7 +6259,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "temporary"
     ],
     "a": 0,
-    "why": "mandatory ≈ compulsory/required (obligatoire)."
+    "why": "Compulsory signifie obligatoire, comme mandatory.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Optional signifie facultatif, contraire d’obligatoire."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Occasional signifie occasionnel, et n’exprime pas une obligation."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Temporary signifie temporaire."
+      }
+    }
   },
   {
     "id": "G22-001",
@@ -5097,7 +6287,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "final"
     ],
     "a": 1,
-    "why": "additional ≈ extra (supplémentaire)."
+    "why": "Extra signifie supplémentaire, comme additional.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Fewer signifie moins d’éléments dénombrables, non davantage."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Missing signifie manquant."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Final signifie dernier ou définitif, non supplémentaire."
+      }
+    }
   },
   {
     "id": "G23-001",
@@ -5111,7 +6315,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "official"
     ],
     "a": 2,
-    "why": "Dans brief meeting, brief = short / concise."
+    "why": "Short signifie de courte durée, le sens de brief meeting.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Detailed signifie détaillé, et n’implique pas une réunion courte."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Loud signifie bruyant."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Official signifie officiel, sans précision de durée."
+      }
+    }
   },
   {
     "id": "G24-001",
@@ -5125,7 +6343,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "yearly"
     ],
     "a": 3,
-    "why": "annual ≈ yearly (annuel)."
+    "why": "Yearly signifie annuel, tous les ans, comme annual.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Monthly signifie mensuel, tous les mois."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Daily signifie quotidien, tous les jours."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Weekly signifie hebdomadaire, toutes les semaines."
+      }
+    }
   },
   {
     "id": "G25-001",
@@ -5139,7 +6371,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "move"
     ],
     "a": 0,
-    "why": "expand ≈ grow/enlarge (se développer, s'agrandir)."
+    "why": "Grow signifie se développer ou grandir, comme expand.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Reduce signifie réduire, sens opposé."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Close signifie fermer, non agrandir."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Move signifie déplacer, sans nécessairement étendre."
+      }
+    }
   },
   {
     "id": "G26-001",
@@ -5148,12 +6394,26 @@ window.TOEIC_BANK.QUESTIONS = [
     "stem": "In “We are recruiting for a vacant position”, “vacant” is closest to:",
     "opts": [
       "busy",
-      "available",
+      "unfilled",
       "new",
       "clean"
     ],
     "a": 1,
-    "why": "A vacant position est un poste disponible / non pourvu."
+    "why": "Unfilled signifie non pourvu : personne n’occupe encore le poste.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Busy signifie occupé ou animé, pas vacant."
+      },
+      "2": {
+        "t": "sens",
+        "note": "New signifie nouveau ; un poste existant peut également être vacant."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Clean signifie propre, sans rapport avec le recrutement."
+      }
+    }
   },
   {
     "id": "G27-001",
@@ -5167,7 +6427,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "heavy"
     ],
     "a": 2,
-    "why": "durable ≈ long-lasting (résistant, durable)."
+    "why": "Long-lasting signifie qui dure longtemps, comme durable.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Fragile signifie facilement cassable, contraire de durable."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Cheap signifie peu cher, sans garantie de durée de vie."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Heavy signifie lourd, pas durable."
+      }
+    }
   },
   {
     "id": "G28-001",
@@ -5181,7 +6455,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "private"
     ],
     "a": 3,
-    "why": "confidential ≈ private/secret (confidentiel)."
+    "why": "Private signifie non destiné à être rendu public, le synonyme le plus proche ici.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Public signifie accessible au public, contrairement à confidential."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Official signifie officiel ; une information officielle peut être publique ou confidentielle."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Urgent signifie urgent, sans indication de confidentialité."
+      }
+    }
   },
   {
     "id": "G29-001",
@@ -5195,7 +6483,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "begin"
     ],
     "a": 0,
-    "why": "terminate ≈ end (mettre fin à, résilier)."
+    "why": "End signifie mettre fin à, comme terminate.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Renew signifie renouveler, donc prolonger ou recommencer."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Extend signifie prolonger."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Begin signifie commencer, sens opposé."
+      }
+    }
   },
   {
     "id": "G30-001",
@@ -5209,7 +6511,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "available"
     ],
     "a": 1,
-    "why": "competent ≈ capable/skilled (compétent)."
+    "why": "Capable signifie apte/compétent, comme competent.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Unavailable signifie indisponible, sans rapport avec les compétences."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Friendly signifie aimable, pas nécessairement compétent."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Available signifie disponible, non qualifié."
+      }
+    }
   },
   {
     "id": "G31-001",
@@ -5223,7 +6539,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "recent"
     ],
     "a": 2,
-    "why": "relevant ≈ pertinent/applicable (pertinent)."
+    "why": "Pertinent signifie directement en rapport avec le sujet, comme relevant.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Useless signifie inutile ; relevant signifie en rapport avec le sujet."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Outdated signifie dépassé ou obsolète, non sans rapport avec le sujet."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Recent signifie récent ; une information récente n’est pas nécessairement pertinente."
+      }
+    }
   },
   {
     "id": "G32-001",
@@ -5237,7 +6567,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "charge"
     ],
     "a": 3,
-    "why": "fee ≈ charge/cost (frais, redevance)."
+    "why": "Charge signifie montant facturé, le synonyme le plus proche de fee (frais).",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Refund signifie remboursement, argent rendu."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Discount signifie réduction de prix."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Bonus signifie prime ou avantage supplémentaire."
+      }
+    }
   },
   {
     "id": "G33-001",
@@ -5251,7 +6595,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "reliable"
     ],
     "a": 0,
-    "why": "Innovative décrit quelque chose qui introduit des idées ou méthodes nouvelles et originales."
+    "why": "New and original décrit une idée ou méthode novatrice.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Traditional signifie traditionnel, souvent opposé à innovant."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Cheap signifie bon marché, sans rapport avec l’innovation."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Reliable signifie fiable, non nécessairement innovant."
+      }
+    }
   },
   {
     "id": "G34-001",
@@ -5265,7 +6623,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "rarely"
     ],
     "a": 1,
-    "why": "approximately ≈ roughly/about (environ)."
+    "why": "Roughly signifie environ, comme approximately.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Exactly signifie exactement, contraire de l’approximation."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Barely signifie à peine et ne désigne pas une approximation autour d’une valeur."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Rarely signifie rarement et indique la fréquence."
+      }
+    }
   },
   {
     "id": "G35-001",
@@ -5275,11 +6647,25 @@ window.TOEIC_BANK.QUESTIONS = [
     "opts": [
       "Seats are free of charge",
       "Standing is not allowed",
-      "There are few seats available",
+      "The number of seats is restricted",
       "The room is very large"
     ],
     "a": 2,
-    "why": "limited = en nombre réduit : il reste peu de places."
+    "why": "Limited signifie que le nombre de places assises est limité, sans préciser combien restent libres.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "La phrase concerne la capacité, pas le prix."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Elle ne précise pas si les places debout sont autorisées."
+      },
+      "3": {
+        "t": "sens",
+        "note": "La phrase ne précise pas la taille de la salle."
+      }
+    }
   },
   {
     "id": "G36-001",
@@ -5290,10 +6676,24 @@ window.TOEIC_BANK.QUESTIONS = [
       "Guests must bring their own food",
       "The café will be closed",
       "An extra fee will be charged",
-      "Drinks and light snacks will be available"
+      "Drinks or light snacks will be available."
     ],
     "a": 3,
-    "why": "Refreshments désigne des boissons et de petites collations servies lors d'un événement."
+    "why": "Refreshments désigne des boissons et éventuellement de petites collations prévues pour les participants.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Provided signifie que l’organisateur les met à disposition, non que les invités apportent leur nourriture."
+      },
+      "1": {
+        "t": "sens",
+        "note": "La phrase ne donne aucune information sur la fermeture d’un café."
+      },
+      "2": {
+        "t": "sens",
+        "note": "La phrase ne précise pas si les rafraîchissements sont facturés séparément."
+      }
+    }
   },
   {
     "id": "G37-001",
@@ -5307,7 +6707,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "Travel is not allowed"
     ],
     "a": 0,
-    "why": "extensive travel = de nombreux déplacements."
+    "why": "Extensive travel signifie des déplacements nombreux ou importants exigés par le poste.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "No travel contredit l’exigence explicite de déplacements."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Occasional signifie occasionnel, contraire à extensive dans ce contexte."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Not allowed signifie interdit, alors que requires signifie exige."
+      }
+    }
   },
   {
     "id": "G38-001",
@@ -5321,7 +6735,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "Prices include tax"
     ],
     "a": 1,
-    "why": "subject to change = susceptible d'être modifié."
+    "why": "Subject to change signifie susceptible d’être modifié.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Fixed forever contredit la possibilité de modification."
+      },
+      "2": {
+        "t": "sens",
+        "note": "La phrase ne garantit pas une réduction : les prix peuvent augmenter ou diminuer."
+      },
+      "3": {
+        "t": "sens",
+        "note": "La phrase ne précise rien concernant la taxe."
+      }
+    }
   },
   {
     "id": "H01-001",
@@ -5335,19 +6763,19 @@ window.TOEIC_BANK.QUESTIONS = [
       "j'ai organisé la réunion"
     ],
     "a": 2,
-    "why": "attend = assister à (≠ attendre = wait).",
+    "why": "Attended the meeting signifie a assisté à la réunion.",
     "dx": {
       "0": {
         "t": "fauxami",
-        "note": "Faux ami : attend ressemble à « attendre », mais signifie « assister à »."
+        "note": "Wait signifie attendre ; attended est un faux ami pour un francophone."
       },
       "1": {
-        "t": "sens",
-        "note": "« annuler » = cancel / call off : aucun rapport avec attend."
+        "t": "fauxami",
+        "note": "Cancel signifie annuler."
       },
       "3": {
-        "t": "sens",
-        "note": "« organiser » = organise / hold : ce n'est pas le sens de attend."
+        "t": "fauxami",
+        "note": "Organised signifie a organisé, sans nécessairement y avoir assisté."
       }
     }
   },
@@ -5363,19 +6791,19 @@ window.TOEIC_BANK.QUESTIONS = [
       "en fait"
     ],
     "a": 3,
-    "why": "actually = en fait (≠ actuellement = currently).",
+    "why": "Actually signifie en fait, à vrai dire.",
     "dx": {
       "0": {
         "t": "fauxami",
-        "note": "Actually ne signifie pas « actuellement » (= currently)."
+        "note": "Actuellement se traduit par currently ou at present."
       },
       "1": {
-        "t": "sens",
-        "note": "« finalement » se traduit selon le contexte par eventually / finally, pas par actually."
+        "t": "fauxami",
+        "note": "Finalement se traduit souvent par eventually ou in the end."
       },
       "2": {
         "t": "fauxami",
-        "note": "« éventuellement » se traduit généralement par possibly / perhaps, pas par actually."
+        "note": "Éventuellement se traduit selon le contexte par possibly ou if necessary."
       }
     }
   },
@@ -5385,33 +6813,62 @@ window.TOEIC_BANK.QUESTIONS = [
     "skill": "Réponse indirecte — entraînement Part 2",
     "stem": "« Is the report finished? » → meilleure réponse :",
     "opts": [
-      "It's already on her desk.",
+      "I've already sent the final version to her.",
       "Yes, the report.",
       "On the desk every day.",
       "She is a manager."
     ],
     "a": 0,
-    "why": "Cet item écrit entraîne la logique d'une réponse indirecte de Part 2 ; il ne mesure pas la compréhension orale."
+    "why": "L’envoi de la version finale implique que le rapport est terminé : réponse indirecte pertinente.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Yes, the report est incomplet et n’indique pas clairement si le travail est achevé."
+      },
+      "2": {
+        "t": "sens",
+        "note": "La réponse évoque une fréquence ou un lieu, pas l’état d’avancement."
+      },
+      "3": {
+        "t": "sens",
+        "note": "La fonction de la personne n’indique rien sur l’achèvement du rapport."
+      }
+    }
   },
   {
     "id": "J03-002",
     "dom": "Stratégie",
     "skill": "Inférence — entraînement Part 7",
-    "stem": "« We apologise for any inconvenience caused. » On peut déduire :",
+    "stem": "« Your replacement order has been dispatched at no extra charge. We apologise for any inconvenience caused. » On peut déduire :",
     "opts": [
       "The company changed ownership.",
-      "A problem occurred.",
+      "There was a problem with the original order.",
       "Prices increased.",
       "A new manager was hired."
     ],
     "a": 1,
-    "why": "Cet item court entraîne une inférence de lecture ; il ne remplace pas une véritable question Part 7 sur document."
+    "why": "L’envoi d’une commande de remplacement et les excuses permettent d’inférer un problème avec la commande initiale ; la cause exacte n’est pas donnée.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Aucun élément ne concerne un changement de propriétaire."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Aucun changement de prix n’est mentionné."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Aucun recrutement de responsable n’est mentionné."
+      }
+    },
+    "legacyStem": "« We apologise for any inconvenience caused. » On peut déduire :"
   },
   {
     "id": "C07-001",
     "dom": "Grammaire",
     "skill": "Premier conditionnel",
-    "stem": "If demand increases, production ____.",
+    "stem": "If demand increases next month, production ____ immediately, as set out in our expansion plan.",
     "opts": [
       "increased",
       "would increase",
@@ -5419,21 +6876,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "increasing"
     ],
     "a": 2,
-    "why": "1er conditionnel : if + présent, … will + base verbale.",
+    "why": "Will increase exprime la conséquence future de la condition présentée au présent.",
     "dx": {
       "0": {
-        "t": "temps",
-        "note": "« increased » met la principale au passé : ce n'est pas la structure du premier conditionnel visé ici."
+        "t": "forme",
+        "note": "Increased place la conséquence au passé, incompatible avec next month."
       },
       "1": {
         "t": "temps",
-        "note": "« would increase » correspond à une hypothèse de type second conditionnel ; ici le scénario présenté est réel / possible."
+        "note": "Would increase présente une conséquence hypothétique ; le plan décrit ici une conséquence future prévue."
       },
       "3": {
         "t": "forme",
-        "note": "« increasing » n'est pas une forme verbale conjuguée ici : il manque un auxiliaire."
+        "note": "Increasing n’est pas un verbe conjugué ; la proposition principale en exige un."
       }
-    }
+    },
+    "legacyStem": "If demand increases, production ____."
   },
   {
     "id": "L08-001",
@@ -5447,7 +6905,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "Choisir quand même une réponse"
     ],
     "a": 3,
-    "why": "Il n'y a pas de pénalité supplémentaire pour une mauvaise réponse : mieux vaut répondre à chaque question que laisser une case vide."
+    "why": "Choisir la réponse la plus plausible : une erreur n’entraîne pas de pénalité supplémentaire par rapport à une absence de réponse.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Une case vide ne peut pas rapporter de point."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Sauter toute la partie renonce inutilement à des réponses potentiellement correctes."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Deux réponses au même QCM ne constituent pas une réponse valide."
+      }
+    }
   },
   {
     "id": "C04-001",
@@ -5461,7 +6933,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "where"
     ],
     "a": 0,
-    "why": "« whose » marque la possession (dont la candidature)."
+    "why": "Whose marque la possession : la candidature de l’employé.",
+    "dx": {
+      "1": {
+        "t": "forme",
+        "note": "Who serait sujet d’une relative, mais application est déjà le sujet de was accepted."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Which ne marque pas la possession de l’employé."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Where introduit une relative de lieu ; aucun lieu n’est recherché."
+      }
+    }
   },
   {
     "id": "B02-001",
@@ -5475,7 +6961,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "to follow"
     ],
     "a": 1,
-    "why": "« recommend » est suivi du gérondif → following."
+    "why": "Following est le gérondif employé après recommend lorsque l’on recommande une action en général.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Recommend ne prend pas directement la base follow."
+      },
+      "2": {
+        "t": "temps",
+        "note": "Followed est un participe/prétérit, pas le complément nominal attendu."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Recommend to follow n’est pas la construction standard dans ce contexte ; on dit recommend following ou recommend that someone follow."
+      }
+    }
   },
   {
     "id": "C03-001",
@@ -5489,7 +6989,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "participation"
     ],
     "a": 2,
-    "why": "Relative réduite active → participle en -ing."
+    "why": "Participating réduit who are participating ; les employés participent eux-mêmes.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Participated est une forme passée/participe ; elle ne peut pas former seule une relative active devant must."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Participate introduirait un second verbe conjugué sans pronom relatif ou coordination."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Participation est un nom ; il ne peut pas modifier employees de cette façon."
+      }
+    }
   },
   {
     "id": "C05-001",
@@ -5503,7 +7017,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "frustrated"
     ],
     "a": 3,
-    "why": "La personne ressent l'émotion → -ed (frustrated)."
+    "why": "Frustrated décrit l’émotion ressentie ou le résultat de l’action : les clients ont été frustrés par le retard.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Frustrating signifie qui provoque la frustration ; by the delay indique ce qui a affecté les clients."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Frustrate est une base verbale et ne suit pas were dans cette construction."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Frustration est un nom ; il ne décrit pas l’état des clients après were."
+      }
+    }
   },
   {
     "id": "C06-001",
@@ -5517,7 +7045,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "frustration"
     ],
     "a": 0,
-    "why": "La chose provoque l'émotion → -ing (frustrating)."
+    "why": "Frustrating signifie que le retard provoquait de la frustration.",
+    "dx": {
+      "1": {
+        "t": "forme",
+        "note": "Frustrated décrit normalement l’être qui ressent la frustration, et non le retard qui la cause."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Frustrate est une base verbale ; après was il faut ici un adjectif ou un participe."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Frustration est un nom ; la construction attend un adjectif caractérisant le retard."
+      }
+    }
   },
   {
     "id": "C08-001",
@@ -5531,13 +7073,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "will approve"
     ],
     "a": 1,
-    "why": "2e conditionnel : if + prétérit, … would + base verbale."
+    "why": "Would approve exprime la conséquence imaginaire de If I were the manager.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Approve seul ne donne pas la conséquence hypothétique visée."
+      },
+      "2": {
+        "t": "temps",
+        "note": "Approved place arbitrairement l’action au passé au lieu d’exprimer l’hypothèse."
+      },
+      "3": {
+        "t": "temps",
+        "note": "Will approve exprime une conséquence future réelle, incompatible avec l’irréel If I were the manager."
+      }
+    }
   },
   {
     "id": "C09-001",
     "dom": "Grammaire",
     "skill": "3e conditionnel",
-    "stem": "If they had prepared better, they ____ the contract.",
+    "stem": "They lost the contract last month. If they had prepared better, they ____ it.",
     "opts": [
       "win",
       "would win",
@@ -5545,7 +7101,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "won"
     ],
     "a": 2,
-    "why": "3e conditionnel : if + plus-que-parfait, … would have + participe."
+    "why": "Would have won exprime la conséquence passée qui ne s’est pas réalisée.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Win au présent ne décrit pas une conséquence irréelle passée."
+      },
+      "1": {
+        "t": "temps",
+        "note": "Would win conviendrait à une conséquence présente/future, mais le contrat a déjà été perdu le mois dernier."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Won affirme un événement passé, alors que le contexte précise qu’ils ont perdu le contrat."
+      }
+    },
+    "legacyStem": "If they had prepared better, they ____ the contract."
   },
   {
     "id": "P01-001",
@@ -5559,13 +7130,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "with"
     ],
     "a": 3,
-    "why": "comply with (se conformer à)."
+    "why": "Comply with signifie se conformer à une règle.",
+    "dx": {
+      "0": {
+        "t": "prepo",
+        "note": "Comply in n’est pas la construction pour se conformer à une règle."
+      },
+      "1": {
+        "t": "prepo",
+        "note": "Comply on n’introduit pas la règle à respecter."
+      },
+      "2": {
+        "t": "prepo",
+        "note": "Comply at n’introduit pas une norme ou une politique."
+      }
+    }
   },
   {
     "id": "P02-001",
     "dom": "Connecteurs",
     "skill": "Préposition agree",
-    "stem": "The customer agreed ____ the new terms.",
+    "stem": "The customer reluctantly agreed ____ pay an additional delivery fee.",
     "opts": [
       "to",
       "with",
@@ -5573,7 +7158,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "for"
     ],
     "a": 0,
-    "why": "Agree to + nom / proposition (agree to the terms, agree to a proposal) ; agree to + infinitif (agree to pay) ; agree with + personne / opinion."
+    "why": "Agree to + infinitif signifie consentir à faire quelque chose.",
+    "dx": {
+      "1": {
+        "t": "prepo",
+        "note": "Agree with introduit une personne ou une opinion, pas la base pay."
+      },
+      "2": {
+        "t": "prepo",
+        "note": "Agree on signifie se mettre d’accord sur un sujet et prend un groupe nominal."
+      },
+      "3": {
+        "t": "prepo",
+        "note": "Agree for pay ne constitue pas un complément infinitif valide."
+      }
+    },
+    "legacyStem": "The customer agreed ____ the new terms."
   },
   {
     "id": "A06-001",
@@ -5587,21 +7187,50 @@ window.TOEIC_BANK.QUESTIONS = [
       "succeed"
     ],
     "a": 1,
-    "why": "Après le verbe, il faut un adverbe → successfully."
+    "why": "Successfully est l’adverbe qui indique comment le rapport a été terminé.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Success est un nom ; il ne modifie pas directement completed."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Successful est un adjectif ; il qualifierait un nom ou un sujet après be, non l’action completed."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Succeed est un verbe ; il ne peut pas être placé après completed ainsi."
+      }
+    }
   },
   {
     "id": "D10-001",
     "dom": "Connecteurs",
     "skill": "Between vs Among",
-    "stem": "The prize money was distributed ____ all members of the winning team.",
+    "stem": "There was a general feeling of unease ____ the members of the winning team.",
     "opts": [
       "between",
       "beside",
       "among",
-      "across"
+      "into"
     ],
     "a": 2,
-    "why": "Among est naturel pour une distribution au sein d'un groupe. Évite la fausse règle « between = deux seulement » : between peut aussi s'employer avec plus de deux éléments lorsque les relations sont considérées individuellement."
+    "why": "Among signifie au sein du groupe des membres de l’équipe.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Between convient aux relations entre individus distingués ; ici on décrit un sentiment partagé au sein d’un groupe."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Beside signifie à côté de, relation spatiale sans rapport avec le sentiment collectif."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Into indique un mouvement vers l’intérieur ou une transformation, pas un sentiment au sein du groupe."
+      }
+    },
+    "legacyStem": "The prize money was distributed ____ all members of the winning team."
   },
   {
     "id": "D11-001",
@@ -5615,7 +7244,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "since"
     ],
     "a": 3,
-    "why": "since + point de départ (2021) ; for + durée."
+    "why": "Since fixe le point de départ passé d’une situation prolongée jusqu’au présent.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "For introduit une durée, par exemple for five years, pas un point de départ daté."
+      },
+      "1": {
+        "t": "sens",
+        "note": "During situe un événement à l’intérieur d’une période ; il ne signifie pas depuis 2021."
+      },
+      "2": {
+        "t": "sens",
+        "note": "By fixe une limite à respecter avant ou au plus tard à une date."
+      }
+    }
   },
   {
     "id": "V01-001",
@@ -5629,7 +7272,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "resume"
     ],
     "a": 0,
-    "why": "postpone = reporter ; attend = assister à."
+    "why": "Postpone to next week signifie reporter la réunion à la semaine suivante.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Attend signifie assister à une réunion, mais ne permet pas de modifier sa date avec to."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Assist signifie aider ; c’est un faux ami d’assister à."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Resume signifie reprendre après une interruption, non reporter à une nouvelle date."
+      }
+    }
   },
   {
     "id": "V02-001",
@@ -5643,7 +7300,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "attend"
     ],
     "a": 1,
-    "why": "review = examiner / relire."
+    "why": "Review signifie examiner ou relire attentivement le document.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Assist signifie aider ; on ne vient pas en aide à un document."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Regard signifie considérer quelque chose d’une certaine manière ou regarder ; ce n’est pas l’action de relire un document."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Attend signifie assister à un événement ; attend to signifierait s’occuper de, mais to manque."
+      }
+    }
   },
   {
     "id": "D12-001",
@@ -5654,10 +7325,24 @@ window.TOEIC_BANK.QUESTIONS = [
       "because",
       "although",
       "due to",
-      "despite"
+      "as"
     ],
     "a": 2,
-    "why": "due to + nom ; because + sujet et verbe."
+    "why": "Due to + nom introduit la cause du retard : la tempête.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Because introduit une proposition avec sujet et verbe ; a storm est un nom."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Although introduit une concession et exige une proposition."
+      },
+      "3": {
+        "t": "forme",
+        "note": "As, dans un emploi causal, doit introduire une proposition, par exemple as there was a storm."
+      }
+    }
   },
   {
     "id": "A07-001",
@@ -5671,13 +7356,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "more efficient"
     ],
     "a": 3,
-    "why": "Adjectif long → more + adjectif."
+    "why": "More efficient est le comparatif de l’adjectif efficient.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Efficient est l’adjectif simple ; than appelle ici le comparatif."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Most efficient est un superlatif, qui compare au groupe plutôt qu’à un modèle précis avec than."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Efficiently est un adverbe ; le verbe be attend ici un adjectif qualificatif."
+      }
+    }
   },
   {
     "id": "A08-001",
     "dom": "Grammaire",
     "skill": "Superlatif",
-    "stem": "It is the ____ option available.",
+    "stem": "Of all ten available options, this one is the ____.",
     "opts": [
       "most affordable",
       "affordable",
@@ -5685,7 +7384,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "affordably"
     ],
     "a": 0,
-    "why": "Superlatif → the most + adjectif long."
+    "why": "Most affordable exprime le prix le plus accessible parmi les dix options.",
+    "dx": {
+      "1": {
+        "t": "forme",
+        "note": "Affordable est l’adjectif simple ; le groupe of all ten demande un superlatif."
+      },
+      "2": {
+        "t": "forme",
+        "note": "More affordable est un comparatif ; il ne désigne pas le maximum parmi les dix."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Affordably est un adverbe ; la construction exige ici un adjectif au superlatif."
+      }
+    },
+    "legacyStem": "It is the ____ option available."
   },
   {
     "id": "A09-001",
@@ -5699,7 +7413,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "a number of"
     ],
     "a": 1,
-    "why": "time est indénombrable → much."
+    "why": "Much quantifie le nom indénombrable time dans une phrase négative.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Many quantifie les noms dénombrables pluriels, pas time au sens de durée."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Few quantifie un petit nombre d’éléments dénombrables pluriels."
+      },
+      "3": {
+        "t": "forme",
+        "note": "A number of doit être suivi d’un nom dénombrable pluriel."
+      }
+    }
   },
   {
     "id": "A10-001",
@@ -5713,13 +7441,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "A little"
     ],
     "a": 2,
-    "why": "employees est dénombrable → Few."
+    "why": "Few indique un petit nombre de personnes et convient au pluriel employees.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Little quantifie un nom indénombrable ; employees est dénombrable pluriel."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Much quantifie une quantité indénombrable, non un nombre d’employés."
+      },
+      "3": {
+        "t": "forme",
+        "note": "A little quantifie un nom indénombrable, non employees."
+      }
+    }
   },
   {
     "id": "C10-001",
     "dom": "Grammaire",
     "skill": "Present perfect",
-    "stem": "She ____ here for five years.",
+    "stem": "She still works at this office; she ____ here for five years.",
     "opts": [
       "works",
       "worked",
@@ -5727,21 +7469,51 @@ window.TOEIC_BANK.QUESTIONS = [
       "has worked"
     ],
     "a": 3,
-    "why": "Durée jusqu'à maintenant (for five years) → present perfect."
+    "why": "Has worked relie les cinq années passées à la situation qui continue aujourd’hui.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Works décrit une habitude mais ne relie pas correctement une durée déjà écoulée au présent."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Worked présenterait une période révolue ; still works confirme qu’elle y travaille encore."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Is working décrit une action en cours mais n’exprime pas à lui seul les cinq années déjà écoulées."
+      }
+    },
+    "legacyStem": "She ____ here for five years."
   },
   {
     "id": "C11-001",
     "dom": "Grammaire",
     "skill": "Discours rapporté",
-    "stem": "Yesterday, he said he ____ finish the report by the following Friday.",
+    "stem": "Last month, he said he ____ finish the report by the following Friday, and he did.",
     "opts": [
       "would",
-      "will",
+      "would have",
       "is",
       "has"
     ],
     "a": 0,
-    "why": "Dans ce récit au passé, le futur vu depuis le passé se formule avec would : will → would."
+    "why": "Would exprime le futur vu depuis le moment passé où il a parlé.",
+    "dx": {
+      "1": {
+        "t": "forme",
+        "note": "Would have devrait être suivi du participe passé finished, non finish."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Is suivi de finish est impossible ; un progressif exigerait finishing."
+      },
+      "3": {
+        "t": "temps",
+        "note": "Has suivi de finish est incorrect ; le perfect exigerait finished."
+      }
+    },
+    "legacyStem": "Yesterday, he said he ____ finish the report by the following Friday."
   },
   {
     "id": "C12-001",
@@ -5755,7 +7527,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "where"
     ],
     "a": 1,
-    "why": "Pour une chose, on utilise which."
+    "why": "Which reprend le produit et est sujet de was launched.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Who reprend généralement une personne, alors que l’antécédent est the product."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Whose marque la possession et doit être suivi d’un nom dans cette construction."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Where introduit un lieu ; il ne peut pas être sujet de was launched."
+      }
+    }
   },
   {
     "id": "P03-001",
@@ -5769,13 +7555,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "with"
     ],
     "a": 2,
-    "why": "responsible for (responsable de)."
+    "why": "Responsible for signifie être responsable de quelque chose.",
+    "dx": {
+      "0": {
+        "t": "prepo",
+        "note": "Responsible of n’est pas la construction standard pour le projet dont une personne est chargée."
+      },
+      "1": {
+        "t": "prepo",
+        "note": "Responsible to signifie rendre des comptes à une personne ou une instance, non être chargé d’un projet."
+      },
+      "3": {
+        "t": "prepo",
+        "note": "Responsible with ne désigne pas la responsabilité d’un projet."
+      }
+    }
   },
   {
     "id": "D13-001",
     "dom": "Connecteurs",
     "skill": "However (contraste)",
-    "stem": "The product is very popular; ____, it is quite expensive.",
+    "stem": "The product is very popular; ____, its high price means many customers cannot afford it.",
     "opts": [
       "therefore",
       "moreover",
@@ -5783,7 +7583,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "however"
     ],
     "a": 3,
-    "why": "however = cependant (contraste entre deux idées)."
+    "why": "However introduit la réserve qui contraste avec la popularité.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Therefore indiquerait que la popularité entraîne l’impossibilité de l’acheter ; le texte oppose ces faits."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Moreover ajoute une idée dans la même direction ; ici le second fait nuance la popularité."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Because introduit une cause avec une proposition et ne s’emploie pas isolé entre point-virgule et virgule."
+      }
+    },
+    "legacyStem": "The product is very popular; ____, it is quite expensive."
   },
   {
     "id": "D14-001",
@@ -5797,13 +7612,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "despite"
     ],
     "a": 0,
-    "why": "therefore = par conséquent (conséquence logique)."
+    "why": "Therefore introduit la conséquence de l’augmentation des ventes : l’embauche.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "However marquerait une opposition ; l’embauche découle naturellement de la hausse."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Although introduit une proposition subordonnée concessive, et non un adverbe de liaison isolé."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Despite est une préposition et nécessite un nom ou un gérondif."
+      }
+    }
   },
   {
     "id": "D15-001",
     "dom": "Connecteurs",
     "skill": "Moreover (addition)",
-    "stem": "The hotel is very central. ____, breakfast is included.",
+    "stem": "The hotel offers two advantages: it is very central. ____, breakfast is included.",
     "opts": [
       "Otherwise",
       "Moreover",
@@ -5811,7 +7640,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "However"
     ],
     "a": 1,
-    "why": "moreover = de plus, en outre (ajout d'information)."
+    "why": "Moreover ajoute le second avantage du logement.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Otherwise signifie sinon et introduirait une conséquence en cas contraire."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Because ne peut pas être isolé avec une virgule pour introduire ce second avantage."
+      },
+      "3": {
+        "t": "sens",
+        "note": "However marque une opposition ; les deux faits sont présentés comme des avantages."
+      }
+    },
+    "legacyStem": "The hotel is very central. ____, breakfast is included."
   },
   {
     "id": "D16-001",
@@ -5825,7 +7669,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "so"
     ],
     "a": 2,
-    "why": "nevertheless = néanmoins, malgré tout."
+    "why": "Nevertheless signifie néanmoins : l’événement a eu lieu malgré la pluie.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Therefore indique une conséquence logique ; la pluie ne conduit pas normalement au maintien de l’événement en plein air."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Moreover ajouterait un fait dans la même direction ; ici il faut marquer la concession."
+      },
+      "3": {
+        "t": "sens",
+        "note": "So indique une conséquence et ne marque pas la concession."
+      }
+    }
   },
   {
     "id": "D17-001",
@@ -5839,7 +7697,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "In addition to"
     ],
     "a": 3,
-    "why": "in addition to + nom = en plus de (≠ « in addition » employé seul)."
+    "why": "In addition to + nom indique ce qui s’ajoute au salaire.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Moreover est un adverbe de liaison, pas une préposition devant his salary."
+      },
+      "1": {
+        "t": "forme",
+        "note": "However marque le contraste et ne peut pas directement introduire his salary."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Therefore marque la conséquence et ne se construit pas avec his salary."
+      }
+    }
   },
   {
     "id": "D18-001",
@@ -5853,13 +7725,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "in addition"
     ],
     "a": 0,
-    "why": "as a result = en conséquence, du coup."
+    "why": "As a result annonce la conséquence de l’annulation du vol : la réunion manquée.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Even though introduit une proposition concessive avec sujet et verbe, pas un lien isolé."
+      },
+      "2": {
+        "t": "sens",
+        "note": "On the other hand oppose deux points de vue ; les faits sont reliés par une conséquence."
+      },
+      "3": {
+        "t": "sens",
+        "note": "In addition ajoute une information ; ici le fait de manquer la réunion découle de l’annulation."
+      }
+    }
   },
   {
     "id": "D19-001",
     "dom": "Connecteurs",
     "skill": "On the other hand",
-    "stem": "The first option is cheap. ____, it is rather risky.",
+    "stem": "The low price of the first option is a clear advantage. ____, it involves a significant safety risk.",
     "opts": [
       "Therefore",
       "On the other hand",
@@ -5867,7 +7753,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "As a result"
     ],
     "a": 1,
-    "why": "on the other hand = d'un autre côté (opposition)."
+    "why": "On the other hand introduit précisément l’inconvénient opposé à l’avantage.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Therefore établirait une conséquence entre l’avantage et le risque ; la phrase met en balance deux aspects opposés."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Moreover ajoute une information dans la même direction argumentative ; le risque nuance ici l’avantage."
+      },
+      "3": {
+        "t": "sens",
+        "note": "As a result exprime une conséquence, alors que le risque est présenté comme un autre aspect du choix."
+      }
+    },
+    "legacyStem": "The first option is cheap. ____, it is rather risky."
   },
   {
     "id": "D20-001",
@@ -5881,13 +7782,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "because"
     ],
     "a": 2,
-    "why": "whereas = tandis que, alors que (oppose deux propositions)."
+    "why": "Whereas relie deux propositions pour opposer les ventes en Asie et en Europe.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Therefore est un adverbe de conséquence ; il ne relie pas ainsi deux propositions par une simple virgule et le sens est contrastif."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Moreover ajoute une information et ne forme pas une conjonction de subordination."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Because présenterait la baisse européenne comme la cause de la hausse asiatique, ce que le texte n’établit pas."
+      }
+    }
   },
   {
     "id": "D21-001",
     "dom": "Connecteurs",
     "skill": "Unless (condition)",
-    "stem": "You won't get a refund ____ you keep the receipt.",
+    "stem": "A receipt is required for every refund. You won't get a refund ____ you keep the receipt.",
     "opts": [
       "although",
       "because",
@@ -5895,7 +7810,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "unless"
     ],
     "a": 3,
-    "why": "unless = à moins que, sauf si (= if not)."
+    "why": "Unless signifie sauf si : sans reçu, pas de remboursement.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Although exprime une concession et ne formule pas la condition obligatoire."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Because présenterait le fait de garder le reçu comme la raison du refus, contraire à la règle."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Despite exige un nom ou un gérondif, pas une proposition conjuguée."
+      }
+    },
+    "legacyStem": "You won't get a refund ____ you keep the receipt."
   },
   {
     "id": "D22-001",
@@ -5909,7 +7839,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "as a result"
     ],
     "a": 0,
-    "why": "in order to + base verbale = afin de (but)."
+    "why": "In order to + base verbale exprime le but de la prolongation.",
+    "dx": {
+      "1": {
+        "t": "forme",
+        "note": "Due to exprime une cause et exige un groupe nominal."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Because of exprime une cause et exige un groupe nominal ou gérondif."
+      },
+      "3": {
+        "t": "forme",
+        "note": "As a result est un lien de conséquence et ne peut pas introduire give directement."
+      }
+    }
   },
   {
     "id": "D23-001",
@@ -5923,13 +7867,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "in spite of"
     ],
     "a": 1,
-    "why": "so that + sujet + verbe = pour que, afin que (but)."
+    "why": "So that introduit le but de la demande d’arriver tôt.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Due to exige un groupe nominal ; we can start est une proposition."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Because of exige un groupe nominal, non une proposition conjuguée."
+      },
+      "3": {
+        "t": "forme",
+        "note": "In spite of marque la concession et exige un groupe nominal, non une proposition conjuguée."
+      }
+    }
   },
   {
     "id": "D24-001",
     "dom": "Connecteurs",
     "skill": "Even though + proposition",
-    "stem": "____ the price increased, demand stayed high.",
+    "stem": "The price rise was expected to reduce demand. ____ the price increased, demand stayed high.",
     "opts": [
       "Because",
       "Therefore",
@@ -5937,7 +7895,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "So"
     ],
     "a": 2,
-    "why": "even though = bien que (concession, suivi d'une proposition)."
+    "why": "Even though exprime la concession : la demande reste forte malgré la hausse.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Because présenterait l’augmentation comme la cause de la demande élevée, contrairement à l’attente indiquée."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Therefore est un adverbe de conséquence et ne subordonne pas the price increased à demand stayed high."
+      },
+      "3": {
+        "t": "forme",
+        "note": "So exprime une conséquence et ne peut pas introduire cette subordonnée initiale."
+      }
+    },
+    "legacyStem": "____ the price increased, demand stayed high."
   },
   {
     "id": "D25-001",
@@ -5951,13 +7924,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "In spite of"
     ],
     "a": 3,
-    "why": "in spite of + nom = malgré (comme « despite »)."
+    "why": "In spite of + nom exprime le fait que le budget a été respecté malgré le retard.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Although demande une proposition conjuguée ; the delay est un nom."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Even though demande également une proposition avec sujet et verbe."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Because exige une proposition ; devant un nom, because of."
+      }
+    }
   },
   {
     "id": "D26-001",
     "dom": "Connecteurs",
     "skill": "Provided that (condition)",
-    "stem": "You can take Friday off ____ you finish the report first.",
+    "stem": "Company policy requires the report to be finished before any leave. You can take Friday off ____ you finish the report first.",
     "opts": [
       "provided that",
       "although",
@@ -5965,7 +7952,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "therefore"
     ],
     "a": 0,
-    "why": "provided that = à condition que."
+    "why": "Provided that introduit la condition nécessaire pour prendre congé.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Although exprime la concession, pas la condition requise par la règle."
+      },
+      "2": {
+        "t": "sens",
+        "note": "However est un adverbe de contraste, pas une conjonction de condition."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Therefore exprime une conséquence et ne subordonne pas la dernière proposition."
+      }
+    },
+    "legacyStem": "You can take Friday off ____ you finish the report first."
   },
   {
     "id": "D27-001",
@@ -5979,13 +7981,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "however"
     ],
     "a": 1,
-    "why": "otherwise = sinon, faute de quoi."
+    "why": "Otherwise signifie sinon : sans dépôt aujourd’hui, l’échéance sera manquée.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Therefore exprimerait le résultat du dépôt aujourd’hui ; manquer la date est au contraire le risque si on ne dépose pas."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Moreover ajoute un argument, mais ne formule pas ce scénario alternatif."
+      },
+      "3": {
+        "t": "sens",
+        "note": "However oppose des faits et ne signifie pas faute de quoi."
+      }
+    }
   },
   {
     "id": "D28-001",
     "dom": "Connecteurs",
     "skill": "Meanwhile",
-    "stem": "The manager was abroad; ____, the team kept working.",
+    "stem": "The manager was attending a conference overseas; ____, back at headquarters the team kept working.",
     "opts": [
       "therefore",
       "although",
@@ -5993,7 +8009,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "because"
     ],
     "a": 2,
-    "why": "meanwhile = pendant ce temps."
+    "why": "Meanwhile signifie pendant ce temps et situe l’action simultanée au siège.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Therefore présenterait le travail de l’équipe comme la conséquence du voyage ; les deux actions sont simplement simultanées."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Although introduit une subordonnée concessive et ne peut pas être isolé ainsi."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Because introduit une proposition causale et ne s’emploie pas isolément entre les deux propositions."
+      }
+    },
+    "legacyStem": "The manager was abroad; ____, the team kept working."
   },
   {
     "id": "D29-001",
@@ -6007,7 +8038,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "Consequently"
     ],
     "a": 3,
-    "why": "consequently = par conséquent."
+    "why": "Consequently signifie par conséquent et relie la hausse des coûts à celle des prix.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "However marque un contraste ; une augmentation des prix est une conséquence logique de la hausse des coûts."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Moreover ajoute un fait sans expliciter la relation de conséquence."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Although introduit une proposition subordonnée, pas un connecteur isolé suivi d’une virgule."
+      }
+    }
   },
   {
     "id": "D30-001",
@@ -6021,13 +8066,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "Therefore"
     ],
     "a": 0,
-    "why": "while = alors que, tandis que (contraste entre deux faits)."
+    "why": "While introduit la première proposition et marque le contraste entre deux préférences.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Due to demande un groupe nominal, non some clients prefer email."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Because of exige un groupe nominal ou un gérondif."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Therefore indique une conséquence et ne forme pas la subordination initiale."
+      }
+    }
   },
   {
     "id": "D31-001",
     "dom": "Connecteurs",
     "skill": "As long as (condition)",
-    "stem": "You may use the laboratory ____ you wear safety goggles.",
+    "stem": "Safety goggles are compulsory. You may use the laboratory ____ you wear safety goggles.",
     "opts": [
       "despite",
       "as long as",
@@ -6035,7 +8094,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "therefore"
     ],
     "a": 1,
-    "why": "as long as = tant que, à condition que."
+    "why": "As long as introduit la condition d’utilisation du laboratoire.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Despite est suivi d’un nom ou d’une forme en -ing et signifie malgré."
+      },
+      "2": {
+        "t": "forme",
+        "note": "However indique un contraste et ne subordonne pas la condition."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Therefore indique une conséquence et ne formule pas l’autorisation conditionnelle."
+      }
+    },
+    "legacyStem": "You may use the laboratory ____ you wear safety goggles."
   },
   {
     "id": "D32-001",
@@ -6049,7 +8123,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "Despite"
     ],
     "a": 2,
-    "why": "although + proposition = bien que (≠ despite + nom)."
+    "why": "Although introduit la concession : la petite équipe a tout de même atteint ses objectifs.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Because of exprime une cause suivie d’un nom, non the team was small."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Due to demande aussi un groupe nominal et non une proposition conjuguée."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Despite exprime la concession mais exige un nom/gérondif ; on dirait despite its small size."
+      }
+    }
   },
   {
     "id": "D33-001",
@@ -6063,7 +8151,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "Despite"
     ],
     "a": 3,
-    "why": "despite + nom = malgré (≠ although + proposition)."
+    "why": "Despite + nom exprime l’achat malgré le coût élevé.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Although doit introduire une proposition ; on pourrait dire although the cost was high."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Because demande une proposition ; devant the high cost, il faudrait because of."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Therefore indique une conséquence mais ne prend pas de groupe nominal après lui."
+      }
+    }
   },
   {
     "id": "D34-001",
@@ -6077,13 +8179,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "as a result"
     ],
     "a": 0,
-    "why": "such as = tel(le)s que (introduit des exemples)."
+    "why": "Such as introduit les exemples concrets d’accessoires.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "So that introduit une proposition de but ou conséquence ; cables and a charger n’a pas de verbe."
+      },
+      "2": {
+        "t": "sens",
+        "note": "In order to introduit un infinitif de but, pas une liste de noms."
+      },
+      "3": {
+        "t": "sens",
+        "note": "As a result relie une conséquence à une cause ; ce ne sont ici que des exemples."
+      }
+    }
   },
   {
     "id": "D35-001",
     "dom": "Connecteurs",
     "skill": "In contrast",
-    "stem": "Last year was difficult. ____, this year looks very promising.",
+    "stem": "The situation has changed dramatically. Last year was difficult. ____, this year looks very promising.",
     "opts": [
       "Therefore",
       "In contrast",
@@ -6091,7 +8207,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "Moreover"
     ],
     "a": 1,
-    "why": "in contrast = en revanche, par contraste."
+    "why": "In contrast oppose clairement l’année difficile à l’année prometteuse.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Therefore donnerait la difficulté de l’an dernier comme cause directe des perspectives positives."
+      },
+      "2": {
+        "t": "sens",
+        "note": "So indique une conséquence et non le contraste demandé."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Moreover ajoute un fait dans la même direction ; ici le changement de situation est explicite."
+      }
+    },
+    "legacyStem": "Last year was difficult. ____, this year looks very promising."
   },
   {
     "id": "D36-001",
@@ -6105,7 +8236,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "Therefore"
     ],
     "a": 2,
-    "why": "since (ici) = puisque, comme (cause)."
+    "why": "Since introduit ici la cause : le rapport étant incomplet, la réunion est reportée.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Despite exige un groupe nominal ou gérondif, non the report was incomplete."
+      },
+      "1": {
+        "t": "forme",
+        "note": "However est un adverbe de liaison qui ne peut pas subordonner cette proposition à la principale."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Therefore serait un adverbe de conséquence et ne permet pas la construction à deux propositions présentée."
+      }
+    }
   },
   {
     "id": "D37-001",
@@ -6119,7 +8264,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "Furthermore"
     ],
     "a": 3,
-    "why": "furthermore = de plus, en outre."
+    "why": "Furthermore ajoute un second défaut du plan.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "However marque une opposition, alors que les deux appréciations sont négatives."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Otherwise signifie sinon et demanderait une condition ou une alternative."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Because introduit une proposition causale et ne se place pas isolé suivi d’une virgule."
+      }
+    }
   },
   {
     "id": "D38-001",
@@ -6133,7 +8292,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "In spite of"
     ],
     "a": 0,
-    "why": "now that = maintenant que (cause liée au présent)."
+    "why": "Now that introduit le changement désormais réalisé qui rend la connexion possible.",
+    "dx": {
+      "1": {
+        "t": "forme",
+        "note": "Despite exige un groupe nominal ou un gérondif ; ce n’est pas un lien causal."
+      },
+      "2": {
+        "t": "forme",
+        "note": "However est un adverbe de liaison et ne subordonne pas la première proposition."
+      },
+      "3": {
+        "t": "forme",
+        "note": "In spite of exprime une concession et ne prend pas directement une proposition conjuguée."
+      }
+    }
   },
   {
     "id": "D39-001",
@@ -6144,16 +8317,30 @@ window.TOEIC_BANK.QUESTIONS = [
       "neither",
       "either",
       "both",
-      "whether"
+      "not only"
     ],
     "a": 1,
-    "why": "either … or = soit … soit."
+    "why": "Either … or présente deux modes de paiement possibles.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Neither doit être associé à nor ; il exclurait les deux modes."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Both doit être associé à and et impliquerait les deux modes, non un choix."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Not only s’associe à but also, non or."
+      }
+    }
   },
   {
     "id": "D40-001",
     "dom": "Connecteurs",
     "skill": "Whether (question indirecte)",
-    "stem": "Please let me know ____ you can attend the workshop.",
+    "stem": "Please let me know ____ or not you can attend the workshop.",
     "opts": [
       "unless",
       "despite",
@@ -6161,7 +8348,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "although"
     ],
     "a": 2,
-    "why": "Whether introduit une question indirecte oui/non. Une alternative explicite avec or est possible, mais elle n'est pas obligatoire."
+    "why": "Whether or not introduit une question indirecte binaire sur la participation.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Unless introduit une exception, pas une question indirecte avec or not."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Despite exige un groupe nominal, pas une interrogation indirecte."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Although exprime une concession et ne forme pas une interrogation indirecte."
+      }
+    },
+    "legacyStem": "Please let me know ____ you can attend the workshop."
   },
   {
     "id": "A11-001",
@@ -6175,7 +8377,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "such"
     ],
     "a": 3,
-    "why": "such + (a) + nom ; so + adjectif seul."
+    "why": "Such + a + adjectif + nom introduit le degré qui explique la conséquence.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "So + adjectif seul convient à so busy that ; avec a busy day l’ordre serait so busy a day."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Very ne se place pas devant a busy day dans cette structure ; il faudrait a very busy day."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Too indique un excès et ne se construit pas ici sous la forme too a busy day that."
+      }
+    }
   },
   {
     "id": "A12-001",
@@ -6189,21 +8405,50 @@ window.TOEIC_BANK.QUESTIONS = [
       "much"
     ],
     "a": 0,
-    "why": "adjectif + enough (assez expérimenté)."
+    "why": "Enough se place après l’adjectif et signifie suffisamment expérimenté pour le poste.",
+    "dx": {
+      "1": {
+        "t": "forme",
+        "note": "Too doit précéder l’adjectif : too experienced."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Very doit précéder l’adjectif : very experienced."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Much ne se place pas après experienced pour exprimer le degré suffisant."
+      }
+    }
   },
   {
     "id": "V03-001",
     "dom": "Vocabulaire",
     "skill": "Vocabulaire en contexte",
-    "stem": "Attendance at the safety training is mandatory, so all employees are ____ to attend.",
+    "stem": "Attendance at the safety training is compulsory. All employees are ____ to attend, rather than merely invited.",
     "opts": [
-      "requested",
+      "permitted",
       "required",
       "acquired",
       "inquired"
     ],
     "a": 1,
-    "why": "Le contexte mandatory impose be required to = être tenu de."
+    "why": "Required signifie tenus de participer : compulsory l’indique clairement.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Permitted signifie autorisés ; une permission n’est pas une obligation."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Acquired signifie acquis ou obtenu, non obligé."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Inquired signifie s’est renseigné ; be inquired to attend n’est pas une construction valide."
+      }
+    },
+    "legacyStem": "Attendance at the safety training is mandatory, so all employees are ____ to attend."
   },
   {
     "id": "X01-001",
@@ -6217,13 +8462,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "well"
     ],
     "a": 2,
-    "why": "Comparatif de good → better, suivi de than."
+    "why": "Better est le comparatif irrégulier de good, suivi ici de than.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Good est l’adjectif simple ; than appelle sa forme comparative."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Best est le superlatif de good, non le comparatif."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Well est un adverbe/adjectif de santé ; ce n’est pas le comparatif requis."
+      }
+    }
   },
   {
     "id": "X01-002",
     "dom": "Grammaire",
     "skill": "Superlatif",
-    "stem": "It was the ____ presentation of the whole conference.",
+    "stem": "Of all the presentations at the conference, hers was the ____.",
     "opts": [
       "impressive",
       "more impressive",
@@ -6231,7 +8490,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "most impressive"
     ],
     "a": 3,
-    "why": "Superlatif d'un adjectif long → the most impressive."
+    "why": "Most impressive est le superlatif de l’adjectif long impressive.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Impressive est l’adjectif simple ; of all demande le superlatif."
+      },
+      "1": {
+        "t": "forme",
+        "note": "More impressive est le comparatif de deux éléments ou groupes."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Impressively est un adverbe ; après the on attend ici un superlatif adjectival."
+      }
+    },
+    "legacyStem": "It was the ____ presentation of the whole conference."
   },
   {
     "id": "X02-001",
@@ -6245,7 +8519,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "is working"
     ],
     "a": 0,
-    "why": "Depuis une date (since) → present perfect → has worked."
+    "why": "Has worked présente une activité commencée en 2015 et encore pertinente au présent.",
+    "dx": {
+      "1": {
+        "t": "forme",
+        "note": "Works ne relie pas la période commencée en 2015 au présent comme l’exige since."
+      },
+      "2": {
+        "t": "temps",
+        "note": "Worked présente normalement un passé révolu ; since 2015 sans autre borne passée appelle ici le perfect."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Is working décrit une activité en cours sans exprimer le lien avec le point de départ de 2015."
+      }
+    }
   },
   {
     "id": "X02-002",
@@ -6259,21 +8547,50 @@ window.TOEIC_BANK.QUESTIONS = [
       "is arriving"
     ],
     "a": 1,
-    "why": "Marqueur de passé daté (last Tuesday) → prétérit → arrived."
+    "why": "Arrived est au prétérit, approprié avec un moment passé défini.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Arrives est au présent ; last Tuesday situe l’arrivée passée."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Has arrived ne s’emploie pas normalement avec last Tuesday, date passée terminée."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Is arriving décrit une action en cours ou planifiée, non l’arrivée passée."
+      }
+    }
   },
   {
     "id": "X02-003",
     "dom": "Grammaire",
     "skill": "Présent simple pour horaire futur",
-    "stem": "According to the published opening schedule, the new branch ____ on 3 September.",
+    "stem": "According to the published opening schedule, the new branch ____ next month, on 3 September.",
     "opts": [
       "opened",
-      "will open",
+      "opening",
       "opens",
       "has opened"
     ],
     "a": 2,
-    "why": "Un horaire ou calendrier officiel peut employer le présent simple pour un événement futur fixé : the branch opens on 3 September."
+    "why": "Opens est le présent simple utilisé pour un événement à date fixée dans un calendrier officiel.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Opened situe l’ouverture dans le passé, incompatible avec next month."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Opening est une forme non conjuguée ; il manque is pour en faire un progressif."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Has opened décrit une ouverture déjà accomplie, incompatible avec next month."
+      }
+    },
+    "legacyStem": "According to the published opening schedule, the new branch ____ on 3 September."
   },
   {
     "id": "X03-001",
@@ -6287,7 +8604,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "will offer"
     ],
     "a": 3,
-    "why": "Conséquence future réelle et ponctuelle : if + présent, puis will + base verbale."
+    "why": "Will offer exprime la conséquence future dans cette condition réelle.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Offered situe la remise dans le passé, mais elle dépend d’une confirmation aujourd’hui."
+      },
+      "1": {
+        "t": "temps",
+        "note": "Would offer correspondrait à une hypothèse plus distante ; l’offre annoncée dépend d’une condition réelle."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Have offered annonce une offre déjà faite, et non une remise accordée une fois la réservation confirmée."
+      }
+    }
   },
   {
     "id": "X03-002",
@@ -6301,7 +8632,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "prepared"
     ],
     "a": 0,
-    "why": "Après une préposition (for) → gérondif → preparing."
+    "why": "Preparing est le gérondif requis après for.",
+    "dx": {
+      "1": {
+        "t": "forme",
+        "note": "Prepare est une base verbale ; après for on attend une forme nominale ou -ing."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Prepares est un verbe conjugué, incompatible avec le complément de for."
+      },
+      "3": {
+        "t": "temps",
+        "note": "Prepared est un participe/prétérit, non le gérondif attendu."
+      }
+    }
   },
   {
     "id": "X03-003",
@@ -6315,13 +8660,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "confirmed"
     ],
     "a": 1,
-    "why": "Après in order, le but se construit avec to + base verbale : in order to confirm."
+    "why": "To confirm complète correctement in order to + base verbale.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Confirm seul omet to dans l’expression de but in order to."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Confirming ne forme pas l’expression de but in order to."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Confirmed est une forme passée/participe ; le complément de but exige l’infinitif."
+      }
+    }
   },
   {
     "id": "X04-001",
     "dom": "Grammaire",
     "skill": "Modal d'obligation",
-    "stem": "Visitors ____ wear a badge at all times.",
+    "stem": "Company rules make wearing a badge compulsory. Visitors ____ wear one at all times.",
     "opts": [
       "might",
       "would",
@@ -6329,7 +8688,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "could"
     ],
     "a": 2,
-    "why": "Obligation → must."
+    "why": "Must exprime l’obligation indiquée par compulsory.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Might exprime une possibilité, pas une obligation."
+      },
+      "1": {
+        "t": "temps",
+        "note": "Would exprime une hypothèse ou une habitude passée, pas l’obligation explicitement imposée."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Could exprime une possibilité ou une capacité, pas une règle obligatoire."
+      }
+    },
+    "legacyStem": "Visitors ____ wear a badge at all times."
   },
   {
     "id": "X04-002",
@@ -6339,11 +8713,25 @@ window.TOEIC_BANK.QUESTIONS = [
     "opts": [
       "much",
       "a little",
-      "less",
+      "a great deal of",
       "many"
     ],
     "a": 3,
-    "why": "Nom dénombrable pluriel (applicants) → many."
+    "why": "Many quantifie un grand nombre de noms dénombrables pluriels.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Much quantifie les noms indénombrables."
+      },
+      "1": {
+        "t": "forme",
+        "note": "A little quantifie une petite quantité indénombrable."
+      },
+      "2": {
+        "t": "forme",
+        "note": "A great deal of s’emploie avec un nom indénombrable, pas applicants."
+      }
+    }
   },
   {
     "id": "X04-003",
@@ -6353,11 +8741,25 @@ window.TOEIC_BANK.QUESTIONS = [
     "opts": [
       "an",
       "a",
-      "the",
-      "some"
+      "many",
+      "much"
     ],
     "a": 0,
-    "why": "« honest » commence par un son voyelle (h muet) → an."
+    "why": "An précède un son voyelle ; le h de honest est muet.",
+    "dx": {
+      "1": {
+        "t": "forme",
+        "note": "A précède un son consonne ; honest commence phonétiquement par une voyelle."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Many quantifie des noms dénombrables pluriels ; employee est singulier."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Much quantifie des noms indénombrables ; employee est dénombrable."
+      }
+    }
   },
   {
     "id": "X05-001",
@@ -6371,7 +8773,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "hard-working"
     ],
     "a": 1,
-    "why": "Hard est ici l'adverbe qui signifie « avec beaucoup d'effort ». Hardly signifie « à peine » ; hardness est un nom et hard-working un adjectif."
+    "why": "Hard est ici un adverbe signifiant avec beaucoup d’effort.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Hardly signifie à peine et ne veut pas dire avec beaucoup d’effort."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Hardness est un nom signifiant dureté ; il ne modifie pas worked."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Hard-working est un adjectif qui qualifie une personne ou une équipe, pas le verbe worked."
+      }
+    }
   },
   {
     "id": "X05-002",
@@ -6385,7 +8801,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "is signing"
     ],
     "a": 2,
-    "why": "Action subie au passé daté → was signed."
+    "why": "Was signed est le passif au prétérit imposé par last week.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Signed seul ferait du contrat le sujet actif de la signature ; by both parties indique l’agent du passif."
+      },
+      "1": {
+        "t": "temps",
+        "note": "Has signing n’est pas une construction verbale valide ; le perfect demande un participe passé."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Is signing est un progressif actif au présent incompatible avec le sens et last week."
+      }
+    }
   },
   {
     "id": "X05-003",
@@ -6399,7 +8829,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "so"
     ],
     "a": 3,
-    "why": "so + adjectif (clear) … that."
+    "why": "So + adjectif + that exprime le degré entraînant la conséquence.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Such doit généralement précéder un groupe nominal : such clear instructions."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Very intensifie clear mais n’introduit pas la conséquence avec that."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Too indique un excès et s’emploierait ici avec une construction en to plutôt qu’avec that."
+      }
+    }
   },
   {
     "id": "X05-004",
@@ -6413,7 +8857,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "using"
     ],
     "a": 0,
-    "why": "Habitude passée révolue → used to + base verbale."
+    "why": "Used to + base verbale décrit une habitude passée abandonnée.",
+    "dx": {
+      "1": {
+        "t": "forme",
+        "note": "Use to seul est incorrect dans une phrase affirmative au passé."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Are used to exprime l’habitude actuelle et se construit avec un nom ou une forme -ing."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Using to hold ne constitue pas un verbe conjugué adapté à cette phrase."
+      }
+    }
   },
   {
     "id": "X05-005",
@@ -6427,7 +8885,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "have"
     ],
     "a": 1,
-    "why": "Neither, employé seul devant un nom singulier, prend ici un verbe singulier : neither option is suitable."
+    "why": "Is s’accorde avec neither option.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Are est pluriel ; neither option se construit avec un nom singulier."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Were serait pluriel dans une affirmation ordinaire au passé ; il faudrait was."
+      },
+      "3": {
+        "t": "temps",
+        "note": "Have ne peut pas introduire suitable seul ; le perfect copulatif demanderait has been."
+      }
+    }
   },
   {
     "id": "X06-001",
@@ -6441,7 +8913,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "So"
     ],
     "a": 2,
-    "why": "despite + nom (the rain) = malgré."
+    "why": "Despite + nom marque la concession : la manifestation a eu lieu malgré la pluie.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Although nécessite une proposition avec sujet et verbe, pas the rain."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Because nécessite une proposition ; because of conviendrait devant un nom, mais exprimerait la cause."
+      },
+      "3": {
+        "t": "sens",
+        "note": "So signifie donc et n’introduit pas the rain comme complément prépositionnel."
+      }
+    }
   },
   {
     "id": "X06-002",
@@ -6455,7 +8941,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "as soon as"
     ],
     "a": 3,
-    "why": "as soon as = dès que (moment)."
+    "why": "As soon as + proposition situe l’appel immédiatement après l’arrivée.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Despite exige un nom ou un gérondif ; la proposition you arrive est conjuguée."
+      },
+      "1": {
+        "t": "forme",
+        "note": "In spite of exige également un groupe nominal/gérondif et marque la concession."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Due to exprime une cause et exige un groupe nominal."
+      }
+    }
   },
   {
     "id": "X06-003",
@@ -6469,7 +8969,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "whereas"
     ],
     "a": 0,
-    "why": "because of + nom (the storm)."
+    "why": "Because of + nom exprime la cause du report : la tempête.",
+    "dx": {
+      "1": {
+        "t": "forme",
+        "note": "Because exige une proposition conjuguée, par exemple because there was a storm."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Although exprime une concession et exige une proposition."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Whereas oppose deux propositions conjuguées, pas un nom."
+      }
+    }
   },
   {
     "id": "X06-004",
@@ -6483,7 +8997,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "despite"
     ],
     "a": 1,
-    "why": "in order to + base verbale = afin de."
+    "why": "In order to + base verbale exprime le but de l’embauche.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "So that introduit une proposition comportant un sujet et un verbe : so that they can handle."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Because introduit une proposition causale, pas une base verbale seule."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Despite exige un groupe nominal ou un gérondif et marque la concession."
+      }
+    }
   },
   {
     "id": "X06-005",
@@ -6497,7 +9025,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "so"
     ],
     "a": 2,
-    "why": "however = cependant (opposition)."
+    "why": "However marque la décision d’approuver malgré le risque.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Therefore ferait de l’existence du risque une raison logique d’approuver le plan, alors qu’on marque une réserve."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Because demande une proposition causale et ne se place pas ainsi isolé."
+      },
+      "3": {
+        "t": "sens",
+        "note": "So marque la conséquence, non l’opposition."
+      }
+    }
   },
   {
     "id": "X06-006",
@@ -6511,13 +9053,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "whereas"
     ],
     "a": 3,
-    "why": "whereas = alors que (contraste)."
+    "why": "Whereas oppose les évolutions dans les deux régions.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Because présenterait la baisse dans le sud comme cause de la hausse dans le nord, ce que le texte n’établit pas."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Therefore est un adverbe de conséquence qui ne peut pas relier directement ces deux propositions ainsi."
+      },
+      "2": {
+        "t": "sens",
+        "note": "So that présenterait la baisse dans le sud comme un but ou résultat de la hausse, non un contraste géographique."
+      }
+    }
   },
   {
     "id": "X06-007",
     "dom": "Connecteurs",
     "skill": "As long as (condition)",
-    "stem": "You can park here ____ you have a valid permit.",
+    "stem": "Only permit holders may use this car park. You can park here ____ you have a valid permit.",
     "opts": [
       "as long as",
       "unless",
@@ -6525,7 +9081,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "however"
     ],
     "a": 0,
-    "why": "as long as = à condition que."
+    "why": "As long as signifie à condition que : le permis est obligatoire.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Unless signifierait sauf si vous avez un permis, inverse de la règle."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Despite demande un nom ou gérondif, pas une proposition conjuguée."
+      },
+      "3": {
+        "t": "sens",
+        "note": "However marque le contraste, pas une condition d’autorisation."
+      }
+    },
+    "legacyStem": "You can park here ____ you have a valid permit."
   },
   {
     "id": "X06-008",
@@ -6539,7 +9110,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "whereas"
     ],
     "a": 1,
-    "why": "unless = à moins que / sauf si."
+    "why": "Unless signifie sauf si : il faut recevoir le paiement pour expédier.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Although indique une concession, pas la condition nécessaire à l’expédition."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Because présenterait la réception du paiement comme la cause du refus, contrairement à la logique de la condition."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Whereas oppose deux faits ; il n’introduit pas une condition de paiement."
+      }
+    }
   },
   {
     "id": "X07-001",
@@ -6553,7 +9138,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "put"
     ],
     "a": 2,
-    "why": "Reach a decision = parvenir à une décision. Cela évite de dupliquer l'item make a decision."
+    "why": "Reach a decision signifie parvenir à une décision après discussion.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Do a decision n’est pas idiomatique ; on peut make ou reach a decision."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Hold signifie tenir une réunion, non prendre une décision."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Put ne signifie pas prendre une décision dans cette construction."
+      }
+    }
   },
   {
     "id": "X07-002",
@@ -6567,7 +9166,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "schedule"
     ],
     "a": 3,
-    "why": "Schedule an appointment = fixer / programmer un rendez-vous."
+    "why": "Schedule an appointment signifie programmer un rendez-vous à une date donnée.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Take an appointment n’est pas la tournure standard britannique pour fixer un rendez-vous."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Do ne s’emploie pas avec appointment dans ce sens."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Put peut s’employer dans put an appointment in the diary, mais non seul pour fixer un rendez-vous."
+      }
+    }
   },
   {
     "id": "X07-003",
@@ -6581,7 +9194,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "for"
     ],
     "a": 0,
-    "why": "Expand into a market = se développer / pénétrer un nouveau marché."
+    "why": "Expand into a market signifie étendre son activité à un nouveau marché.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "At situe un point ou un niveau et ne désigne pas la pénétration d’un marché."
+      },
+      "2": {
+        "t": "sens",
+        "note": "On dans expand on signifie développer une idée déjà évoquée, non entrer sur un marché."
+      },
+      "3": {
+        "t": "sens",
+        "note": "For exprime la destination ou le but dans d’autres constructions, pas l’expansion vers un marché."
+      }
+    }
   },
   {
     "id": "X07-004",
@@ -6595,13 +9222,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "go down"
     ],
     "a": 1,
-    "why": "Reduce est transitif et peut prendre directement costs comme complément. Fall, decline et go down s'emploient ici sans objet direct."
+    "why": "Reduce est transitif : reduce costs signifie diminuer les coûts.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Fall est intransitif au sens de baisser : costs fall, pas we fall costs."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Decline est intransitif au sens de diminuer ; transitivement, decline signifie notamment refuser."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Go down est intransitif : costs go down, pas we go down costs."
+      }
+    }
   },
   {
     "id": "X07-005",
     "dom": "Collocations",
     "skill": "Formation",
-    "stem": "The manager will ____ the new hires on Monday.",
+    "stem": "The manager will ____ the new hires to use the company's software on Monday.",
     "opts": [
       "learn",
       "teach about",
@@ -6609,7 +9250,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "study"
     ],
     "a": 2,
-    "why": "train new hires = former les nouveaux employés."
+    "why": "Train someone to do something signifie former quelqu’un à effectuer une tâche.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Learn signifie apprendre soi-même, non former quelqu’un d’autre."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Teach about signifie enseigner au sujet de quelque chose ; teach the new hires to use serait possible sans about."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Study signifie étudier ; on n’étudie pas les nouveaux employés pour leur enseigner le logiciel."
+      }
+    },
+    "legacyStem": "The manager will ____ the new hires on Monday."
   },
   {
     "id": "X07-006",
@@ -6618,12 +9274,26 @@ window.TOEIC_BANK.QUESTIONS = [
     "stem": "Please ____ attention to the safety instructions.",
     "opts": [
       "make",
-      "give",
+      "put",
       "take",
       "pay"
     ],
     "a": 3,
-    "why": "pay attention = faire attention."
+    "why": "Pay attention to signifie faire attention à quelque chose.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Make attention n’est pas l’expression anglaise correspondant à faire attention."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Put attention n’est pas la collocation usuelle ; put emphasis on a un autre emploi."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Take attention ne convient pas ; take note of est une expression différente."
+      }
+    }
   },
   {
     "id": "X07-007",
@@ -6634,10 +9304,24 @@ window.TOEIC_BANK.QUESTIONS = [
       "missed",
       "lost",
       "failed",
-      "passed"
+      "overdue"
     ],
     "a": 0,
-    "why": "Miss a deadline = ne pas respecter / dépasser une date limite."
+    "why": "Miss a deadline signifie ne pas respecter une date limite.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Lose signifie perdre quelque chose ; une date limite est manquée, pas perdue."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Fail demanderait to meet the deadline, non the deadline directement dans ce sens."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Overdue est un adjectif ; il faudrait be overdue pour indiquer un retard."
+      }
+    }
   },
   {
     "id": "X07-008",
@@ -6647,11 +9331,25 @@ window.TOEIC_BANK.QUESTIONS = [
     "opts": [
       "rise",
       "improve",
-      "lift",
-      "grow"
+      "improvement",
+      "become"
     ],
     "a": 1,
-    "why": "Improve customer satisfaction est une collocation naturelle en anglais professionnel."
+    "why": "Improve customer satisfaction signifie accroître la satisfaction des clients.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Rise est intransitif : customer satisfaction can rise, mais on ne rise pas satisfaction."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Improvement est un nom, et to introduit ici un infinitif après is."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Become est un verbe de changement d’état et ne signifie pas améliorer un objet direct."
+      }
+    }
   },
   {
     "id": "X07-009",
@@ -6665,7 +9363,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "take"
     ],
     "a": 2,
-    "why": "hold a conference = tenir une conférence."
+    "why": "Hold a press conference signifie tenir une conférence de presse.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Do a press conference n’est pas l’expression standard pour l’organiser."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Make s’emploie avec an announcement ou a statement, pas pour tenir une conférence de presse."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Take ne s’emploie pas pour organiser une conférence de presse dans cette construction."
+      }
+    }
   },
   {
     "id": "X07-010",
@@ -6679,7 +9391,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "signed"
     ],
     "a": 3,
-    "why": "Sign a contract = signer un contrat."
+    "why": "Signed signifie ont signé le contrat devant un témoin.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Attend s’emploie avec un événement, pas un contrat."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Conduct signifie mener une activité, non apposer une signature."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Reach s’emploie avec an agreement ; la présence d’un témoin indique ici la signature du document."
+      }
+    }
   },
   {
     "id": "X07-011",
@@ -6693,7 +9419,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "approve"
     ],
     "a": 0,
-    "why": "Comply with regulations = se conformer à la réglementation. Le contexte even if they disagree exclut agree with."
+    "why": "Comply with signifie respecter la réglementation, même sans être d’accord.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Agree with signifie être d’accord ; even if they disagree exclut cette interprétation."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Accept peut prendre regulations directement, mais pas accept with regulations."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Approve peut prendre regulations directement ou of, mais pas approve with regulations."
+      }
+    }
   },
   {
     "id": "X07-012",
@@ -6707,7 +9447,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "get"
     ],
     "a": 1,
-    "why": "take advantage of = profiter de."
+    "why": "Take advantage of signifie profiter de l’avantage ou de la réduction.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Make advantage of n’est pas l’expression standard ; make use of est une autre collocation."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Do advantage of n’est pas une construction idiomatique."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Get advantage of n’est pas la locution usuelle ; gain an advantage over signifie prendre l’avantage sur."
+      }
+    }
   },
   {
     "id": "X08-001",
@@ -6721,7 +9475,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "reliable"
     ],
     "a": 2,
-    "why": "Be eligible for = avoir droit à / remplir les conditions pour bénéficier de quelque chose."
+    "why": "Eligible for signifie remplir les conditions pour bénéficier d’un avantage.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Required signifie tenu de ; l’expression serait required to do something, pas eligible aux indemnités."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Available signifie disponible, mais ne détermine pas un droit à l’indemnité."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Reliable signifie fiable, sans rapport avec l’admissibilité."
+      }
+    }
   },
   {
     "id": "X08-002",
@@ -6735,7 +9503,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "take effect"
     ],
     "a": 3,
-    "why": "take effect = entrer en vigueur."
+    "why": "Take effect signifie entrer en vigueur à la date prévue.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Take place signifie avoir lieu pour un événement, et non entrer en vigueur pour une politique."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Take part signifie participer à une activité."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Take care signifie prendre soin ou faire attention."
+      }
+    }
   },
   {
     "id": "X08-003",
@@ -6749,13 +9531,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "confirm"
     ],
     "a": 0,
-    "why": "complete a form = remplir un formulaire."
+    "why": "Complete a form signifie remplir toutes les rubriques du formulaire.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Compose signifie rédiger ou composer, mais on remplit ici un formulaire existant."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Conclude signifie conclure ou terminer un accord, pas remplir ses rubriques."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Confirm signifie confirmer une information, non remplir le formulaire."
+      }
+    }
   },
   {
     "id": "X08-004",
     "dom": "Vocabulaire",
     "skill": "Reschedule",
-    "stem": "The manager asked us to ____ the meeting for next Thursday.",
+    "stem": "The meeting was originally set for Monday. The manager asked us to ____ it for next Thursday instead.",
     "opts": [
       "cancel",
       "reschedule",
@@ -6763,7 +9559,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "assist"
     ],
     "a": 1,
-    "why": "Reschedule = fixer une nouvelle date ou heure. Postpone, déjà travaillé ailleurs dans la banque, signifie reporter à plus tard."
+    "why": "Reschedule signifie fixer une nouvelle date ou un nouvel horaire.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Cancel signifie annuler, alors que la réunion doit avoir lieu jeudi à la place."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Attend signifie assister à la réunion, non la déplacer."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Assist signifie aider et ne veut pas dire assister à ou reprogrammer."
+      }
+    },
+    "legacyStem": "The manager asked us to ____ the meeting for next Thursday."
   },
   {
     "id": "X08-005",
@@ -6777,7 +9588,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "hold"
     ],
     "a": 2,
-    "why": "the warranty covers = la garantie couvre."
+    "why": "Cover signifie prendre en charge un risque ou un dommage sous la garantie.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Reach signifie atteindre un objectif ou un lieu, non prendre en charge des dommages."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Meet signifie rencontrer ou satisfaire une condition ; une garantie couvre ou non les dommages."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Hold signifie tenir ou détenir, non assurer cette couverture."
+      }
+    }
   },
   {
     "id": "X08-006",
@@ -6791,13 +9616,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "competitive"
     ],
     "a": 3,
-    "why": "Un adjectif est requis → competitive (des prix compétitifs)."
+    "why": "Competitive est l’adjectif signifiant compétitif.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Competition est un nom signifiant concurrence, pas l’adjectif qualifiant les prix."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Competitor est un nom désignant un concurrent."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Compete est un verbe signifiant être en concurrence."
+      }
+    }
   },
   {
     "id": "X08-007",
     "dom": "Vocabulaire",
     "skill": "Réparation",
-    "stem": "The technician will ____ the faulty printer this afternoon.",
+    "stem": "The technician has identified the fault and will ____ the printer to make it work again this afternoon.",
     "opts": [
       "repair",
       "raise",
@@ -6805,7 +9644,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "remind"
     ],
     "a": 0,
-    "why": "repair = réparer (un appareil)."
+    "why": "Repair signifie réparer pour remettre l’appareil en fonctionnement.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Raise signifie soulever ou augmenter, non réparer."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Review signifie examiner ; la panne est déjà identifiée et il faut la réparer."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Remind signifie rappeler quelque chose à quelqu’un, non réparer une imprimante."
+      }
+    },
+    "legacyStem": "The technician will ____ the faulty printer this afternoon."
   },
   {
     "id": "X08-008",
@@ -6819,7 +9673,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "aroused"
     ],
     "a": 1,
-    "why": "rise-rose-risen (intransitif) → have risen."
+    "why": "Risen est le participe de rise, verbe intransitif signifiant augmenter.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Raised est le participe de raise, verbe transitif qui prend un objet ; les ventes augmentent ici d’elles-mêmes."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Arisen est le participe de arise, qui signifie survenir ou apparaître, non augmenter en quantité."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Aroused signifie a suscité (par exemple de l’intérêt), et exige un objet."
+      }
+    }
   },
   {
     "id": "X08-009",
@@ -6833,7 +9701,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "analyst"
     ],
     "a": 2,
-    "why": "Un nom est requis après « detailed » → analysis."
+    "why": "Analysis est le nom singulier désignant l’examen détaillé du marché.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Analyse est le verbe en anglais britannique ; il faut ici un nom après a detailed."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Analytical est un adjectif, pas le nom de l’étude."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Analyst désigne la personne qui fait l’analyse, non l’analyse elle-même."
+      }
+    }
   },
   {
     "id": "X08-010",
@@ -6847,7 +9729,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "to"
     ],
     "a": 3,
-    "why": "be entitled to = avoir droit à."
+    "why": "Entitled to signifie avoir droit à.",
+    "dx": {
+      "0": {
+        "t": "prepo",
+        "note": "Entitled for n’est pas la construction standard pour exprimer un droit."
+      },
+      "1": {
+        "t": "prepo",
+        "note": "Entitled with n’introduit pas le droit dont bénéficie quelqu’un."
+      },
+      "2": {
+        "t": "prepo",
+        "note": "Entitled of n’est pas la construction idiomatique."
+      }
+    }
   },
   {
     "id": "X08-011",
@@ -6861,7 +9757,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "attempt"
     ],
     "a": 0,
-    "why": "attend = assister à (assist = aider, c'est un faux ami)."
+    "why": "Attend the trade fair signifie assister au salon professionnel.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Assist signifie aider ; il ne signifie pas assister à un événement."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Assert signifie affirmer ou faire valoir, pas assister à un salon."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Attempt signifie tenter ; il ne signifie pas participer en tant que visiteur."
+      }
+    }
   },
   {
     "id": "X08-012",
@@ -6875,7 +9785,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "attract"
     ],
     "a": 1,
-    "why": "attach = joindre (une pièce)."
+    "why": "Attach your CV to the email signifie joindre ton CV au courriel.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Attend signifie assister à un événement, non joindre un fichier."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Attain signifie atteindre un objectif ou un niveau."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Attract signifie attirer l’attention ou des personnes."
+      }
+    }
   },
   {
     "id": "X09-001",
@@ -6889,7 +9813,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "deposit"
     ],
     "a": 2,
-    "why": "Outstanding balance = solde restant dû ; settle = régler."
+    "why": "Outstanding balance signifie solde restant dû ; settle signifie le régler.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Budget désigne une enveloppe budgétaire, pas la somme restant à payer."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Salary signifie salaire, non dette figurant sur une facture."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Deposit désigne un acompte ou une caution ; le solde restant dû est balance."
+      }
+    }
   },
   {
     "id": "X09-002",
@@ -6903,7 +9841,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "waive"
     ],
     "a": 3,
-    "why": "Waive a fee = renoncer à percevoir des frais ; les autres verbes impliquent leur augmentation ou perception."
+    "why": "Waive the fee signifie renoncer à facturer ou percevoir les frais.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Raise the fee signifie augmenter les frais, non les supprimer par geste commercial."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Charge the fee signifie facturer les frais."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Collect the fee signifie percevoir les frais."
+      }
+    }
   },
   {
     "id": "X09-003",
@@ -6917,7 +9869,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "on"
     ],
     "a": 0,
-    "why": "Reimburse someone for something = rembourser quelqu’un de ses dépenses."
+    "why": "Reimburse someone for expenses signifie rembourser quelqu’un de ses dépenses.",
+    "dx": {
+      "1": {
+        "t": "prepo",
+        "note": "At introduirait éventuellement un taux ou un lieu, non la dépense remboursée."
+      },
+      "2": {
+        "t": "prepo",
+        "note": "With pourrait introduire un moyen dans d’autres expressions, mais pas la dépense après reimburse staff."
+      },
+      "3": {
+        "t": "prepo",
+        "note": "On ne s’emploie pas ici pour introduire ce qui est remboursé."
+      }
+    }
   },
   {
     "id": "X09-004",
@@ -6931,7 +9897,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "supply"
     ],
     "a": 1,
-    "why": "On back order = en attente de réapprovisionnement."
+    "why": "On back order signifie commandé mais temporairement indisponible, en attente de réapprovisionnement.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Back delivery n’est pas l’expression des commandes en attente de stock."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Back stock peut désigner des stocks rangés en réserve, mais on back stock ne signifie pas une commande en attente."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Back supply n’est pas la locution commerciale attendue."
+      }
+    }
   },
   {
     "id": "X09-005",
@@ -6945,7 +9925,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "turnover"
     ],
     "a": 2,
-    "why": "Lead time = délai entre commande et livraison ou production."
+    "why": "Lead time signifie le délai entre la commande et la livraison ou la mise à disposition.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Overtime signifie heures supplémentaires, pas délai de livraison."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Opening time désigne l’heure d’ouverture."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Turnover signifie notamment chiffre d’affaires ou rotation du personnel."
+      }
+    }
   },
   {
     "id": "X09-006",
@@ -6959,7 +9953,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "with"
     ],
     "a": 3,
-    "why": "Comply with = se conformer à."
+    "why": "Comply with signifie respecter, se conformer à.",
+    "dx": {
+      "0": {
+        "t": "prepo",
+        "note": "Comply to n’est pas la préposition standard pour se conformer à des règles."
+      },
+      "1": {
+        "t": "prepo",
+        "note": "At n’introduit pas les règles à respecter."
+      },
+      "2": {
+        "t": "prepo",
+        "note": "For n’est pas la préposition requise après comply dans ce sens."
+      }
+    }
   },
   {
     "id": "X09-007",
@@ -6973,7 +9981,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "final"
     ],
     "a": 0,
-    "why": "Tentative = provisoire, non confirmé."
+    "why": "Tentative signifie provisoire, pas encore fixé définitivement.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Permanent signifie permanent, incompatible avec une date qui reste à confirmer."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Mandatory signifie obligatoire ; il ne décrit pas le degré de confirmation d’une date."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Final signifie définitif, contraire à l’information selon laquelle la date sera confirmée demain."
+      }
+    }
   },
   {
     "id": "X09-008",
@@ -6987,13 +10009,27 @@ window.TOEIC_BANK.QUESTIONS = [
       "occasionally"
     ],
     "a": 1,
-    "why": "Eventually = finalement, après un certain temps ; pas éventuellement."
+    "why": "Eventually signifie finalement, après plusieurs tentatives.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Currently signifie actuellement, non le résultat final d’une série de tentatives passées."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Initially signifie au départ, pas après les échecs précédents."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Occasionally signifie occasionnellement, non le résultat obtenu à la fin."
+      }
+    }
   },
   {
     "id": "X09-009",
     "dom": "Vocabulaire",
     "skill": "Faux ami",
-    "stem": "I thought the fee was $50, but it is ____ $75.",
+    "stem": "I thought the fee was $50, but the official invoice confirms that it is ____ $75.",
     "opts": [
       "eventually",
       "formerly",
@@ -7001,7 +10037,22 @@ window.TOEIC_BANK.QUESTIONS = [
       "potentially"
     ],
     "a": 2,
-    "why": "Actually = en fait ; introduit ici une rectification."
+    "why": "Actually signifie en fait : le document officiel corrige le montant supposé.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Eventually signifie finalement au terme d’un processus, non une rectification d’un prix constaté."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Formerly signifie autrefois ; l’expression it is parle du prix actuel."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Potentially signifie potentiellement ; le prix est confirmé, pas hypothétique."
+      }
+    },
+    "legacyStem": "I thought the fee was $50, but it is ____ $75."
   },
   {
     "id": "X09-010",
@@ -7015,7 +10066,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "comprehensive"
     ],
     "a": 3,
-    "why": "Comprehensive = exhaustif ; comprehensible = compréhensible."
+    "why": "Comprehensive signifie complet ou exhaustif, puisque le rapport couvre tous les aspects.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Comprehensible signifie compréhensible ; la couverture de tous les aspects ne garantit pas la clarté."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Compulsory signifie obligatoire, non exhaustif."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Comparable signifie comparable à autre chose, sans indication d’exhaustivité."
+      }
+    }
   },
   {
     "id": "X09-011",
@@ -7029,7 +10094,21 @@ window.TOEIC_BANK.QUESTIONS = [
       "salary"
     ],
     "a": 0,
-    "why": "Request a full refund = demander un remboursement intégral."
+    "why": "Refund signifie remboursement ; full refund désigne le remboursement intégral du prix.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Revenue signifie recettes ou chiffre d’affaires, non somme rendue au client."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Receipt signifie reçu ou justificatif d’achat, non restitution de l’argent."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Salary signifie salaire, sans rapport avec une réclamation client."
+      }
+    }
   },
   {
     "id": "X09-012",
@@ -7043,6 +10122,20 @@ window.TOEIC_BANK.QUESTIONS = [
       "on"
     ],
     "a": 1,
-    "why": "Apply to = s’appliquer à ; apply for = postuler ou demander."
+    "why": "Apply to signifie s’appliquer à toutes les personnes concernées.",
+    "dx": {
+      "0": {
+        "t": "prepo",
+        "note": "Apply for signifie demander ou postuler à quelque chose, par exemple apply for a job."
+      },
+      "2": {
+        "t": "prepo",
+        "note": "Apply with peut introduire des éléments d’une candidature dans d’autres constructions, pas le champ d’application d’une politique."
+      },
+      "3": {
+        "t": "prepo",
+        "note": "Apply on ne désigne pas les personnes auxquelles une règle s’applique."
+      }
+    }
   }
 ];
