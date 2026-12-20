@@ -1,5 +1,5 @@
 /* ============================================================
-   Homemade TOEIC Trainer — Progress Core v1 (release v42)
+   Homemade TOEIC Trainer — Progress Core v1 (release v43)
    One read/write contract for all local progress. No server.
    ============================================================ */
 (function(global){
@@ -38,7 +38,7 @@
   function part7(){var s=obj(json("toeicPart7Lab_v1")),done=Object.keys(obj(s.completed)).filter(function(k){return /^(?:S[1-8]|D[1-5]|T[1-6])$/.test(k)&&s.completed[k]===true}).length,stats=obj(s.stats),answered=0,correct=0;Object.keys(stats).forEach(function(k){var v=obj(stats[k]);answered+=n(v.n);correct+=n(v.ok)});return act("part7","Part 7 Reading Lab",done>0||answered>0||!!s.session,done>=19,done,19,{answered:answered,correct:correct,errors:Object.keys(obj(s.errors)).length});}
   function part6(){var s=obj(json("toeicPart6Lab_v1")),done=Object.keys(obj(s.completed)).filter(function(k){return /^P6-(?:0[1-9]|1[0-5])$/.test(k)&&s.completed[k]===true}).length,stats=obj(s.stats),answered=0,correct=0;["grammar","vocabulary","connector","sentence"].forEach(function(k){var v=obj(stats[k]);answered+=n(v.n);correct+=Math.min(n(v.ok),n(v.n))});return act("part6","Part 6 Text Completion Lab",done>0||answered>0||!!s.session,done>=15,done,15,{answered:answered,correct:correct,errors:Object.keys(obj(s.errors)).length});}
   // Stable per-question IDs; retain total attempts and accuracy on the last answer.
-  function listening(part){var totals=[8,27,24,24],total=totals[part-1],s=obj(json("toeicListeningLab_v1")),items=s.version===1?obj(s.items):{},done=0,correct=0,answered=0;for(var i=1;i<=total;i++){var x=items["P"+part+"-"+String(i).padStart(2,"0")];if(!x||!Number.isInteger(x.attempts)||x.attempts<1||typeof x.lastCorrect!=="boolean")continue;done++;answered+=x.attempts;if(x.lastCorrect)correct++;}return act("listening"+part,"Listening Part "+part,done>0,done===total,done,total,{answered:answered,correct:correct});}
+  function listening(part){var totals=[8,27,30,30],total=totals[part-1],s=obj(json("toeicListeningLab_v1")),items=s.version===1?obj(s.items):{},done=0,correct=0,answered=0;for(var i=1;i<=total;i++){var x=items["P"+part+"-"+String(i).padStart(2,"0")];if(!x||!Number.isInteger(x.attempts)||x.attempts<1||typeof x.lastCorrect!=="boolean")continue;done++;answered+=x.attempts;if(x.lastCorrect)correct++;}return act("listening"+part,"Listening Part "+part,done>0,done===total,done,total,{answered:answered,correct:correct});}
   var ADAPTERS=[rootActivity,diagnostic,corporate,kingdom,survival,zombie,detective,escape,grammar,phrasal,modal,sentence,pron,part7,part6,function(){return listening(1)},function(){return listening(2)},function(){return listening(3)},function(){return listening(4)}];
   function activities(){return ADAPTERS.map(function(fn){try{return fn()}catch(e){return {id:"unknown",label:"Unknown",status:"untouched",done:0,total:null,error:true}}});}
   function events(){var e=json(EVENT_KEY);return Array.isArray(e)?e:[]}

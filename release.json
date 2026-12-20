@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 42,
-  "name": "Listening Part 2 — indirect responses and implied meaning",
+  "release": 43,
+  "name": "Listening Parts 3–4 — new professional conversations and talks",
   "date": "2026-12-20",
-  "notes": "Adds an optional 15-question Part 2 review session covering indirect replies, negative questions and implied responses to requests, with 30 individual distractor explanations. The initial Part 2 sessions and IDs, other parts, saved progress and media are preserved. No new recordings.",
+  "notes": "Adds two original conversations and two original talks, with 12 questions and 36 individual distractor explanations. Initial and review sessions, question IDs, saved progress, media and design are preserved. No new recordings.",
   "questionBankAudit": {
     "source_questions": 246,
     "linguistic_audit": 246,
@@ -33,7 +33,7 @@
     "individualDistractors": 228
   },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v42",
+  "serviceWorkerCache": "homemade-toeic-v43",
   "part6": {
     "version": 1,
     "packs": 15,
@@ -55,19 +55,21 @@
   },
   "listening": {
     "version": 1,
-    "questions": 83,
+    "questions": 95,
     "parts": [
       8,
       27,
-      24,
-      24
+      30,
+      30
     ],
     "visualPacks": 4,
     "lessons": 24,
     "progressKey": "toeicListeningLab_v1",
-    "additionalQuestions": 27,
-    "additionalDistractors": 66,
+    "additionalQuestions": 39,
+    "additionalDistractors": 102,
     "reviewPacks": 4,
-    "part2ReviewQuestions": 15
+    "part2ReviewQuestions": 15,
+    "newOriginalPacks": 4,
+    "newOriginalQuestions": 12
   }
 }
