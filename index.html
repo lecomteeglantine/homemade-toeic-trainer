@@ -2223,6 +2223,7 @@ $("#resetData").addEventListener("click",()=>{
    Practice
    ============================================================ */
 const PRAC_SETS=[
+ {id:"p5-v38",label:"Part 5 · Nouveaux QCM",pill:"blue",idPrefix:"P5N-"},
  {id:"gram",label:"Grammaire & conjugaison",pill:"blue",doms:["Grammaire"]},
  {id:"conn",label:"Connecteurs logiques",pill:"teal",doms:["Connecteurs"]},
  {id:"coll",label:"Collocations",pill:"green",doms:["Collocations"]},
@@ -2230,10 +2231,11 @@ const PRAC_SETS=[
  {id:"syn",label:"Synonymes & paraphrases",pill:"blue",doms:["Synonymes"]},
  {id:"mix",label:"Tout mélangé",pill:"teal",doms:null}
 ];
+function practicePool(set){return QUESTIONS.filter(q=>set.idPrefix?q.id.startsWith(set.idPrefix):!set.doms||set.doms.includes(q.dom));}
 function renderPracMenu(){
   const m=$("#pracMenu"); m.innerHTML="";
   PRAC_SETS.forEach(s=>{
-    const n = (s.doms? QUESTIONS.filter(q=>s.doms.includes(q.dom)) : QUESTIONS).length;
+    const n = practicePool(s).length;
     const b=el("button",{class:"card",style:"text-align:left;cursor:pointer"});
     b.innerHTML='<span class="pill '+s.pill+'">'+n+' question'+(n>1?'s':'')+'</span><h3 style="margin:12px 0 4px">'+esc(s.label)+'</h3><p style="margin:0">Correction expliquée après chaque réponse.</p>';
     b.addEventListener("click",()=>startPrac(s));
@@ -2242,7 +2244,7 @@ function renderPracMenu(){
 }
 let pracState=null;
 function startPrac(set){
-  const pool=(set.doms? QUESTIONS.filter(q=>set.doms.includes(q.dom)):QUESTIONS).slice();
+  const pool=practicePool(set);
   shuffle(pool);
   pracState={set,pool,i:0,ok:0};
   $("#pracMenu").hidden=true; $("#pracRun").hidden=false;

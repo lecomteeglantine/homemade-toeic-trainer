@@ -1,7 +1,7 @@
 /* ============================================================
-   Homemade TOEIC Trainer — shared TOEIC bank v36
-   Individual distractor audit completed on 2026-12-20.
-   All 222 questions contain explicit per-distractor explanations in this source file.
+   Homemade TOEIC Trainer — shared TOEIC bank v38
+   Individual distractor audit and Part 5 extension completed on 2026-12-20.
+   All 246 questions contain explicit per-distractor explanations in this source file.
    Correct-answer positions are deterministically balanced A/B/C/D.
    Per-option diagnostic explanations are remapped with their options.
    ============================================================ */
@@ -10135,6 +10135,678 @@ window.TOEIC_BANK.QUESTIONS = [
       "3": {
         "t": "prepo",
         "note": "Apply on ne désigne pas les personnes auxquelles une règle s’applique."
+      }
+    }
+  },
+  {
+    "id": "P5N-001",
+    "dom": "Grammaire",
+    "skill": "Familles de mots",
+    "stem": "The board questioned the ____ of the supplier's cost estimates.",
+    "opts": [
+      "accurate",
+      "accurately",
+      "accuracy",
+      "inaccurate"
+    ],
+    "a": 2,
+    "why": "Après the et avant of, il faut le nom accuracy (exactitude).",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Accurate est adjectif : il ne peut servir ici de noyau nominal."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Accurately est un adverbe ; il ne désigne pas une qualité."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Inaccurate est adjectif, et non le nom inaccuracy."
+      }
+    }
+  },
+  {
+    "id": "P5N-002",
+    "dom": "Grammaire",
+    "skill": "Familles de mots",
+    "stem": "The revised packaging is fully ____ with the new recycling guidelines.",
+    "opts": [
+      "compliant",
+      "compliance",
+      "comply",
+      "compliantly"
+    ],
+    "a": 0,
+    "why": "Après is fully, compliant est l'adjectif attendu ; compliant with = conforme à.",
+    "dx": {
+      "1": {
+        "t": "forme",
+        "note": "Compliance est un nom ; il faudrait une structure comme in compliance with."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Comply est un verbe à la base ; il ne peut suivre is dans cette structure."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Compliantly est un adverbe ; il ne constitue pas un attribut adjectival."
+      }
+    }
+  },
+  {
+    "id": "P5N-003",
+    "dom": "Grammaire",
+    "skill": "Familles de mots",
+    "stem": "The delivery van was damaged, but ____ none of the equipment inside was affected.",
+    "opts": [
+      "fortune",
+      "fortunately",
+      "fortunate",
+      "fortunes"
+    ],
+    "a": 1,
+    "why": "Fortunately est un adverbe de phrase : il signifie heureusement et porte sur toute la proposition.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Fortune est un nom et ne peut modifier la proposition de cette manière."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Fortunate est un adjectif ; il faudrait par exemple it was fortunate that."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Fortunes est un nom pluriel, pas un adverbe."
+      }
+    }
+  },
+  {
+    "id": "P5N-004",
+    "dom": "Grammaire",
+    "skill": "Familles de mots",
+    "stem": "All ____ for the apprenticeship must provide two references.",
+    "opts": [
+      "apply",
+      "applicable",
+      "application",
+      "applicants"
+    ],
+    "a": 3,
+    "why": "Le sujet humain pluriel, applicants (candidats), s'accorde avec all et provide.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Apply est un verbe ; il ne peut désigner les personnes ici."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Applicable qualifie ce qui s'applique ; il ne désigne pas les candidats."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Application désigne la candidature et non la personne qui fournit les références."
+      }
+    }
+  },
+  {
+    "id": "P5N-005",
+    "dom": "Grammaire",
+    "skill": "Complément verbal",
+    "stem": "To prevent duplicate orders, avoid ____ the same request more than once.",
+    "opts": [
+      "submitting",
+      "to submit",
+      "submit",
+      "submitted"
+    ],
+    "a": 0,
+    "why": "Avoid est suivi d'un gérondif : avoid submitting.",
+    "dx": {
+      "1": {
+        "t": "forme",
+        "note": "Avoid ne se construit pas avec to + infinitif."
+      },
+      "2": {
+        "t": "forme",
+        "note": "La base verbale seule ne complète pas avoid."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Submitted est un participe passé, pas le gérondif requis ici."
+      }
+    }
+  },
+  {
+    "id": "P5N-006",
+    "dom": "Grammaire",
+    "skill": "Complément verbal",
+    "stem": "The supervisor reminded the interns ____ their timesheets before leaving.",
+    "opts": [
+      "uploading",
+      "uploaded",
+      "to upload",
+      "upload"
+    ],
+    "a": 2,
+    "why": "Remind someone to do something : rappeler à quelqu'un de faire quelque chose.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Remind someone uploading n'est pas cette construction ; on peut dire remind someone of doing something dans un autre sens."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Uploaded est un participe passé sans construction appropriée ici."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Remind n'autorise pas l'infinitif nu après le complément."
+      }
+    }
+  },
+  {
+    "id": "P5N-007",
+    "dom": "Grammaire",
+    "skill": "Complément verbal",
+    "stem": "The agency is considering ____ its office to a less expensive location.",
+    "opts": [
+      "to relocate",
+      "relocating",
+      "relocate",
+      "relocated"
+    ],
+    "a": 1,
+    "why": "Consider est suivi de la forme en -ing lorsqu'on envisage une action.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Consider ne prend pas ici to + infinitif."
+      },
+      "2": {
+        "t": "forme",
+        "note": "La base verbale seule n'est pas admise comme complément de consider."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Relocated est un participe passé, pas l'action envisagée."
+      }
+    }
+  },
+  {
+    "id": "P5N-008",
+    "dom": "Grammaire",
+    "skill": "Complément verbal",
+    "stem": "The new booking system enables customers ____ their appointments online.",
+    "opts": [
+      "changing",
+      "changed",
+      "change",
+      "to change"
+    ],
+    "a": 3,
+    "why": "Enable someone to do something : permettre à quelqu'un de faire quelque chose.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Enable customers changing n'est pas la construction voulue."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Changed est un participe passé et ne convient pas après customers."
+      },
+      "2": {
+        "t": "forme",
+        "note": "L'infinitif nu change nécessite notamment let ou make, pas enable."
+      }
+    }
+  },
+  {
+    "id": "P5N-009",
+    "dom": "Grammaire",
+    "skill": "Pronoms et déterminants",
+    "stem": "The two consultants prepared the report ____ without any assistance from our staff.",
+    "opts": [
+      "them",
+      "theirs",
+      "themselves",
+      "their"
+    ],
+    "a": 2,
+    "why": "Themselves est un pronom réfléchi employé ici pour insister sur le fait qu'ils l'ont préparé eux-mêmes.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Them est un pronom complément, pas une forme d'insistance sur le sujet."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Theirs est un pronom possessif : leur(s)."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Their est un déterminant possessif qui doit précéder un nom."
+      }
+    }
+  },
+  {
+    "id": "P5N-010",
+    "dom": "Grammaire",
+    "skill": "Pronoms et déterminants",
+    "stem": "We received three proposals. Two met our requirements; ____ was incomplete.",
+    "opts": [
+      "other",
+      "the other",
+      "others",
+      "each other"
+    ],
+    "a": 1,
+    "why": "Il reste exactement une proposition dans l'ensemble défini de trois : the other.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Other seul n'introduit pas un élément singulier déterminé : il faut the other."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Others est pluriel et ne s'accorde pas avec was."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Each other exprime la réciprocité et non un élément restant."
+      }
+    }
+  },
+  {
+    "id": "P5N-011",
+    "dom": "Grammaire",
+    "skill": "Pronoms et déterminants",
+    "stem": "The signed agreement is stored in the shared folder, alongside ____ supporting documents.",
+    "opts": [
+      "its",
+      "it",
+      "it's",
+      "itself"
+    ],
+    "a": 0,
+    "why": "Its est le déterminant possessif neutre devant supporting documents.",
+    "dx": {
+      "1": {
+        "t": "forme",
+        "note": "It est un pronom sujet ou complément ; il ne détermine pas documents."
+      },
+      "2": {
+        "t": "forme",
+        "note": "It's est la contraction de it is ou it has, pas un possessif."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Itself est un pronom réfléchi et ne peut déterminer documents."
+      }
+    }
+  },
+  {
+    "id": "P5N-012",
+    "dom": "Grammaire",
+    "skill": "Pronoms et déterminants",
+    "stem": "Applicants ____ have already submitted their references need not send them again.",
+    "opts": [
+      "whose",
+      "whom",
+      "which",
+      "who"
+    ],
+    "a": 3,
+    "why": "Who est le pronom relatif sujet de have submitted et renvoie à des personnes.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Whose marque la possession et doit introduire un nom."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Whom est un relatif complément, pas sujet de have submitted."
+      },
+      "2": {
+        "t": "forme",
+        "note": "Which renvoie normalement à des choses, pas aux personnes ici."
+      }
+    }
+  },
+  {
+    "id": "P5N-013",
+    "dom": "Grammaire",
+    "skill": "Temps et aspect",
+    "stem": "By the time the auditor arrived yesterday, the finance team ____ all the missing receipts.",
+    "opts": [
+      "has located",
+      "locates",
+      "will locate",
+      "had located"
+    ],
+    "a": 3,
+    "why": "Le past perfect marque une action déjà accomplie avant un repère passé (the auditor arrived yesterday).",
+    "dx": {
+      "0": {
+        "t": "temps",
+        "note": "Has located utilise un repère présent, incompatible avec la chronologie passée."
+      },
+      "1": {
+        "t": "temps",
+        "note": "Locates est le présent simple, pas une action antérieure à yesterday."
+      },
+      "2": {
+        "t": "temps",
+        "note": "Will locate indique un futur, incompatible avec le repère passé."
+      }
+    }
+  },
+  {
+    "id": "P5N-014",
+    "dom": "Grammaire",
+    "skill": "Temps et aspect",
+    "stem": "Please do not enter the testing facility: at this very moment, the engineering team ____ a new prototype.",
+    "opts": [
+      "tested",
+      "is testing",
+      "has tested",
+      "will have tested"
+    ],
+    "a": 1,
+    "why": "At present et la situation d'activité en cours appellent is testing.",
+    "dx": {
+      "0": {
+        "t": "temps",
+        "note": "Tested renvoie à une action passée et terminée."
+      },
+      "2": {
+        "t": "temps",
+        "note": "Has tested indique un bilan d'action accomplie, pas l'activité actuellement en cours."
+      },
+      "3": {
+        "t": "temps",
+        "note": "Will have tested suppose un repère futur absent de la phrase."
+      }
+    }
+  },
+  {
+    "id": "P5N-015",
+    "dom": "Grammaire",
+    "skill": "Temps et aspect",
+    "stem": "The original contract ____ on 31 March last year.",
+    "opts": [
+      "expired",
+      "expires",
+      "has expired",
+      "will expire"
+    ],
+    "a": 0,
+    "why": "Last year situe une date terminée : prétérit expired.",
+    "dx": {
+      "1": {
+        "t": "temps",
+        "note": "Expires correspondrait à une expiration habituelle ou prévue."
+      },
+      "2": {
+        "t": "temps",
+        "note": "Has expired ne se combine pas normalement avec un repère passé entièrement révolu."
+      },
+      "3": {
+        "t": "temps",
+        "note": "Will expire est un futur incompatible avec last year."
+      }
+    }
+  },
+  {
+    "id": "P5N-016",
+    "dom": "Grammaire",
+    "skill": "Modal passif",
+    "stem": "Visitors must ____ by a member of staff while inside the production area.",
+    "opts": [
+      "accompany",
+      "accompanied",
+      "be accompanied",
+      "have accompanied"
+    ],
+    "a": 2,
+    "why": "Les visiteurs subissent l'action : modal + be + participe passé.",
+    "dx": {
+      "0": {
+        "t": "forme",
+        "note": "Accompany est actif : ce seraient les visiteurs qui accompagneraient quelqu'un."
+      },
+      "1": {
+        "t": "forme",
+        "note": "Accompanied sans be n'est pas une forme verbale correcte après must."
+      },
+      "3": {
+        "t": "forme",
+        "note": "Have accompanied forme un modal perfect actif. Ici, les visiteurs sont accompagnés par un membre du personnel : il faut le passif."
+      }
+    }
+  },
+  {
+    "id": "P5N-017",
+    "dom": "Connecteurs",
+    "skill": "Préposition figée",
+    "stem": "Please direct any questions ____ the revised pension scheme to Human Resources.",
+    "opts": [
+      "among",
+      "against",
+      "regarding",
+      "throughout"
+    ],
+    "a": 2,
+    "why": "Regarding = au sujet de ; il introduit le thème des questions.",
+    "dx": {
+      "0": {
+        "t": "prepo",
+        "note": "Among signifie parmi plusieurs éléments ; la phrase vise un sujet."
+      },
+      "1": {
+        "t": "prepo",
+        "note": "Against signifie contre ; il ne marque pas ici le thème d'une question."
+      },
+      "3": {
+        "t": "prepo",
+        "note": "Throughout signifie partout dans ou tout au long de."
+      }
+    }
+  },
+  {
+    "id": "P5N-018",
+    "dom": "Connecteurs",
+    "skill": "Préposition figée",
+    "stem": "The office is closed ____ further notice while the electrical fault is being investigated.",
+    "opts": [
+      "until",
+      "during",
+      "by",
+      "since"
+    ],
+    "a": 0,
+    "why": "Until further notice = jusqu'à nouvel ordre, sans date de réouverture fixée.",
+    "dx": {
+      "1": {
+        "t": "prepo",
+        "note": "During introduit une période ou un événement, pas cette locution."
+      },
+      "2": {
+        "t": "prepo",
+        "note": "By further notice ne forme pas une expression temporelle idiomatique."
+      },
+      "3": {
+        "t": "prepo",
+        "note": "Since marque un point de départ passé, et non la fin indéterminée."
+      }
+    }
+  },
+  {
+    "id": "P5N-019",
+    "dom": "Connecteurs",
+    "skill": "Connecteur de remplacement",
+    "stem": "The supplier could not provide the requested colour; ____, it offered the customer a different shade.",
+    "opts": [
+      "likewise",
+      "in other words",
+      "otherwise",
+      "instead"
+    ],
+    "a": 3,
+    "why": "Instead signale la solution de remplacement : une autre teinte.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Likewise marque une similitude, pas une alternative."
+      },
+      "1": {
+        "t": "sens",
+        "note": "In other words introduit une reformulation équivalente, pas une proposition de remplacement."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Otherwise exprime une conséquence alternative (« sinon »), pas le remplacement déjà effectué."
+      }
+    }
+  },
+  {
+    "id": "P5N-020",
+    "dom": "Connecteurs",
+    "skill": "Condition et délai",
+    "stem": "Employees must reserve a locker ____ they require secure storage for personal belongings.",
+    "opts": [
+      "unless",
+      "if",
+      "until",
+      "although"
+    ],
+    "a": 1,
+    "why": "If introduit la condition : la réservation est obligatoire pour les personnes ayant besoin de rangement sécurisé.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Unless signifie sauf si et inverserait cette règle."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Until introduit une limite temporelle, pas la condition de besoin."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Although indique une concession, alors qu'il n'y a pas d'opposition logique."
+      }
+    }
+  },
+  {
+    "id": "P5N-021",
+    "dom": "Vocabulaire",
+    "skill": "Collocation",
+    "stem": "The accountant identified a ____ between the amount charged and the amount shown on the invoice.",
+    "opts": [
+      "discrepancy",
+      "subscription",
+      "revenue",
+      "duration"
+    ],
+    "a": 0,
+    "why": "A discrepancy between two amounts est un écart ou une incohérence entre deux montants.",
+    "dx": {
+      "1": {
+        "t": "sens",
+        "note": "Subscription désigne un abonnement, non un écart."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Revenue désigne le chiffre d'affaires ou des recettes, non la différence entre deux montants."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Duration désigne une durée et non un écart comptable."
+      }
+    }
+  },
+  {
+    "id": "P5N-022",
+    "dom": "Vocabulaire",
+    "skill": "Collocation",
+    "stem": "The company will conduct a thorough ____ of the incident to determine its cause.",
+    "opts": [
+      "appointment",
+      "allowance",
+      "investigation",
+      "accommodation"
+    ],
+    "a": 2,
+    "why": "Conduct an investigation = mener une enquête ; determine its cause explicite son objectif.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Appointment signifie rendez-vous ou nomination."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Allowance désigne une allocation, une indemnité ou une autorisation de quantité."
+      },
+      "3": {
+        "t": "sens",
+        "note": "Accommodation désigne un hébergement ou un aménagement, pas une enquête."
+      }
+    }
+  },
+  {
+    "id": "P5N-023",
+    "dom": "Vocabulaire",
+    "skill": "Vocabulaire en contexte",
+    "stem": "Due to a shortage of qualified staff, the clinic is operating at reduced ____ and can accept only half its usual number of patients.",
+    "opts": [
+      "frequency",
+      "liability",
+      "reputation",
+      "capacity"
+    ],
+    "a": 3,
+    "why": "Operating at reduced capacity = fonctionner avec une capacité réduite, confirmée par le nombre de patients.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "Frequency désigne la fréquence de répétition, pas le nombre de patients pouvant être accueillis."
+      },
+      "1": {
+        "t": "sens",
+        "note": "Liability désigne une responsabilité ou un passif financier."
+      },
+      "2": {
+        "t": "sens",
+        "note": "Reputation désigne la réputation, qui ne se mesure pas par le nombre de places disponibles."
+      }
+    }
+  },
+  {
+    "id": "P5N-024",
+    "dom": "Vocabulaire",
+    "skill": "Vocabulaire en contexte",
+    "stem": "The supplier issued a ____ note for the goods we returned, reducing the outstanding invoice balance.",
+    "opts": [
+      "debit",
+      "credit",
+      "delivery",
+      "reminder"
+    ],
+    "a": 1,
+    "why": "A credit note est un avoir : il réduit le montant restant dû après retour des marchandises.",
+    "dx": {
+      "0": {
+        "t": "sens",
+        "note": "A debit note sert à notifier un débit et ne décrit pas l'avoir émis ici."
+      },
+      "2": {
+        "t": "sens",
+        "note": "A delivery note est un bon de livraison qui documente les biens livrés."
+      },
+      "3": {
+        "t": "sens",
+        "note": "A reminder note rappelle une échéance ou une action ; elle ne réduit pas la facture."
       }
     }
   }
