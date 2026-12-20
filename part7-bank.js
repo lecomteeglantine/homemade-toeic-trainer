@@ -1,6 +1,6 @@
-/* Homemade TOEIC Trainer — Part 7 Reading Lab bank v1 / release 37
-   Original pedagogical content. 15 document packs × 4 questions = 60 questions.
-   Four single passages, five double passages, six triple passages.
+/* Homemade TOEIC Trainer — Part 7 Reading Lab bank v1 / release 41
+   Original pedagogical content. 19 document packs × 4 questions = 76 questions.
+   Eight single passages, five double passages, six triple passages.
 */
 (function(global){"use strict";
 const P=[
@@ -459,7 +459,351 @@ const P=[
       }
     }
   ]
-}
+},
+  {
+    "id": "S5",
+    "level": "single",
+    "title": "A solar energy project",
+    "kind": "Company newsletter",
+    "docs": [
+      {
+        "label": "Company newsletter",
+        "html": "<div class=\"notice-head\">MEREFIELD PRINTING — STAFF NEWSLETTER</div>\n<p>We are pleased to announce that solar panels will be installed on the roof of our production building in early May. The project is expected to reduce the amount of electricity we purchase from the national grid. Production will continue throughout the installation.</p>\n<p>The south car park will be used to store materials and equipment during the work. [1] Employees who normally park there will be issued temporary permits for the multi-storey car park on Mill Road. [2] They must display these permits on their dashboards whenever they park there. [3] The permits will expire on 31 May. [4]</p>\n<p>Following installation, a display in the staff canteen will show how much electricity the panels are generating. The figures will be updated daily. The company intends to use the savings to offset part of the cost of replacing ageing production machinery.</p>"
+      }
+    ],
+    "questions": [
+      {
+        "id": "S5Q1",
+        "skill": "reference",
+        "q": "In paragraph 2, the word “They” refers to:",
+        "opts": [
+          "The materials and equipment",
+          "The employees who normally use the south car park",
+          "The people installing the solar panels",
+          "The temporary permits"
+        ],
+        "a": 1,
+        "why": "The preceding sentence introduces employees who normally park in the south car park. Those employees have to display the permits.",
+        "dx": {
+          "0": "Materials cannot display permits on dashboards.",
+          "2": "The text does not assign this instruction to the installation team.",
+          "3": "The permits are the objects displayed, not the people displaying them."
+        }
+      },
+      {
+        "id": "S5Q2",
+        "skill": "vocab",
+        "q": "The word “offset” in paragraph 3 is closest in meaning to:",
+        "opts": [
+          "forecast",
+          "increase",
+          "itemise",
+          "counterbalance"
+        ],
+        "a": 3,
+        "why": "Offset a cost means counterbalance or reduce its financial impact using a saving or benefit.",
+        "dx": {
+          "0": "Forecast means predict the cost before it occurs.",
+          "1": "Increase means make a cost larger, rather than compensate for it.",
+          "2": "Itemise means list costs individually."
+        }
+      },
+      {
+        "id": "S5Q3",
+        "skill": "insertion",
+        "q": "Where would this sentence best fit? “As a result, staff will not be able to leave their vehicles in the south car park until the work is finished.”",
+        "opts": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ],
+        "a": 0,
+        "why": "At [1], As a result directly links the use of the car park for materials to its closure to staff; the next sentence gives the alternative arrangement.",
+        "dx": {
+          "1": "At [2], it interrupts the connection between the temporary permits and how to display them; the causal explanation belongs before the alternatives.",
+          "2": "At [3], the car park usage and the resulting restriction have already been separated by detailed permit instructions.",
+          "3": "At [4], the sentence appears after permit expiry rather than immediately after the cause of the closure."
+        }
+      },
+      {
+        "id": "S5Q4",
+        "skill": "inference",
+        "q": "What can be inferred about the company’s plans for the energy savings?",
+        "opts": [
+          "They will be passed on to customers as discounts.",
+          "They will pay for free parking permanently.",
+          "They will be reinvested in the company's production equipment.",
+          "They will be used to replace the national electricity grid."
+        ],
+        "a": 2,
+        "why": "The company intends to use the savings to offset part of the cost of replacing ageing production machinery, so the money will help fund equipment renewal.",
+        "dx": {
+          "0": "Customer discounts are not mentioned in the newsletter.",
+          "1": "Temporary parking permits are part of the installation arrangements; permanent parking is not promised.",
+          "3": "The grid is the source of electricity the company expects to purchase less of, not something it plans to replace."
+        }
+      }
+    ]
+  },
+  {
+    "id": "S6",
+    "level": "single",
+    "title": "A professional mentoring programme",
+    "kind": "Association announcement",
+    "docs": [
+      {
+        "label": "Members’ announcement",
+        "html": "<div class=\"notice-head\">HOLMERE BUSINESS ASSOCIATION — MEMBER DEVELOPMENT</div>\n<p>Applications are now open for our six-month mentoring programme. It is designed for members in the first three years of their professional careers. Participants will be paired with experienced volunteers from a different organisation in the same sector.</p>\n<p>Applicants should submit a short statement describing a professional skill they would like to develop. [1] The selection committee will use these statements to match applicants with suitable mentors. [2] Once a match has been confirmed, both parties will receive an introductory email. [3] Using those contact details, participants should arrange their first meeting to take place within two weeks of receiving the email. [4]</p>\n<p>There is no participation fee. However, members whose work commitments prevent them from attending monthly meetings should defer their application until the next round in January. Mentors and participants will agree on the dates and format of subsequent meetings together.</p>"
+      }
+    ],
+    "questions": [
+      {
+        "id": "S6Q1",
+        "skill": "vocab",
+        "q": "The word “defer” in paragraph 3 is closest in meaning to:",
+        "opts": [
+          "withdraw permanently",
+          "approve",
+          "distribute",
+          "postpone"
+        ],
+        "a": 3,
+        "why": "To defer an application means postpone it until a later opportunity, here the January round.",
+        "dx": {
+          "0": "The notice suggests applying later rather than abandoning the application altogether.",
+          "1": "Approve means accept or authorise something.",
+          "2": "Distribute means share or deliver something to several people."
+        }
+      },
+      {
+        "id": "S6Q2",
+        "skill": "reference",
+        "q": "In paragraph 2, what does “these statements” refer to?",
+        "opts": [
+          "Applicants’ descriptions of a skill they wish to develop",
+          "Mentors’ reports on previous participants",
+          "The confirmation emails sent to matched pairs",
+          "The dates of subsequent meetings"
+        ],
+        "a": 0,
+        "why": "The preceding sentence asks each applicant to submit a short statement describing a desired skill.",
+        "dx": {
+          "1": "Mentors' reports are not requested in the announcement.",
+          "2": "Introductory emails are sent only after matching; they are not the application statements.",
+          "3": "Meeting dates are agreed after participants have been matched."
+        }
+      },
+      {
+        "id": "S6Q3",
+        "skill": "insertion",
+        "q": "Where would this sentence best fit? “This email will contain the mentor’s contact details, allowing the participant to arrange their first meeting.”",
+        "opts": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ],
+        "a": 2,
+        "why": "At [3], This email points to the introductory email in the preceding sentence, and the next sentence refers to those contact details, which are introduced by the inserted sentence.",
+        "dx": {
+          "0": "At [1], no introductory email has been mentioned.",
+          "1": "At [2], the text has not yet introduced the introductory message.",
+          "3": "At [4], those contact details would appear before the inserted sentence introduces them."
+        }
+      },
+      {
+        "id": "S6Q4",
+        "skill": "detail",
+        "q": "What is a requirement for participating in the programme?",
+        "opts": [
+          "Paying a registration fee",
+          "Being able to attend monthly meetings",
+          "Working for the same organisation as a mentor",
+          "Having at least six years of professional experience"
+        ],
+        "a": 1,
+        "why": "Members who cannot attend monthly meetings are advised to apply in a later round.",
+        "dx": {
+          "0": "There is explicitly no fee.",
+          "2": "Mentors are from different organisations.",
+          "3": "The programme is designed for members in the first three years of their careers."
+        }
+      }
+    ]
+  },
+  {
+    "id": "S7",
+    "level": "single",
+    "title": "A local product repair service",
+    "kind": "Website announcement",
+    "docs": [
+      {
+        "label": "Service update",
+        "html": "<div class=\"notice-head\">ALDERVANE OUTDOOR EQUIPMENT — SERVICE UPDATE</div>\n<p>Customers can now bring damaged backpacks to our new repair counter at the Alder Square shop. Our technicians can replace zips, repair torn straps and mend damaged seams. Customers do not need to make an appointment.</p>\n<p>On arrival, a member of staff will inspect the backpack and prepare a written estimate. [1] These two charges will be shown separately on the copy of the estimate given to the customer. [2] Customers must provide written authorisation before the work can begin. [3] The completed repair will be checked against the approved estimate before collection. [4]</p>\n<p>Repairs normally take five working days from the date of authorisation. Occasionally, however, an unusual component may have to be ordered from the manufacturer. In such cases, the completion date may be provisional. We will notify customers by text message if there is any change to the expected collection date.</p>"
+      }
+    ],
+    "questions": [
+      {
+        "id": "S7Q1",
+        "skill": "detail",
+        "q": "What must customers do before a technician can start a repair?",
+        "opts": [
+          "Book an appointment",
+          "Contact the original manufacturer",
+          "Provide their own replacement parts",
+          "Give written approval"
+        ],
+        "a": 3,
+        "why": "The notice explicitly states that written authorisation is required before work begins.",
+        "dx": {
+          "0": "An appointment is not required.",
+          "1": "If necessary, a component will be ordered by the repair service.",
+          "2": "The notice does not require customers to supply components."
+        }
+      },
+      {
+        "id": "S7Q2",
+        "skill": "reference",
+        "q": "In paragraph 3, “such cases” refers to situations in which:",
+        "opts": [
+          "A customer does not make an appointment",
+          "An unusual component must be ordered",
+          "A technician completes a repair early",
+          "A written estimate has been approved"
+        ],
+        "a": 1,
+        "why": "The phrase points back to the condition in the preceding sentence: a non-standard component has to be ordered.",
+        "dx": {
+          "0": "Appointments are discussed in paragraph 1, not in this sentence.",
+          "2": "The notice does not describe early completion as an exception.",
+          "3": "Authorisation starts the normal repair period; ordering an unusual part is the exception."
+        }
+      },
+      {
+        "id": "S7Q3",
+        "skill": "vocab",
+        "q": "The word “provisional” in paragraph 3 is closest in meaning to:",
+        "opts": [
+          "guaranteed",
+          "overdue",
+          "tentative",
+          "incorrect"
+        ],
+        "a": 2,
+        "why": "A provisional date is tentative: it has not yet been confirmed and may change.",
+        "dx": {
+          "0": "A guaranteed date is a firm commitment, the opposite of provisional.",
+          "1": "Overdue refers to something already late.",
+          "3": "A provisional date is not necessarily wrong; it is subject to confirmation."
+        }
+      },
+      {
+        "id": "S7Q4",
+        "skill": "insertion",
+        "q": "Where would this sentence best fit? “To help customers make an informed decision, the estimate will include both the labour charge and the cost of any replacement parts.”",
+        "opts": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ],
+        "a": 0,
+        "why": "At [1], the sentence introduces labour and replacement-part charges, the two charges referred to immediately afterwards. The sequence then moves to authorisation and repair.",
+        "dx": {
+          "1": "At [2], the phrase These two charges would precede the introduction of the two charges.",
+          "2": "At [3], the two charges would not yet have been identified when the customer receives the estimate.",
+          "3": "At [4], the repair is already complete and the link to These two charges is missing."
+        }
+      }
+    ]
+  },
+  {
+    "id": "S8",
+    "level": "single",
+    "title": "A reusable packaging trial",
+    "kind": "Trade press article",
+    "docs": [
+      {
+        "label": "Trade news",
+        "html": "<div class=\"notice-head\">REGIONAL RETAIL REVIEW</div>\n<h3>Local shops test a shared packaging scheme</h3>\n<p>Six independent grocers in the coastal town of Wetherby Bay are taking part in a twelve-week trial of reusable food containers. Instead of paying for a new container with each purchase, customers pay a refundable deposit the first time they obtain one. The participating shops have agreed to accept containers originally issued by any other shop in the scheme.</p>\n<p>[1] Returned containers are collected from the shops twice a week. [2] They are then transported to a central facility, where they are washed and inspected. [3] Only containers that pass the inspection are redistributed to the retailers. [4]</p>\n<p>The trial coordinator says that the main challenge so far has been keeping enough containers in circulation. If the number of unreturned containers falls during the final month, the organisers may extend the scheme to another four retailers. No decision has yet been made.</p>"
+      }
+    ],
+    "questions": [
+      {
+        "id": "S8Q1",
+        "skill": "reference",
+        "q": "In paragraph 2, what does “They” refer to?",
+        "opts": [
+          "The shops",
+          "The retailers",
+          "The returned containers",
+          "The customers"
+        ],
+        "a": 2,
+        "why": "The preceding sentence introduces returned containers, which are collected and then transported.",
+        "dx": {
+          "0": "The shops are collection locations and are not transported.",
+          "1": "The retailers receive cleaned containers; they are not taken to the cleaning facility.",
+          "3": "Customers return containers but are not transported."
+        }
+      },
+      {
+        "id": "S8Q2",
+        "skill": "inference",
+        "q": "What can be inferred about expanding the scheme?",
+        "opts": [
+          "Four new shops have already joined.",
+          "The scheme will expand regardless of customer behaviour.",
+          "The trial is expected to end ahead of schedule.",
+          "Expansion depends in part on how consistently customers return containers."
+        ],
+        "a": 3,
+        "why": "The organisers may extend the scheme if fewer containers remain unreturned during the final month.",
+        "dx": {
+          "0": "The article explicitly states that no decision has been made.",
+          "1": "The possible extension depends on the number of unreturned containers falling.",
+          "2": "The trial is described as lasting twelve weeks; no early termination is mentioned."
+        }
+      },
+      {
+        "id": "S8Q3",
+        "skill": "vocab",
+        "q": "The word “refundable” in paragraph 1 is closest in meaning to:",
+        "opts": [
+          "repayable",
+          "compulsory",
+          "discounted",
+          "non-transferable"
+        ],
+        "a": 0,
+        "why": "A refundable deposit is money that can be paid back to the customer under the applicable conditions.",
+        "dx": {
+          "1": "Compulsory means mandatory but says nothing about whether money can be returned.",
+          "2": "Discounted means reduced in price.",
+          "3": "Non-transferable means unable to be transferred to someone else."
+        }
+      },
+      {
+        "id": "S8Q4",
+        "skill": "insertion",
+        "q": "Where would this sentence best fit? “At this stage, containers from different shops are loaded together into a single collection vehicle.”",
+        "opts": [
+          "[1]",
+          "[2]",
+          "[3]",
+          "[4]"
+        ],
+        "a": 1,
+        "why": "At [2], At this stage refers to the collection just described, before transport to the central facility.",
+        "dx": {
+          "0": "At [1], the collection stage has not yet been introduced in the paragraph.",
+          "2": "At [3], the containers have already been transported and inspected, so loading them for collection is out of sequence.",
+          "3": "At [4], redistribution to retailers has already been described; the sentence belongs before cleaning."
+        }
+      }
+    ]
+  }
 ];
 global.HTPart7Bank={version:1,packs:P,skills:["detail","purpose","inference","vocab","reference","insertion","cross-document"]};
 })(window);

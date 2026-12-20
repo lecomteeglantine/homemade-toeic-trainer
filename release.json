@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 40,
-  "name": "Listening Parts 3 and 4 — additional comprehension",
+  "release": 41,
+  "name": "Part 7 — single passage expansion",
   "date": "2026-12-20",
-  "notes": "Adds two optional review sets (six new questions per Part, 12 in total) based on four existing transcripts, with 36 individual distractor explanations. The initial six documents per Part, existing IDs and saved progress remain unchanged. No new audio files or other media. Browser speech synthesis is reused.",
+  "notes": "Adds four original single-document passages and sixteen questions (48 distractor explanations), focused on insertion, reference, vocabulary, inference and detail. The fifteen original packs, stable IDs, saved sessions and all other resources are preserved.",
   "questionBankAudit": {
     "source_questions": 246,
     "linguistic_audit": 246,
@@ -25,14 +25,15 @@
   },
   "part7": {
     "version": 1,
-    "packs": 15,
-    "questions": 60,
-    "single_packs": 4,
+    "packs": 19,
+    "questions": 76,
+    "single_packs": 8,
     "double_packs": 5,
-    "triple_packs": 6
+    "triple_packs": 6,
+    "individualDistractors": 228
   },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v40",
+  "serviceWorkerCache": "homemade-toeic-v41",
   "part6": {
     "version": 1,
     "packs": 15,
