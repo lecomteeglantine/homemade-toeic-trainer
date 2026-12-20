@@ -36,9 +36,10 @@
   }
   function placeCorrect(q,pos,rng,clone){
     if(!q||!Array.isArray(q.opts)||q.opts.length<2||typeof q.a!=="number")return q;
-    var correct=q.opts[q.a],rest=q.opts.filter(function(_,i){return i!==q.a;}),r=rng||Math.random;
-    rest=shuffle(rest,r);var p=Math.max(0,Math.min(q.opts.length-1,pos));rest.splice(p,0,correct);
-    var out=clone?Object.assign({},q):q;out.opts=rest;out.a=p;return out;
+    var oldOpts=q.opts,oldDx=q.dx,rest=oldOpts.map(function(_,i){return i;}).filter(function(i){return i!==q.a;}),r=rng||Math.random;
+    rest=shuffle(rest,r);var p=Math.max(0,Math.min(oldOpts.length-1,pos));rest.splice(p,0,q.a);
+    var out=clone?Object.assign({},q):q;out.opts=rest.map(function(i){return oldOpts[i];});out.a=p;
+    if(oldDx){var dx={};rest.forEach(function(oldIndex,newIndex){if(oldDx[oldIndex])dx[newIndex]=oldDx[oldIndex];});out.dx=dx;}return out;
   }
   function balancedClone(arr,rng){var r=rng||Math.random,pos=positions(arr.length,r);return arr.map(function(q,i){return placeCorrect(q,pos[i],r,true);});}
 
@@ -183,23 +184,14 @@
   }
 
   function installExamFix(){
-    if(typeof window.startExam==="function"){
-      window.startExam=function(n,secs){if(typeof QUESTIONS==="undefined")return;var pool=shuffle(QUESTIONS.slice(),Math.random).slice(0,n);pool=balancedClone(pool,Math.random);exam={pool:pool,i:0,sel:new Array(pool.length).fill(null),left:secs,endAt:Date.now()+secs*1000,timer:null,w60:false,w10:false};document.getElementById("chronoMenu").hidden=true;document.getElementById("chronoResult").hidden=true;document.getElementById("chronoRun").hidden=false;exam.timer=setInterval(window.tickExam,250);window.tickExam();renderExamQ();};
-      window.tickExam=function(){if(typeof exam==="undefined"||!exam)return;exam.left=Math.max(0,Math.ceil((exam.endAt-Date.now())/1000));var t=document.getElementById("examTimer");if(t){t.textContent=fmtTime(exam.left);t.style.color=exam.left<=60?"var(--coral)":"var(--ink)";}if(exam.left<=60&&!exam.w60){exam.w60=true;if(typeof toast==="function")toast("1 minute restante");}if(exam.left<=10&&!exam.w10){exam.w10=true;if(typeof toast==="function")toast("10 secondes !");}if(exam.left<=0){clearInterval(exam.timer);finishExam(true);}};
-    }
-    if(typeof window.mockSections==="function"&&typeof FULLMOCK!=="undefined"){
-      window.mockSections=function(){function count(blocks){return(blocks||[]).reduce(function(n,b){return n+((b.qs||[]).length);},0);}var ln=count(FULLMOCK.listening),rn=count(FULLMOCK.reading);return[{name:"Écoute",icon:"&#127911;",note:"Mini-simulation des Parties 1 à 4 — "+ln+" questions originales. Le vrai TOEIC comporte environ 45 min et 100 questions d'écoute.",secs:Math.max(180,ln*35),blocks:FULLMOCK.listening},{name:"Lecture",icon:"&#128214;",note:"Mini-simulation des Parties 5 à 7 — "+rn+" questions originales. Le vrai TOEIC comporte 75 min et 100 questions de lecture.",secs:Math.max(180,rn*55),blocks:FULLMOCK.reading}];};
-    }
-    if(typeof window.startSection==="function"){
-      window.startSection=function(){if(typeof mock==="undefined"||!mock)return;var s=mock.secs[mock.si];mock.bi=0;mock.left=s.secs;mock.endAt=Date.now()+s.secs*1000;mock.__played=mock.__played||{};mock.__w60=false;if(mock.timer)clearInterval(mock.timer);mock.timer=setInterval(window.tickMock,250);window.tickMock();window.renderMockBlock();};
-      window.tickMock=function(){if(typeof mock==="undefined"||!mock)return;mock.left=Math.max(0,Math.ceil((mock.endAt-Date.now())/1000));var t=document.getElementById("mockTimer");if(t){t.textContent=fmtTime(mock.left);t.style.color=mock.left<=60?"var(--coral)":"var(--ink)";}if(mock.left<=60&&!mock.__w60){mock.__w60=true;if(typeof toast==="function")toast("1 minute restante dans cette section");}if(mock.left<=0){clearInterval(mock.timer);endSection();}};
-    }
+    // V44: the page owns both clocks and section durations; retain only answer balancing and strict listening audio.
+    HT.chronoBalance=balancedClone;
     if(typeof window.renderMockBlock==="function"){
-      var oldR=window.renderMockBlock;window.renderMockBlock=function(){var v=oldR.apply(this,arguments);setTimeout(enforceMockAudio,0);return v;};
+      var oldR=window.renderMockBlock;window.renderMockBlock=function(){var v=oldR.apply(this,arguments);enforceMockAudio();return v;};
     }
   }
   function enforceMockAudio(){
-    try{if(typeof mock==="undefined"||!mock||mock.si!==0)return;mock.__played=mock.__played||{};var host=document.getElementById("chronoRun");if(!host)return;$all("details",host).forEach(function(d){d.hidden=true;});if(!$ (".ht-exam-audio-note",host)){var note=document.createElement("div");note.className="note ht-exam-audio-note";note.style.marginBottom="10px";note.textContent="Mode simulation : transcription masquée et chaque audio n'est disponible qu'une fois. Les explications restent disponibles au bilan.";var card=$(".card",host);if(card)card.insertBefore(note,card.children[1]||null);}
+    try{if(typeof mock==="undefined"||!mock||!mock.active||mock.si!==0)return;mock.__played=mock.__played||{};var host=document.getElementById("chronoRun");if(!host)return;$all("details",host).forEach(function(d){d.hidden=true;});if(!$ (".ht-exam-audio-note",host)){var note=document.createElement("div");note.className="note ht-exam-audio-note";note.style.marginBottom="10px";note.textContent="Mode simulation : transcription masquée et chaque audio n'est disponible qu'une fois. Les explications restent disponibles au bilan.";var card=$(".card",host);if(card)card.insertBefore(note,card.children[1]||null);}
       var blockKey=mock.si+"-"+mock.bi;var play=$all("button",host).find(function(b){return /Écouter/.test(b.textContent||"")&&!b.closest(".opt");});if(play){if(mock.__played[blockKey]){play.disabled=true;play.textContent="✓ Audio déjà écouté";}else{play.addEventListener("click",function(){mock.__played[blockKey]=1;setTimeout(function(){play.disabled=true;play.textContent="✓ Audio écouté";},0);},{once:true});}}
       $all(".audio-btn",host).forEach(function(ab,idx){var k=blockKey+"-opt-"+idx;if(mock.__played[k]){ab.setAttribute("aria-disabled","true");ab.setAttribute("tabindex","-1");ab.style.pointerEvents="none";ab.style.opacity=".45";}else{var lock=function(){mock.__played[k]=1;setTimeout(function(){ab.setAttribute("aria-disabled","true");ab.setAttribute("tabindex","-1");ab.style.pointerEvents="none";ab.style.opacity=".45";},0);};ab.addEventListener("click",lock,{once:true});ab.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" ")lock();},{once:true});}});
     }catch(e){}

@@ -46,7 +46,7 @@ try{const sandbox={window:{},document:undefined,Set,Map,Array,String,Object,RegE
   const added=Q.filter(q=>/^P5N-/.test(q.id)),addedCounts=[0,0,0,0];added.forEach(q=>addedCounts[q.a]++);
   if(added.length!==24||addedCounts.some(n=>n!==6)||Array.from({length:24},(_,i)=>'P5N-'+String(i+1).padStart(3,'0')).some(id=>!added.some(q=>q.id===id)))err('Part 5: new question IDs or A/B/C/D balance invalid');else ok();
   const practiceHome=fs.readFileSync(path.join(ROOT,'index.html'),'utf8'),practiceCode=practiceHome.match(/const PRAC_SETS=\[[\s\S]*?function renderPracMenu\(\)\{/);
-  if(!practiceHome.includes('toeic-bank.js?v=20261220-38')||!practiceHome.includes('ht-kit.js?v=20261220-44'))err('Part 5: versioned script URLs missing');else ok();
+  if(!practiceHome.includes('toeic-bank.js?v=20261220-38')||!practiceHome.includes('ht-kit.js?v=20261220-44b'))err('Part 5: versioned script URLs missing');else ok();
   if(!practiceCode)err('Part 5: targeted practice menu missing');else{const practiceBox={QUESTIONS:Q};vm.createContext(practiceBox);const pc=vm.runInContext(practiceCode[0].replace('function renderPracMenu(){','')+';({sets:PRAC_SETS,pool:practicePool})',practiceBox);const newSet=pc.sets.find(s=>s.id==='p5-v38');if(!newSet||pc.pool(newSet).length!==24||pc.pool(newSet).some(q=>!q.id.startsWith('P5N-'))||pc.pool(pc.sets.find(s=>s.id==='mix')).length!==246)err('Part 5: targeted and mixed practice pools inconsistent');else ok();}
   const counts=[0,0,0,0];Q.forEach(q=>{if(q.opts?.length===4&&q.a>=0&&q.a<4)counts[q.a]++});const mx=Math.max(...counts),mn=Math.min(...counts);if(mx-mn>Q.length*.18)warn(`toeic-bank source answer positions are biased ${counts.join('/')}; source bank must stay balanced.`);
   vm.runInContext(fs.readFileSync(path.join(ROOT,'toeic-bank-fixes.js'),'utf8'),sandbox,{filename:'toeic-bank-fixes.js'});B=sandbox.window.TOEIC_BANK;Q=B.QUESTIONS;V=B.VOCAB;const stemSeen=new Set();for(const q of Q){const k=String(q.stem).trim().toLowerCase().replace(/\s+/g,' ')+'|'+String(q.opts[q.a]).trim().toLowerCase();if(stemSeen.has(k))err(`toeic-bank post-fix: exact duplicate remains: ${q.id}`);stemSeen.add(k)}if(JSON.stringify(Q).includes('asster'))err('toeic-bank post-fix: typo asster remains');
@@ -475,7 +475,6 @@ try{
   for(const blocks of Object.values(bank))for(const b of blocks){const part=Number(b.part.match(/Partie (\d)/)[1]);counts[part-1]+=b.qs.length;}
   if(JSON.stringify(counts)!=='[6,25,39,30,30,16,54]')throw Error('structured bank distribution changed');
   ok();
-  const run=new Function('FULLMOCK',shortSource+'\n'+longSource+'\nreturn {ChronoMetrics,startExam,tickExam,finishExam,stopExam,startMock,startSection,tickMock,endSection,finishMock,stopMock,getExam:()=>exam,getMock:()=>mock};');
   // Evaluate in a function whose global lookups resolve against a controlled test environment.
   const source=shortSource+'\n'+longSource+'\nreturn {ChronoMetrics,startExam,tickExam,finishExam,stopExam,startMock,startSection,tickMock,endSection,finishMock,stopMock,getExam:()=>exam,getMock:()=>mock};';
   const els=new Map(),credits=[],notices=[],visibility={};let now=1000000,timers=0,cancels=0;
@@ -492,7 +491,7 @@ try{
   for(const [n,s] of [[10,300],[15,480],[24,720]]){
     const pre=credits.length;api.startExam(n,s);const e=api.getExam();if(e.pool.length!==n)throw Error('short format changed');
     e.sel[0]=0;e.sel[1]=1;now=e.deadline-55000;api.tickExam();if(e.left!==55||!notices.at(-1).includes('minute'))throw Error('deadline warning');
-    now=e.deadline+1000;visibility.visibilitychange();if(api.getExam()!==null||credits.length!==pre+2)throw Error('deadline or omissions credited');
+    now=e.deadline+1000;visibility.visibilitychange();if(api.getExam()!==null||credits.length!==pre+2||!get('#chronoResult').children[0].children.some(c=>c.textContent.includes('Temps utilisé : '+Math.floor(s/60)+':00')))throw Error('deadline or omissions credited');
     api.finishExam(true);if(credits.length!==pre+2)throw Error('duplicate short credit');
   }ok();
   const pre=credits.length;api.startMock();api.startSection();let m=api.getMock();
@@ -507,5 +506,20 @@ try{
   if(!result.includes('1 / 200')||!result.includes('198 sans réponse')||!result.includes('Partie 7')||!result.includes('Tes priorités de révision')||!result.includes('Temps écoulé'))throw Error('result report incomplete');
   ok();
 }catch(e){err('V44 simulation: '+e.message)}
+
+
+try{
+ const kit=fs.readFileSync(path.join(ROOT,'ht-kit.js'),'utf8');
+ const installer=kit.slice(kit.indexOf('  function installExamFix(){'),kit.indexOf('  function enforceMockAudio()'));
+ const baseFn=()=>{},w={startExam:baseFn,tickExam:baseFn,mockSections:baseFn,startSection:baseFn,tickMock:baseFn,renderMockBlock:baseFn},HT={};
+ new Function('window','HT','balancedClone','enforceMockAudio',installer+'\ninstallExamFix();')(w,HT,baseFn,()=>{});
+ if(['startExam','tickExam','mockSections','startSection','tickMock'].some(k=>w[k]!==baseFn)||HT.chronoBalance!==baseFn)throw Error('toolkit overrides simulation deadline or starts');
+ const balance=kit.slice(kit.indexOf('  function shuffle('),kit.indexOf('  var HT=window.HT'));
+ const place=new Function(balance+'\nreturn placeCorrect;')();
+ const q={a:1,opts:['wrong A','right','wrong C','wrong D'],dx:{0:{note:'A'},2:{note:'C'},3:{note:'D'}}};
+ const cloned=place(q,3,()=>0.6,true);
+ if(cloned.a!==3||cloned.opts[3]!=='right'||q.a!==1||cloned.opts.some((o,i)=>i!==3&&cloned.dx[i]?.note!==o.at(-1)))throw Error('distractor descriptions lost on shuffle');
+ ok();
+}catch(e){err('V44 production toolkit: '+e.message)}
 
 console.log(`\nHomemade TOEIC Trainer QA v44`);console.log(`Checks passed: ${checks}`);if(warnings.length){console.log(`Warnings (${warnings.length}):`);warnings.forEach(x=>console.log('  ⚠ '+x))}if(errors.length){console.error(`Errors (${errors.length}):`);errors.forEach(x=>console.error('  ✖ '+x));process.exit(1)}console.log('Result: PASS — no blocking regression found.');
