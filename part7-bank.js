@@ -1,6 +1,6 @@
-/* Homemade TOEIC Trainer — Part 7 Reading Lab bank v1 / release 33
-   Original pedagogical content. 12 document packs × 4 questions = 48 questions.
-   Three single passages, four double passages, five triple passages.
+/* Homemade TOEIC Trainer — Part 7 Reading Lab bank v1 / release 37
+   Original pedagogical content. 15 document packs × 4 questions = 60 questions.
+   Four single passages, five double passages, six triple passages.
 */
 (function(global){"use strict";
 const P=[
@@ -189,6 +189,276 @@ const P=[
  {id:"T5Q3",skill:"cross-document",q:"What should Ms Mehta do to avoid an additional charge for her colleague’s attendance?",opts:["Cancel the booking and purchase a new one.","Submit a refund request by 18 September.","Provide his details by 18 September.","Pay the workshop supplement again."],a:2,why:"The terms permit a free substitution after 7 September if the replacement delegate’s details arrive by 18 September.",dx:{0:"A substitution is available without a new booking.",1:"18 September is the substitution deadline, not the refund deadline.",3:"The supplement has already been paid; the substitution is at no extra charge."}},
  {id:"T5Q4",skill:"cross-document",q:"Had Ms Mehta cancelled on 6 September instead, what refund would the terms allow?",opts:["£175","£140","£155","£120"],a:3,why:"The standard fee of £140 less the £20 administration charge gives £120; the £35 workshop supplement is non-refundable.",dx:{0:"This wrongly includes the workshop and ignores the charge.",1:"This ignores the £20 charge.",2:"This deducts the charge but incorrectly refunds the workshop."}}
  ]
+},
+{
+  "id": "S4",
+  "level": "single",
+  "title": "IT maintenance — temporary service interruption",
+  "kind": "Staff bulletin",
+  "docs": [
+    {
+      "label": "IT service bulletin",
+      "html": "<div class=\"notice-head\">FENWICK CONSULTING — IT SERVICE BULLETIN</div>\n<p><b>Planned network maintenance: Friday 12 February, 6–9 p.m.</b></p>\n<p>The IT team will replace a piece of network equipment this Friday evening. During the work, employees will be unable to open files stored on the shared drive, whether they are in the office or working from home. Email and the cloud-based payroll system will remain available.</p>\n<p>[1] Staff who need to work on shared-drive documents during this period should download the latest copies before 5:45 p.m. [2] Any changes made to those copies should be saved locally until the service is restored. [3] Employees must then upload their revised files rather than overwrite existing versions, so that colleagues' edits can be reconciled. [4]</p>\n<p>There is no need to submit a support ticket about loss of access during the scheduled maintenance. If the shared drive remains unavailable after 9 p.m., however, contact the helpdesk.</p>"
+    }
+  ],
+  "questions": [
+    {
+      "id": "S4Q1",
+      "skill": "inference",
+      "q": "What is implied about staff working remotely on Friday evening?",
+      "opts": [
+        "They will need to work from the office.",
+        "They will lose access to their email.",
+        "They should obtain shared-drive files in advance if they need them.",
+        "They must wait until Monday to use the payroll system."
+      ],
+      "a": 2,
+      "why": "The interruption affects office and remote users alike, and the notice advises staff to download files before 5:45 if needed.",
+      "dx": {
+        "0": "The interruption also affects office staff; travelling there would not restore access.",
+        "1": "Email will remain available.",
+        "3": "The cloud payroll system remains available throughout."
+      }
+    },
+    {
+      "id": "S4Q2",
+      "skill": "vocab",
+      "q": "The word “reconciled” in the third paragraph is closest in meaning to:",
+      "opts": [
+        "brought into agreement",
+        "sent for approval",
+        "removed permanently",
+        "stored separately"
+      ],
+      "a": 0,
+      "why": "Reconcile edits means combine or resolve differences so that the resulting versions agree.",
+      "dx": {
+        "1": "Approval is not mentioned; the concern is conflicting edits.",
+        "2": "Removing colleagues’ edits would defeat the purpose of retaining versions.",
+        "3": "Separate storage is only a temporary step; reconciliation resolves differences."
+      }
+    },
+    {
+      "id": "S4Q3",
+      "skill": "purpose",
+      "q": "Why does the bulletin advise against overwriting existing files?",
+      "opts": [
+        "To restrict access to the payroll system",
+        "To reduce the time required for the equipment replacement",
+        "To prevent staff from working before 5:45 p.m.",
+        "To avoid losing changes made by other employees"
+      ],
+      "a": 3,
+      "why": "Uploading revised copies separately allows colleagues’ changes to be reconciled instead of accidentally erased.",
+      "dx": {
+        "0": "Payroll is unrelated and remains available.",
+        "1": "Replacing equipment is separate from the way documents are saved.",
+        "2": "Staff are encouraged to download files before 5:45, not to stop working."
+      }
+    },
+    {
+      "id": "S4Q4",
+      "skill": "insertion",
+      "q": "Where would this sentence best fit? “These downloaded copies will not be updated automatically while the drive is offline.”",
+      "opts": [
+        "[1]",
+        "[2]",
+        "[3]",
+        "[4]"
+      ],
+      "a": 1,
+      "why": "Immediately after the instruction to download copies, ‘These downloaded copies’ has a clear antecedent and explains why edits must be saved locally.",
+      "dx": {
+        "0": "The copies have not yet been introduced.",
+        "2": "This separates the instruction to save edits locally from the subsequent upload procedure.",
+        "3": "At the end, after restoration and uploading are discussed, it interrupts the chronological sequence."
+      }
+    }
+  ]
+},
+{
+  "id": "D5",
+  "level": "double",
+  "title": "Employee onboarding — first day arrangements",
+  "kind": "HR email and team message",
+  "docs": [
+    {
+      "label": "HR email",
+      "html": "<div class=\"mail-head\"><b>From:</b> Priya Shah, Human Resources<br><b>To:</b> Sam Brooks<br><b>Subject:</b> Your first day at Ashton Surveying</div><p>We look forward to welcoming you on Monday 8 March. Please report to reception at 8:45 a.m. with photographic identification. All new employees must attend the safety induction from 9:15 to 9:50 before being issued a permanent access card.</p><p>Staff joining a field-based team should also bring their own safety footwear. Other protective equipment will be supplied. Staff assigned exclusively to the office do not need to bring any.</p><p>You will receive your departmental schedule from your line manager. If a departmental activity overlaps with the induction, the induction takes priority.</p>"
+    },
+    {
+      "label": "Message from line manager",
+      "html": "<div class=\"mail-head\"><b>From:</b> Helen Wood, Site Surveys Team<br><b>To:</b> Sam Brooks<br><b>Subject:</b> Monday programme</div><p>Hi Sam,</p><p>I have arranged for you to accompany our surveyors to the Ashton Quay project on Monday afternoon. The team normally meets at 9:30 to review the week's appointments, but I have asked Oliver to send you the notes instead. You can join us for lunch at noon and collect the equipment we provide before leaving at 1 p.m.</p><p>You will spend Tuesdays and Thursdays at project sites, with the remaining days usually spent in the office.</p><p>See you Monday,<br>Helen</p>"
+    }
+  ],
+  "questions": [
+    {
+      "id": "D5Q1",
+      "skill": "cross-document",
+      "q": "What should Sam bring in addition to photographic identification?",
+      "opts": [
+        "A permanent access card",
+        "Safety footwear",
+        "A complete set of protective equipment",
+        "Printed notes from Oliver"
+      ],
+      "a": 1,
+      "why": "Helen confirms Sam will be working at project sites, making him a member of a field-based team. HR requires those employees to bring their own safety footwear.",
+      "dx": {
+        "0": "The access card is issued after induction.",
+        "2": "All other protective equipment is supplied.",
+        "3": "Oliver will send notes; they are not something Sam is told to bring."
+      }
+    },
+    {
+      "id": "D5Q2",
+      "skill": "reference",
+      "q": "In Helen’s message, what does “instead” refer to?",
+      "opts": [
+        "Meeting the surveyors at the project site",
+        "Collecting equipment at lunchtime",
+        "Attending the safety induction",
+        "Receiving notes rather than attending the team meeting"
+      ],
+      "a": 3,
+      "why": "Helen contrasts the normal 9:30 appointments meeting with Oliver sending its notes.",
+      "dx": {
+        "0": "The project visit is arranged for the afternoon and is not being replaced.",
+        "1": "Equipment collection remains on the schedule.",
+        "2": "The HR induction takes priority and is not replaced by the notes."
+      }
+    },
+    {
+      "id": "D5Q3",
+      "skill": "inference",
+      "q": "Why has Helen asked Oliver to send Sam the notes?",
+      "opts": [
+        "Sam is expected to be occupied with a compulsory HR activity when the team meets.",
+        "Oliver will supervise Sam at Ashton Quay instead of Helen.",
+        "Sam has not yet been allocated to a department.",
+        "The weekly appointments meeting has been cancelled."
+      ],
+      "a": 0,
+      "why": "The mandatory 9:15 induction takes priority over overlapping departmental activities; the team meets at 9:30, so notes accommodate Sam’s induction.",
+      "dx": {
+        "1": "Oliver’s only stated role is sending the notes.",
+        "2": "Sam has already been assigned to the Site Surveys Team.",
+        "3": "Helen describes the normal meeting and arranges notes, not cancellation."
+      }
+    },
+    {
+      "id": "D5Q4",
+      "skill": "cross-document",
+      "q": "What is indicated about Sam’s typical working week?",
+      "opts": [
+        "He will spend every morning visiting project sites.",
+        "He will work exclusively at the office after his first day.",
+        "He will divide his time between the office and project sites.",
+        "He will attend the safety induction twice a week."
+      ],
+      "a": 2,
+      "why": "The manager states that Tuesdays and Thursdays are spent at project sites and the other days are usually office-based.",
+      "dx": {
+        "0": "Site days are specified, not daily morning visits.",
+        "1": "Regular site visits are part of his role.",
+        "3": "Induction is a first-day requirement, not a recurring twice-weekly activity."
+      }
+    }
+  ]
+},
+{
+  "id": "T6",
+  "level": "triple",
+  "title": "Shipment discrepancy — inventory transfer",
+  "kind": "Transfer request, dispatch record, receiving email",
+  "docs": [
+    {
+      "label": "Internal transfer request",
+      "html": "<div class=\"notice-head\">MEREFIELD RETAIL — STOCK TRANSFER TR-468</div><p><b>Requested by:</b> York branch<br><b>Dispatch from:</b> Leeds distribution centre<br><b>Required by:</b> Thursday 16 September</p><p>BX-18: 24 insulated lunch bags<br>BT-42: 16 thermal bottles, 500 ml<br>BT-47: 12 thermal bottles, 750 ml</p><p>Priority: the 500 ml bottles are needed for a Friday promotional display. The other items may arrive up to two working days later.</p>"
+    },
+    {
+      "label": "Dispatch record",
+      "html": "<div class=\"notice-head\">LEEDS DC — DISPATCH RECORD</div><p><b>Transfer:</b> TR-468<br><b>Dispatch date:</b> Wednesday 15 September<br><b>Cartons:</b> 3, total 52 units</p><p>Carton 1: BX-18, 24 units<br>Carton 2: BT-42, 16 units<br>Carton 3: BT-47, 12 units</p><p>All cartons scanned onto vehicle L19. Expected delivery: Thursday 16 September, before noon.</p>"
+    },
+    {
+      "label": "Email from receiving branch",
+      "html": "<div class=\"mail-head\"><b>From:</b> Jordan Evans, York stockroom<br><b>To:</b> Leeds distribution centre<br><b>Date:</b> Thursday 16 September, 11:40 a.m.<br><b>Subject:</b> TR-468 — missing carton</div><p>Two cartons arrived this morning. The lunch bags and the larger bottles are both present in the requested quantities, but the third carton is missing. The driver has checked the vehicle and confirmed that no additional carton remains on board.</p><p>Please investigate urgently. If the missing carton cannot be located today, could you send replacement stock on tomorrow’s 8 a.m. shuttle? Our promotional display must be ready by 10 a.m. on Friday. The shuttle normally reaches us by 9:15.</p>"
+    }
+  ],
+  "questions": [
+    {
+      "id": "T6Q1",
+      "skill": "cross-document",
+      "q": "Which product has not arrived at the York branch?",
+      "opts": [
+        "BX-18",
+        "BT-47",
+        "Both sizes of thermal bottle",
+        "BT-42"
+      ],
+      "a": 3,
+      "why": "York confirms receipt of lunch bags and the larger 750 ml bottles. The request and dispatch record identify the smaller 500 ml bottles as BT-42.",
+      "dx": {
+        "0": "BX-18 is the lunch bag code; all 24 arrived.",
+        "1": "BT-47 denotes the larger bottles, which arrived.",
+        "2": "Only the smaller size is missing; the larger size arrived."
+      }
+    },
+    {
+      "id": "T6Q2",
+      "skill": "cross-document",
+      "q": "How many units has the York branch received?",
+      "opts": [
+        "24",
+        "52",
+        "36",
+        "40"
+      ],
+      "a": 2,
+      "why": "The two received cartons contain 24 lunch bags and 12 larger bottles, totalling 36 units.",
+      "dx": {
+        "0": "That counts only the lunch bags.",
+        "1": "52 is the full dispatched quantity, not the received quantity.",
+        "3": "40 adds the lunch bags and the missing 16 smaller bottles instead of the 12 received bottles."
+      }
+    },
+    {
+      "id": "T6Q3",
+      "skill": "inference",
+      "q": "What is suggested about the missing carton?",
+      "opts": [
+        "It had not been listed in the dispatch record.",
+        "Its location is uncertain despite a departure scan.",
+        "It is still on the delivery vehicle.",
+        "It contains merchandise that is not needed until the following week."
+      ],
+      "a": 1,
+      "why": "All three cartons were scanned at dispatch, yet two arrived and the driver found no additional carton on the vehicle. The available records do not establish its current location.",
+      "dx": {
+        "0": "Carton 2 appears explicitly on the dispatch record.",
+        "2": "The driver confirmed that no additional carton remains on board.",
+        "3": "The missing bottles are the priority stock for Friday’s display."
+      }
+    },
+    {
+      "id": "T6Q4",
+      "skill": "cross-document",
+      "q": "Why does Jordan request the 8 a.m. shuttle as a fallback?",
+      "opts": [
+        "It would normally arrive before the display must be ready.",
+        "It would allow the lunch bags to arrive two days late.",
+        "It would enable the warehouse to replace all 52 units.",
+        "It is the same vehicle as L19."
+      ],
+      "a": 0,
+      "why": "The shuttle normally reaches York by 9:15 on Friday, before the 10 a.m. display deadline, and the missing 500 ml bottles are the priority item.",
+      "dx": {
+        "1": "The lunch bags have already arrived.",
+        "2": "Only the missing carton needs replacing; the other 36 units have arrived.",
+        "3": "No connection between the shuttle and vehicle L19 is stated."
+      }
+    }
+  ]
 }
 ];
 global.HTPart7Bank={version:1,packs:P,skills:["detail","purpose","inference","vocab","reference","insertion","cross-document"]};

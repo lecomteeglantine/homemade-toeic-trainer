@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Homemade TOEIC Trainer — Progress Core contract QA v36. */
+/* Homemade TOEIC Trainer — Progress Core contract QA v37. */
 import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
@@ -57,10 +57,13 @@ put('toeicSentenceBuilder_v1',{best:6,solved:15});
 put('htt_pron',{pairs:{c:3,t:4},stress:{c:2,t:4}});
 put('toeicPart7Lab_v1',{version:1,completed:{S1:true,S2:true,S3:true,D1:true,D2:true,D3:true,T1:true,T2:true,T3:true},stats:{detail:{ok:8,n:10},inference:{ok:6,n:8},'cross-document':{ok:11,n:12}},session:null,errors:{}});
 eq(by('part7').status,'in_progress','legacy nine packs preserved but new packs outstanding');
-eq(by('part7').done,9,'legacy nine packs retained');eq(by('part7').total,12,'expanded total');
+eq(by('part7').done,9,'legacy nine packs retained');eq(by('part7').total,15,'expanded total');
 const legacyP7=JSON.parse(storage.getItem('toeicPart7Lab_v1'));
 put('toeicPart7Lab_v1',{...legacyP7,completed:{...legacyP7.completed,D4:true,T4:true,T5:true}});
-eq(by('part7').done,12,'all expanded packs retained');
+eq(by('part7').done,12,'all 12 legacy packs retained');
+eq(by('part7').status,'in_progress','new packs still outstanding');
+put('toeicPart7Lab_v1',{...legacyP7,completed:{...legacyP7.completed,D4:true,T4:true,T5:true,S4:true,D5:true,T6:true}});
+eq(by('part7').done,15,'all 15 packs retained');
 put('toeicPart6Lab_v1',{version:1,completed:Object.fromEntries(Array.from({length:12},(_,i)=>['P6-'+String(i+1).padStart(2,'0'),true])),stats:{grammar:{ok:8,n:10},sentence:{ok:6,n:8}},session:null,errors:{}});
 storage.setItem('ht_accent','en-GB');storage.setItem('htoeic_speed_v1','0.9');
 s=P.summary();
@@ -100,4 +103,4 @@ P.reset({preserveSettings:true});is(notifications>=1,'progress subscribers were 
 P.record('diagnostic',{status:'complete',done:24,total:24});
 eq(P.events().length,1,'event recording');is(P.events()[0].activity==='diagnostic','event activity');
 for(let i=0;i<100;i++)P.record('training',{i});is(P.events().length<=80,'event log is not bounded');
-console.log('Progress Core QA v36: PASS — 19 adapters, resume, completion, snapshot, reset and event log validated.');
+console.log('Progress Core QA v37: PASS — 19 adapters, resume, completion, snapshot, reset and event log validated.');
