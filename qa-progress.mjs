@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Homemade TOEIC Trainer — Progress Core contract QA v41. */
+/* Homemade TOEIC Trainer — Progress Core contract QA v42. */
 import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
@@ -83,6 +83,12 @@ eq(s.completed,12,'completed module count');eq(s.started,15,'started module coun
 put('toeicListeningLab_v1',{version:1,items:{'P1-01':{attempts:3,lastCorrect:true},'P1-02':{attempts:1,lastCorrect:false},'P1-99':{attempts:9,lastCorrect:true},'P4-18':{attempts:1,lastCorrect:true}}});
 eq(by('listening1').done,2,'distinct listening questions');eq(by('listening1').answered,4,'listening retries');eq(by('listening1').correct,1,'last answer accuracy');eq(by('listening4').total,24,'visual questions included');eq(by('listening4').done,1,'visual answer saved');
 eq(by('listening2').status,'untouched','separate part state');
+const oldP2State=JSON.parse(storage.getItem('toeicListeningLab_v1'));
+put('toeicListeningLab_v1',{version:1,items:{...oldP2State.items,...Object.fromEntries(Array.from({length:12},(_,i)=>['P2-'+String(i+1).padStart(2,'0'),{attempts:1,lastCorrect:true}]))}});
+eq(by('listening2').done,12,'12 original Part 2 answers preserved');eq(by('listening2').total,27,'new Part 2 total');eq(by('listening2').status,'in_progress','15 new questions outstanding');
+put('toeicListeningLab_v1',{version:1,items:{...oldP2State.items,...Object.fromEntries(Array.from({length:28},(_,i)=>['P2-'+String(i+1).padStart(2,'0'),{attempts:1,lastCorrect:true}]))}});
+eq(by('listening2').done,27,'all 27 valid Part 2 IDs, invalid ID ignored');eq(by('listening2').status,'complete','new and old Part 2 completed');
+put('toeicListeningLab_v1',oldP2State);
 const baseListening=JSON.parse(storage.getItem('toeicListeningLab_v1'));
 put('toeicListeningLab_v1',{version:1,items:{...baseListening.items,'P3-19':{attempts:1,lastCorrect:true},'P4-24':{attempts:2,lastCorrect:false},'P4-25':{attempts:1,lastCorrect:true}}});
 eq(by('listening3').done,1,'new Part 3 ID accepted');eq(by('listening3').total,24,'expanded Part 3 total');
@@ -117,4 +123,4 @@ P.reset({preserveSettings:true});is(notifications>=1,'progress subscribers were 
 P.record('diagnostic',{status:'complete',done:24,total:24});
 eq(P.events().length,1,'event recording');is(P.events()[0].activity==='diagnostic','event activity');
 for(let i=0;i<100;i++)P.record('training',{i});is(P.events().length<=80,'event log is not bounded');
-console.log('Progress Core QA v41: PASS — 19 adapters, resume, completion, snapshot, reset and event log validated.');
+console.log('Progress Core QA v42: PASS — 19 adapters, resume, completion, snapshot, reset and event log validated.');
