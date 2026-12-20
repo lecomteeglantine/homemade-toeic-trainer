@@ -1,4 +1,4 @@
-/* Release 34 — Part 6 runner. Store only canonical IDs, option permutations and answer indexes. */
+/* Release 39 — Part 6 runner. Store only canonical IDs, option permutations and answer indexes. */
 (function(){
 "use strict";
 const KEY="toeicPart6Lab_v1",VERSION=1, BANK=window.HTPart6Bank;
@@ -47,7 +47,7 @@ function choose(mode){
 }
 function prepare(pack){const targets=shuffle([0,1,2,3]);return{id:pack.id,orders:pack.questions.map((q,i)=>{const rest=shuffle([0,1,2,3].filter(n=>n!==q.a));rest.splice(targets[i],0,q.a);return rest})}}
 function start(mode){
- if(packList.length!==12)return;
+ if(packList.length!==15)return;
  if(state.session&&!confirm("Une session est en cours. Commencer une nouvelle session ?"))return;
  stopClock();const entries=choose(mode).map(prepare);state.lastIds=entries.map(e=>e.id);
  state.session={mode,entries,index:0,answers:[],elapsed:0,active:true};save();runClock();render();
@@ -109,9 +109,9 @@ function renderResult(r,records){
 }
 function refreshMenu(){
  const done=Object.keys(state.completed).length,all=Object.values(state.stats).reduce((a,v)=>({n:a.n+v.n,ok:a.ok+v.ok}),{n:0,ok:0});
- $("#packProgress").textContent=done+" / 12";$("#packBar").setAttribute("aria-valuenow",done);$("#packBar i").style.width=Math.round(done/12*100)+"%";$("#answeredTotal").textContent=all.n;$("#accuracyTotal").textContent=all.n?Math.round(all.ok/all.n*100)+"%":"—";
- $("#resumeBtn").disabled=!state.session;$("#loadWarning").hidden=!warn;$("#bankWarning").hidden=packList.length===12;
- $$("[data-mode]").forEach(b=>b.disabled=packList.length!==12);
+ $("#packProgress").textContent=done+" / "+packList.length;$("#packBar").setAttribute("aria-valuenow",done);$("#packBar").setAttribute("aria-valuemax",packList.length);$("#packBar i").style.width=Math.round(done/Math.max(1,packList.length)*100)+"%";$("#answeredTotal").textContent=all.n;$("#accuracyTotal").textContent=all.n?Math.round(all.ok/all.n*100)+"%":"—";
+ $("#resumeBtn").disabled=!state.session;$("#loadWarning").hidden=!warn;$("#bankWarning").hidden=packList.length===15;
+ $$("[data-mode]").forEach(b=>b.disabled=packList.length!==15);
  $("#skillStats").innerHTML=skills.map(k=>{const v=state.stats[k]||{n:0,ok:0};return '<div class="skillrow"><span>'+labels[k]+'</span><strong>'+(v.n?v.ok+'/'+v.n+' · '+Math.round(v.ok/v.n*100)+'%':'—')+'</strong></div>'}).join("");
  $("#history").innerHTML=state.history.length?state.history.slice().reverse().map(r=>'<div class="history-line"><span>'+esc(new Date(r.when).toLocaleDateString("fr-FR"))+' · '+(r.mode==="full"?"Complète":"Express")+'</span><strong>'+r.ok+'/'+r.n+' · '+fmt(r.elapsed)+'</strong></div>').join(""):'<p class="small">Aucune session terminée.</p>';
 }
@@ -121,6 +121,6 @@ $("#nextBtn").onclick=next;$("#resetBtn").onclick=()=>{if(confirm("Effacer uniqu
 document.addEventListener("keydown",e=>{if($("#run").classList.contains("hidden")||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase(),i="abcd".indexOf(k)>=0&&k.length===1?"abcd".indexOf(k):["1","2","3","4"].indexOf(k);if(i>=0){const b=$$(".opt")[i];if(b&&!b.disabled){e.preventDefault();b.click()}}});
 window.addEventListener("pagehide",()=>{if(state.session)persistClock()});
 window.addEventListener("pageshow",e=>{if(e.persisted){stopClock();state=load();if(state.session?.active){runClock();render()}else{show("menu");refreshMenu()}}});
-refreshMenu();if(state.session?.active&&packList.length===12){runClock();render()}
+refreshMenu();if(state.session?.active&&packList.length===15){runClock();render()}
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 })();

@@ -943,6 +943,240 @@ window.HTPart6Bank = {
           }
         }
       ]
+    },
+    {
+      "id": "P6-13",
+      "title": "A new bicycle parking area",
+      "kind": "Staff notice",
+      "level": "core",
+      "header": "Merrow Design Studio · Facilities notice",
+      "body": "From Monday, employees who cycle to work can use the new covered bicycle parking area behind our main building. It [1] open from 7 a.m. until 8 p.m. every weekday.\n\nThe area is free to use and has space for thirty bicycles. [2], employees must bring their own bicycle locks, as the company does not supply them.\n\n[3] Enter this code on the keypad beside the parking area entrance. Please do not share it with visitors.\n\nEmployees who need help with the keypad should [4] the Facilities desk during office hours.",
+      "questions": [
+        {
+          "id": "P6-13-1",
+          "skill": "grammar",
+          "opts": [
+            "be",
+            "will be",
+            "being",
+            "has"
+          ],
+          "a": 1,
+          "why": "Will be open expresses the announced operating hours of a facility opening in the future.",
+          "dx": {
+            "0": "Be alone is not a finite verb after the subject it.",
+            "2": "Being would require an auxiliary to complete the clause.",
+            "3": "Has open is not a grammatical verb construction here."
+          }
+        },
+        {
+          "id": "P6-13-2",
+          "skill": "connector",
+          "opts": [
+            "Similarly",
+            "For example",
+            "As a result",
+            "However"
+          ],
+          "a": 3,
+          "why": "The notice announces a convenient facility but qualifies the offer: employees must provide their own locks.",
+          "dx": {
+            "0": "There is no second comparable parking arrangement.",
+            "1": "Bringing a lock is not an example of the parking capacity.",
+            "2": "Having thirty spaces does not cause the company’s lock policy."
+          }
+        },
+        {
+          "id": "P6-13-3",
+          "skill": "sentence",
+          "opts": [
+            "An access code will be sent to all staff by email.",
+            "Bicycles must not be left in the reception area.",
+            "The roof was installed last month.",
+            "Visitors can use the public car park nearby."
+          ],
+          "a": 0,
+          "why": "An access code introduces the exact item referred to by this code in the following sentence.",
+          "dx": {
+            "1": "This rule introduces no code to enter on a keypad.",
+            "2": "The installation date does not introduce an access code.",
+            "3": "Visitor parking does not explain employees’ keypad access."
+          }
+        },
+        {
+          "id": "P6-13-4",
+          "skill": "vocabulary",
+          "opts": [
+            "attend",
+            "deliver",
+            "contact",
+            "collect"
+          ],
+          "a": 2,
+          "why": "Contact the Facilities desk means communicate with the team to obtain assistance.",
+          "dx": {
+            "0": "Attend normally takes an event, meeting or place of formal attendance, not a help desk in this request.",
+            "1": "Deliver means transport something to a recipient; the desk is not the item to be delivered.",
+            "3": "Collect means pick up something or gather it, not ask a help desk for assistance."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P6-14",
+      "title": "A damaged display item",
+      "kind": "Customer service email",
+      "level": "standard",
+      "header": "From: Varden Homeware · To: Ms Morris · Subject: Display unit claim 672",
+      "body": "Dear Ms Morris,\n\nThank you for sending us photographs of the damaged display unit. Our technical team has confirmed that the unit cannot be repaired on site. We would therefore like to offer you a replacement [1] than another repair visit.\n\nWe have one unit of the same model in stock. [2], it is currently reserved for another customer and cannot be dispatched immediately. A further shipment is due next Thursday.\n\n[3] Once you have replied with your preferred date, our logistics team will arrange a suitable time slot.\n\nThe replacement itself is covered by your warranty. As a courtesy, we will also [4] the standard collection fee for the damaged unit, so you will not need to pay anything.\n\nKind regards,\nCustomer Service Team",
+      "questions": [
+        {
+          "id": "P6-14-1",
+          "skill": "grammar",
+          "opts": [
+            "instead",
+            "prefer",
+            "rather",
+            "alternatively"
+          ],
+          "a": 2,
+          "why": "Rather than is the fixed construction used to introduce the alternative not selected.",
+          "dx": {
+            "0": "Instead must be followed by of, not than.",
+            "1": "Prefer is a verb and cannot form prefer than in this position.",
+            "3": "Alternatively is a sentence adverb; alternatively than is not a valid construction."
+          }
+        },
+        {
+          "id": "P6-14-2",
+          "skill": "connector",
+          "opts": [
+            "Unfortunately",
+            "Consequently",
+            "Likewise",
+            "In other words"
+          ],
+          "a": 0,
+          "why": "Unfortunately introduces the disappointing restriction despite the apparent availability of a unit.",
+          "dx": {
+            "1": "Having a unit in stock is not the reason why another customer has reserved it.",
+            "2": "There is no similar reservation or parallel example to compare.",
+            "3": "The reservation is new information, not a reformulation of the stock statement."
+          }
+        },
+        {
+          "id": "P6-14-3",
+          "skill": "sentence",
+          "opts": [
+            "Our showroom is located on the ground floor.",
+            "The original unit was purchased in March.",
+            "We have updated the product photographs on our website.",
+            "Please let us know which working day after Thursday would suit you."
+          ],
+          "a": 3,
+          "why": "The next sentence refers to your preferred date and the logistics team arranging a time slot; this option requests that date.",
+          "dx": {
+            "0": "The showroom location does not request a delivery date.",
+            "1": "The purchase date is historical, not the preferred date to be supplied by the customer.",
+            "2": "Updating photographs does not explain why the customer should reply with a date."
+          }
+        },
+        {
+          "id": "P6-14-4",
+          "skill": "vocabulary",
+          "opts": [
+            "impose",
+            "waive",
+            "quote",
+            "estimate"
+          ],
+          "a": 1,
+          "why": "Waive a fee means decide not to charge it; as a courtesy signals a concession in the customer’s favour.",
+          "dx": {
+            "0": "Impose means introduce or enforce a charge, the opposite of the intended concession.",
+            "2": "Quote means state a price; merely stating the existing fee does not explain the courtesy.",
+            "3": "Estimate means calculate an approximate amount, whereas the standard fee already exists."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P6-15",
+      "title": "A revised file retention policy",
+      "kind": "Policy update",
+      "level": "stretch",
+      "header": "Aldwick Consulting · Information management · Internal circular",
+      "body": "Following an internal review, project teams will be required to move completed project files to the central archive within thirty days of closure. The new procedure is intended to make records easier to locate while [1] unnecessary duplication on shared drives.\n\nExisting folders may remain in their current location until the end of the month. [2], any files created after the new policy takes effect must be stored in accordance with the revised procedure from the outset.\n\n[3] These exceptions must be recorded in the archive register and approved by the records manager before a local copy is retained.\n\nThe archive team will conduct quarterly checks to ensure [4] with the new requirements. A short reference guide will be circulated before the policy takes effect.",
+      "questions": [
+        {
+          "id": "P6-15-1",
+          "skill": "grammar",
+          "opts": [
+            "reduce",
+            "reduced",
+            "to reduce",
+            "reducing"
+          ],
+          "a": 3,
+          "why": "While reducing is a reduced clause expressing a simultaneous aim alongside making records easier to locate.",
+          "dx": {
+            "0": "While followed by a bare infinitive has neither a subject nor a finite verb.",
+            "1": "Reduced would be a past participle suggesting a passive meaning, incompatible with actively reducing duplication.",
+            "2": "While does not introduce a purpose infinitive in this construction."
+          }
+        },
+        {
+          "id": "P6-15-2",
+          "skill": "connector",
+          "opts": [
+            "In the same way",
+            "For this reason",
+            "By contrast",
+            "In summary"
+          ],
+          "a": 2,
+          "why": "By contrast highlights the distinction between transitional treatment of existing folders and immediate application to new files.",
+          "dx": {
+            "0": "The rules for existing and new files differ, so similarity is not the relationship.",
+            "1": "The temporary exception for existing folders is not the cause of the rule for new files.",
+            "3": "The new-files rule adds a distinct obligation, rather than summarising the preceding one."
+          }
+        },
+        {
+          "id": "P6-15-3",
+          "skill": "sentence",
+          "opts": [
+            "The central archive includes a search function.",
+            "Certain teams may need to retain local copies for contractual reasons.",
+            "All staff will be invited to a briefing session next week.",
+            "The review examined records from five departments."
+          ],
+          "a": 1,
+          "why": "This introduces the exceptional retention of local copies that These exceptions and before a local copy is retained refer back to.",
+          "dx": {
+            "0": "A search function is not an exception to the storage policy.",
+            "2": "The briefing is not permission to retain a local copy.",
+            "3": "The departments involved in the review do not identify any exceptions."
+          }
+        },
+        {
+          "id": "P6-15-4",
+          "skill": "vocabulary",
+          "opts": [
+            "compliance",
+            "reliance",
+            "attendance",
+            "contribution"
+          ],
+          "a": 0,
+          "why": "Ensure compliance with requirements means verify that the rules are being followed.",
+          "dx": {
+            "1": "Reliance indicates dependence and normally takes on rather than with.",
+            "2": "Attendance refers to presence at a meeting or event and does not mean following rules.",
+            "3": "Contribution refers to something given or added, not adherence to requirements."
+          }
+        }
+      ]
     }
   ]
 };
