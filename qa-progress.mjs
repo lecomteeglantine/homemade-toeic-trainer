@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Homemade TOEIC Trainer — Progress Core contract QA v38. */
+/* Homemade TOEIC Trainer — Progress Core contract QA v39. */
 import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
@@ -65,6 +65,10 @@ eq(by('part7').status,'in_progress','new packs still outstanding');
 put('toeicPart7Lab_v1',{...legacyP7,completed:{...legacyP7.completed,D4:true,T4:true,T5:true,S4:true,D5:true,T6:true}});
 eq(by('part7').done,15,'all 15 packs retained');
 put('toeicPart6Lab_v1',{version:1,completed:Object.fromEntries(Array.from({length:12},(_,i)=>['P6-'+String(i+1).padStart(2,'0'),true])),stats:{grammar:{ok:8,n:10},sentence:{ok:6,n:8}},session:null,errors:{}});
+eq(by('part6').done,12,'12 original Part 6 packs retained');eq(by('part6').total,15,'expanded Part 6 total');eq(by('part6').status,'in_progress','new packs outstanding');
+const legacyP6=JSON.parse(storage.getItem('toeicPart6Lab_v1'));
+put('toeicPart6Lab_v1',{...legacyP6,completed:{...legacyP6.completed,'P6-13':true,'P6-14':true,'P6-15':true,'P6-16':true}});
+eq(by('part6').done,15,'all 15 valid Part 6 packs retained, unknown ID ignored');
 storage.setItem('ht_accent','en-GB');storage.setItem('htoeic_speed_v1','0.9');
 s=P.summary();
 for(const id of ['diagnostic','corporate','kingdom','survival','zombie','detective','escape','grammar','phrasal','modal','part7','part6'])eq(by(id).status,'complete',`${id} completed`);
@@ -103,4 +107,4 @@ P.reset({preserveSettings:true});is(notifications>=1,'progress subscribers were 
 P.record('diagnostic',{status:'complete',done:24,total:24});
 eq(P.events().length,1,'event recording');is(P.events()[0].activity==='diagnostic','event activity');
 for(let i=0;i<100;i++)P.record('training',{i});is(P.events().length<=80,'event log is not bounded');
-console.log('Progress Core QA v38: PASS — 19 adapters, resume, completion, snapshot, reset and event log validated.');
+console.log('Progress Core QA v39: PASS — 19 adapters, resume, completion, snapshot, reset and event log validated.');

@@ -30,7 +30,16 @@ click('#nextBtn');click('#pauseBtn');assert.equal(get().session.active,false);h=
 for(let i=1;i<4;i++){answer();click('#nextBtn')}
 assert.equal(get().history[0].ok,3);assert.equal(get().session,null);assert.equal(get().completed[first],true);assert.match(h.el('#result').innerHTML,/3 \/ 4/);
 click('#againBtn');assert.notEqual(get().session.entries[0].id,first);click('#pauseBtn');click('#resetBtn');assert.equal(Object.keys(get().completed).length,0);
-choose(1);const entries=get().session.entries;assert.equal(entries.length,4);assert.equal(new Set(entries.map(e=>e.id)).size,4);for(const e of entries){assert.equal(new Set(e.orders.map((o,i)=>o.indexOf(i))).size,4)}
+choose(1);const entries=get().session.entries;assert.equal(entries.length,4);assert.equal(new Set(entries.map(e=>e.id)).size,4);for(const e of entries){assert.equal(new Set(e.orders.map((o,i)=>o.indexOf(h.bank.packs.find(p=>p.id===e.id).questions[i].a))).size,4)}
 for(let i=0;i<16;i++){answer();click('#nextBtn')}assert.equal(get().history[0].ok,16);assert.equal(Object.keys(get().completed).length,4);click('#againBtn');assert.ok(get().session.entries.every(e=>!entries.some(x=>x.id===e.id)));
 storage.set(key,'{"version":1,"session":{"bad":true},"stats":null}');h=boot();assert.equal(h.el('#loadWarning').hidden,false);choose(0);assert.ok(get().session);
+// Migration: all old packs and stats remain; the new packs are selected and can be completed.
+const legacyCompleted=Object.fromEntries(Array.from({length:12},(_,i)=>['P6-'+String(i+1).padStart(2,'0'),true]));
+storage.set(key,JSON.stringify({version:1,completed:legacyCompleted,lastIds:['P6-01'],stats:{grammar:{ok:7,n:8}},history:[],session:null,errors:{'P6-01-1':2}}));
+h=boot();assert.equal(h.el('#packProgress').textContent,'12 / 15');assert.equal(h.el('#packBar').attrs['aria-valuemax'],'15');
+choose(1);const expanded=get();assert.deepEqual(expanded.completed,legacyCompleted);assert.equal(expanded.stats.grammar.n,8);assert.equal(expanded.errors['P6-01-1'],2);
+for(const id of ['P6-13','P6-14','P6-15'])assert.ok(expanded.session.entries.some(e=>e.id===id));
+for(const e of expanded.session.entries)assert.equal(new Set(e.orders.map((o,i)=>o.indexOf(h.bank.packs.find(p=>p.id===e.id).questions[i].a))).size,4);
+for(let i=0;i<16;i++){answer();click('#nextBtn')}
+assert.equal(Object.keys(get().completed).length,15);assert.equal(get().history[0].ok,16);
 console.log('Part 6 QA: PASS — 4/16-question sessions, balanced choices, exact resume after reload, duplicate-credit guard, pause, scoring, error feedback, reset, no repeat, corrupted-state recovery.');

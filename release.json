@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 38,
-  "name": "Part 5 — targeted grammar and vocabulary practice",
+  "release": 39,
+  "name": "Part 6 — professional text completion expansion",
   "date": "2026-12-20",
-  "notes": "Adds 24 original Part 5 sentence-completion questions and 72 individual distractor explanations. The original 222 questions, vocabulary, stable IDs and saved progress remain unchanged. The new questions are available in a dedicated practice set and mixed practice. Parts 1–4, 6–7 and all existing resources are preserved.",
+  "notes": "Adds three original Part 6 texts and twelve questions, with 36 individual distractor explanations. The twelve original texts, canonical IDs, stored sessions, stats and backups remain unchanged. Other parts and resources are preserved.",
   "questionBankAudit": {
     "source_questions": 246,
     "linguistic_audit": 246,
@@ -32,14 +32,15 @@
     "triple_packs": 6
   },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v38",
+  "serviceWorkerCache": "homemade-toeic-v39",
   "part6": {
     "version": 1,
-    "packs": 12,
-    "questions": 48,
+    "packs": 15,
+    "questions": 60,
     "skills": 4,
     "quick_questions": 4,
-    "full_questions": 16
+    "full_questions": 16,
+    "individualDistractors": 180
   },
   "videoLibrary": {
     "version": 3,
