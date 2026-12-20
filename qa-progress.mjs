@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Homemade TOEIC Trainer — Progress Core contract QA v39. */
+/* Homemade TOEIC Trainer — Progress Core contract QA v40. */
 import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
@@ -78,8 +78,15 @@ eq(s.completed,12,'completed module count');eq(s.started,15,'started module coun
 
 // Listening progress counts distinct valid questions, retries and latest accuracy per Part.
 put('toeicListeningLab_v1',{version:1,items:{'P1-01':{attempts:3,lastCorrect:true},'P1-02':{attempts:1,lastCorrect:false},'P1-99':{attempts:9,lastCorrect:true},'P4-18':{attempts:1,lastCorrect:true}}});
-eq(by('listening1').done,2,'distinct listening questions');eq(by('listening1').answered,4,'listening retries');eq(by('listening1').correct,1,'last answer accuracy');eq(by('listening4').total,18,'visual questions included');eq(by('listening4').done,1,'visual answer saved');
+eq(by('listening1').done,2,'distinct listening questions');eq(by('listening1').answered,4,'listening retries');eq(by('listening1').correct,1,'last answer accuracy');eq(by('listening4').total,24,'visual questions included');eq(by('listening4').done,1,'visual answer saved');
 eq(by('listening2').status,'untouched','separate part state');
+const baseListening=JSON.parse(storage.getItem('toeicListeningLab_v1'));
+put('toeicListeningLab_v1',{version:1,items:{...baseListening.items,'P3-19':{attempts:1,lastCorrect:true},'P4-24':{attempts:2,lastCorrect:false},'P4-25':{attempts:1,lastCorrect:true}}});
+eq(by('listening3').done,1,'new Part 3 ID accepted');eq(by('listening3').total,24,'expanded Part 3 total');
+eq(by('listening4').done,2,'old and new Part 4 IDs preserved, invalid ID ignored');
+put('toeicListeningLab_v1',{version:1,items:Object.fromEntries(Array.from({length:18},(_,i)=>['P3-'+String(i+1).padStart(2,'0'),{attempts:1,lastCorrect:true}]))});
+eq(by('listening3').done,18,'original 18 preserved');eq(by('listening3').status,'in_progress','new questions remain');
+put('toeicListeningLab_v1',baseListening);
 const listeningSnapshot=P.snapshot();is(Object.prototype.hasOwnProperty.call(listeningSnapshot,'toeicListeningLab_v1'),'snapshot omitted listening state');
 put('toeicListeningLab_v1',{version:1,items:Object.fromEntries(Array.from({length:8},(_,i)=>['P1-'+String(i+1).padStart(2,'0'),{attempts:1,lastCorrect:true}]))});
 eq(by('listening1').status,'complete','all Part 1 questions attempted');
@@ -107,4 +114,4 @@ P.reset({preserveSettings:true});is(notifications>=1,'progress subscribers were 
 P.record('diagnostic',{status:'complete',done:24,total:24});
 eq(P.events().length,1,'event recording');is(P.events()[0].activity==='diagnostic','event activity');
 for(let i=0;i<100;i++)P.record('training',{i});is(P.events().length<=80,'event log is not bounded');
-console.log('Progress Core QA v39: PASS — 19 adapters, resume, completion, snapshot, reset and event log validated.');
+console.log('Progress Core QA v40: PASS — 19 adapters, resume, completion, snapshot, reset and event log validated.');

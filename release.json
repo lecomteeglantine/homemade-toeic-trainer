@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 39,
-  "name": "Part 6 — professional text completion expansion",
+  "release": 40,
+  "name": "Listening Parts 3 and 4 — additional comprehension",
   "date": "2026-12-20",
-  "notes": "Adds three original Part 6 texts and twelve questions, with 36 individual distractor explanations. The twelve original texts, canonical IDs, stored sessions, stats and backups remain unchanged. Other parts and resources are preserved.",
+  "notes": "Adds two optional review sets (six new questions per Part, 12 in total) based on four existing transcripts, with 36 individual distractor explanations. The initial six documents per Part, existing IDs and saved progress remain unchanged. No new audio files or other media. Browser speech synthesis is reused.",
   "questionBankAudit": {
     "source_questions": 246,
     "linguistic_audit": 246,
@@ -32,7 +32,7 @@
     "triple_packs": 6
   },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v39",
+  "serviceWorkerCache": "homemade-toeic-v40",
   "part6": {
     "version": 1,
     "packs": 15,
@@ -54,15 +54,18 @@
   },
   "listening": {
     "version": 1,
-    "questions": 56,
+    "questions": 68,
     "parts": [
       8,
       12,
-      18,
-      18
+      24,
+      24
     ],
     "visualPacks": 4,
     "lessons": 24,
-    "progressKey": "toeicListeningLab_v1"
+    "progressKey": "toeicListeningLab_v1",
+    "additionalQuestions": 12,
+    "additionalDistractors": 36,
+    "reviewPacks": 4
   }
 }
