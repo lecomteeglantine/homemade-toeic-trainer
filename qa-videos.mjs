@@ -33,5 +33,5 @@ const p=read('index.html'); assert(p.includes('lyon1-library.js'));assert(p.incl
 for(const f of ['part6-text.html','part7-reading.html','phrasal-verb-city.html','zombie-prepositions-survival.html','grammar-time-machine.html','modal-galaxy-explorer.html','corporate-mysteries.html','successful-toeic-kingdom.html','diagnostic-toeic.html','prononciation-ecoute.html','survival-island-listening.html'])assert(read(f).includes('toeic-videos.js?v=20261218-3'),f);
 assert(read('sw.js').includes('"./toeic-videos.js"'));
 assert(read('sw.js').includes('"/toeic-videos.js"'));
-const release=JSON.parse(read('release.json'));assert.equal(release.release,39);assert.equal(release.videoLibrary.transcriptVerified,lib.videoCount);assert.equal(release.videoLibrary.clips,clips);assert.equal(release.videoLibrary.version,lib.version);
+const release=JSON.parse(read('release.json'));assert.equal(release.release,40);assert.equal(release.videoLibrary.transcriptVerified,lib.videoCount);assert.equal(release.videoLibrary.clips,clips);assert.equal(release.videoLibrary.version,lib.version);
 console.log('PASS: '+lib.videoCount+' distinct videos; '+clips+' contextual clips; 7/7 Parts; 12 integrated pages; cache and release metadata verified.');
