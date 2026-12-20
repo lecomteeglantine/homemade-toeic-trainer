@@ -1959,6 +1959,11 @@ function syncTabState(id){
   const more=$("#mobileMoreBtn");if(more)more.setAttribute("aria-current",MOBILE_CORE.includes(id)?"false":"page");
 }
 function go(id){
+  if((typeof exam!=="undefined"&&exam)||(typeof mock!=="undefined"&&mock)){
+    if(id==="chrono"&&$("#chrono").classList.contains("active"))return;
+    if(!window.confirm("Quitter cette simulation ? Les réponses de la session en cours ne seront pas enregistrées."))return;
+    if(exam)stopExam();if(mock)stopMock();
+  }
   $$(".view").forEach(v=>v.classList.toggle("active", v.id===id));
   syncTabState(id);
   window.scrollTo({top:0,behavior: prefersReduced()?"auto":"smooth"});
@@ -2424,12 +2429,48 @@ function renderTraps(){
 /* ============================================================
    Timed exam mode (100% client-side — works on Netlify)
    ============================================================ */
+// Chrono V44: deadline and answer accounting.
+const ChronoMetrics=(()=>{
+ function remaining(deadline,now=Date.now()){return Math.max(0,Math.ceil((deadline-now)/1000));}
+ function mark(q,selected){return Number.isInteger(selected)&&selected>=0&&selected<q.opts.length?(selected===q.a?'correct':'wrong'):'omitted';}
+ function blank(){return {correct:0,wrong:0,omitted:0,total:0};}
+ function add(row,status){row[status]++;row.total++;return row;}
+ function priority(rows){return rows.filter(r=>r.total>0&&r.correct<r.total).sort((a,b)=>a.correct/a.total-b.correct/b.total||b.omitted-a.omitted||b.total-a.total||String(a.label).localeCompare(String(b.label)));}
+ function warning(state,left){if(left<=0)return null;if(left<=10&&!state.w10){state.w10=true;state.w60=true;return '10 secondes ou moins !';}if(left<=60&&!state.w60){state.w60=true;return '1 minute ou moins restante';}return null;}
+ return {remaining,mark,blank,add,priority,warning};
+})();
+function chronoCancelAudio(){try{if(window.speechSynthesis)window.speechSynthesis.cancel();}catch(e){}}
+function chronoCountText(row){return row.correct+' / '+row.total+' correctes · '+row.wrong+' incorrectes · '+row.omitted+' sans réponse';}
+function chronoAnswerCount(list){return list.filter(Number.isInteger).length;}
+function chronoConfirm(n){return n===0||window.confirm(n+' question(s) sans réponse. Terminer quand même ?');}
+function chronoStatusRow(parent,row){
+ const pct=Math.round(row.correct/row.total*100),lv=levelOf(pct);
+ parent.appendChild(el('div',{class:'skill'},'<div class="h"><span>'+esc(row.label)+'</span><span class="v">'+pct+'%</span></div><p class="disclaimer">'+esc(chronoCountText(row))+'</p><div class="bar"><i class="fill-'+lv.k+'" style="width:'+pct+'%"></i></div>'));
+}
+function chronoRecommendations(parent,rows,structured){
+ const list=ChronoMetrics.priority(rows).slice(0,3),card=el('div',{class:'card',style:'margin-top:16px'});
+ card.appendChild(el('h3',null,'Tes priorités de révision'));
+ if(!list.length){card.appendChild(el('p',null,'Toutes les réponses sont correctes : continue à travailler ta régularité.'));parent.appendChild(card);return;}
+ const tips={1:['Vérifie actions, positions et quantités.','listening'],2:['Repère les réponses indirectes et les questions négatives.','listening'],3:['Identifie les interlocuteurs, le but et les prochaines étapes.','listening'],4:['Repère le destinataire, les consignes et les changements.','listening'],5:['Revois les formes grammaticales, le lexique et les collocations.','practice'],6:['Revois les connecteurs et la cohérence du paragraphe.','part6-text.html'],7:['Scanne les documents et croise les informations.','part7-reading.html']};
+ list.forEach(row=>{const item=el('div',{style:'border-top:1px solid var(--line);padding:10px 0'}),t=structured?tips[row.part]:null;
+ item.appendChild(el('strong',null,esc(row.label)+' — '+row.correct+' / '+row.total));
+ item.appendChild(el('p',null,esc((row.omitted?'Questions sans réponse : '+row.omitted+'. Travaille aussi ta gestion du temps. ':'')+(t?t[0]:'Reprends les exercices de ce domaine et les explications des erreurs.'))));
+ const dest=t?t[1]:((/gramma|syntax|verb/i.test(row.label))?'grammar':'practice');
+ item.appendChild(dest.endsWith('.html')?el('a',{class:'btn ghost',href:dest},'Retravailler cette partie'):el('button',{class:'btn ghost','data-nav':dest},'Retravailler cette partie'));card.appendChild(item);});parent.appendChild(card);
+}
+function chronoReview(parent,review){if(!review.length)return;const card=el('div',{class:'card',style:'margin-top:16px'});card.appendChild(el('h3',null,'À revoir ('+review.length+')'));
+ review.forEach(x=>{const item=el('div',{style:'border-top:1px solid var(--line);padding:12px 0'});item.appendChild(el('p',{class:'disclaimer'},x.status==='omitted'?'Sans réponse':'Réponse incorrecte'));
+ if(x.q.stem)item.appendChild(el('div',{class:'q-stem'},formatStem(x.q.stem)));else if(x.qtext)item.appendChild(el('p',null,esc(x.qtext)));
+ if(x.passage||x.audio){const details=el('details');details.appendChild(el('summary',null,x.passage?'Revoir le document':'Revoir la transcription'));details.appendChild(el('div',{class:'passage'},x.passage||esc(x.audio)));item.appendChild(details);}
+ item.appendChild(renderDecort(x.q,x.sel,x.qtext||x.q.stem||''));card.appendChild(item);});parent.appendChild(card);
+}
+
 let exam=null;
 function fmtTime(s){ s=Math.max(0,s); const m=Math.floor(s/60), x=s%60; return m+":"+(x<10?"0":"")+x; }
 function renderChronoMenu(){
   if(typeof mock!=="undefined" && mock) stopMock();
   const r=$("#chronoRun"); if(r) r.hidden=true; const rr=$("#chronoResult"); if(rr) rr.hidden=true;
-  const m=$("#chronoMenu"); m.hidden=false; m.innerHTML=""; m.insertAdjacentHTML("beforeend", '<div class="card" style="border-left:5px solid var(--teal);margin-bottom:16px"><span class="pill teal">Nouveau</span><h3 style="margin:12px 0 6px">Mini-simulation TOEIC structurée</h3><p style="margin:0 0 12px">Les 7 parties du TOEIC en deux sections chronométrées (Écoute approchée et Lecture), avec bilan par partie. Contenu original, résultat brut et bilan par partie.</p><button class="btn primary" onclick="startMock()">Lancer la mini-simulation</button></div>');
+  const m=$("#chronoMenu"); m.hidden=false; m.innerHTML=""; m.insertAdjacentHTML("beforeend", '<div class="card" style="border-left:5px solid var(--teal);margin-bottom:16px"><span class="pill teal">Nouveau</span><h3 style="margin:12px 0 6px">Simulation longue · 200 questions</h3><p style="margin:0 0 12px">Listening : 100 questions, 45 min ; Reading : 100 questions, 75 min. Écoute approchée par synthèse vocale, transcription et navigation possibles. Résultat brut, pas un test officiel.</p><button class="btn primary" onclick="startMock()">Lancer la simulation longue</button></div>');
   const opts=[{n:10,s:300,label:"Rapide"},{n:15,s:480,label:"Standard"},{n:24,s:720,label:"Complet"}];
   const grid=el("div",{class:"grid g3"});
   opts.forEach(o=>{
@@ -2443,78 +2484,55 @@ function renderChronoMenu(){
   m.insertAdjacentHTML("beforeend",'<div class="note" style="margin-top:14px">Le minuteur tourne m\u00eame si tu changes de question. \u00c0 z\u00e9ro, l\'examen se termine automatiquement.</div>');
 }
 function startExam(n,secs){
-  const pool=shuffle(QUESTIONS.slice()).slice(0,n);
-  exam={pool,i:0,sel:new Array(pool.length).fill(null),left:secs,timer:null,w60:false,w10:false};
-  $("#chronoMenu").hidden=true; $("#chronoResult").hidden=true; $("#chronoRun").hidden=false;
-  exam.timer=setInterval(tickExam,1000);
-  renderExamQ();
+ const pool=shuffle(QUESTIONS.slice()).slice(0,n);exam={pool,i:0,sel:new Array(pool.length).fill(null),left:secs,duration:secs,deadline:Date.now()+secs*1000,timer:null,w60:false,w10:false};
+ $("#chronoMenu").hidden=true;$("#chronoResult").hidden=true;$("#chronoRun").hidden=false;
+ exam.timer=setInterval(tickExam,1000);renderExamQ();
 }
-function stopExam(){ if(exam&&exam.timer) clearInterval(exam.timer); exam=null; const r=$("#chronoRun"); if(r) r.hidden=true; const m=$("#chronoMenu"); if(m) m.hidden=false; }
+function stopExam(){if(exam&&exam.timer)clearInterval(exam.timer);exam=null;chronoCancelAudio();$("#chronoRun").hidden=true;$("#chronoMenu").hidden=false;}
 function tickExam(){
-  if(!exam) return;
-  exam.left--;
-  const t=$("#examTimer"); if(t){ t.textContent=fmtTime(exam.left); t.style.color=exam.left<=60?"var(--coral)":"var(--ink)"; }
-  if(exam.left===60 && !exam.w60){ exam.w60=true; toast("1 minute restante"); }
-  if(exam.left===10 && !exam.w10){ exam.w10=true; toast("10 secondes !"); }
-  if(exam.left<=0){ clearInterval(exam.timer); finishExam(true); }
+ if(!exam)return;exam.left=ChronoMetrics.remaining(exam.deadline);
+ const t=$("#examTimer");if(t){t.textContent=fmtTime(exam.left);t.style.color=exam.left<=60?"var(--coral)":"var(--ink)";}
+ const msg=ChronoMetrics.warning(exam,exam.left);if(msg)toast(msg);if(exam.left<=0)finishExam(true);
 }
 function renderExamQ(){
+  if(!exam)return;const run=exam,index=exam.i;
   const c=$("#chronoRun"); const q=exam.pool[exam.i]; const n=exam.pool.length;
   c.innerHTML="";
   c.appendChild(el("div",null,'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="pill coral">Examen \u00b7 '+(exam.i+1)+" / "+n+'</span><span class="num" id="examTimer" aria-live="off" style="font-size:1.4rem">'+fmtTime(exam.left)+'</span></div><div class="progress"><i style="width:'+Math.round(exam.i/n*100)+'%"></i></div>'));
+  const answered=el('p',{class:'disclaimer',id:'examAnswered'},chronoAnswerCount(exam.sel)+' / '+n+' réponses renseignées');c.appendChild(answered);
   const card=el("div",{class:"card"});
   card.appendChild(el("div",{class:"q-stem"}, formatStem(q.stem)));
   const opts=el("div",{class:"opts"});
   q.opts.forEach((o,idx)=>{
     const b=el("button",{class:"opt","aria-pressed":String(exam.sel[exam.i]===idx)});
     b.innerHTML='<span class="key">'+"ABCD"[idx]+'</span><span>'+esc(o)+'</span>';
-    b.addEventListener("click",()=>{ exam.sel[exam.i]=idx; $$(".opt",opts).forEach(x=>x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true"); });
+    b.addEventListener("click",()=>{if(exam!==run||exam.i!==index)return;tickExam();if(exam!==run)return;exam.sel[index]=idx;answered.textContent=chronoAnswerCount(exam.sel)+' / '+n+' réponses renseignées';$$(".opt",opts).forEach(x=>x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true"); });
     opts.appendChild(b);
   });
   card.appendChild(opts);
   const row=el("div",{style:"display:flex;gap:10px;margin-top:16px"});
-  if(exam.i>0){ const p=el("button",{class:"btn ghost"},"Pr\u00e9c\u00e9dent"); p.addEventListener("click",()=>{ exam.i--; renderExamQ(); }); row.appendChild(p); }
+  if(exam.i>0){ const p=el("button",{class:"btn ghost"},"Pr\u00e9c\u00e9dent"); p.addEventListener("click",()=>{if(exam!==run||exam.i!==index)return;tickExam();if(exam!==run)return;exam.i--;renderExamQ();}); row.appendChild(p); }
   const nx=el("button",{class:"btn primary",style:"flex:1"}, exam.i===n-1?"Terminer l'examen":"Suivant");
-  nx.addEventListener("click",()=>{ if(exam.i===n-1) finishExam(false); else { exam.i++; renderExamQ(); } });
+  nx.addEventListener("click",()=>{if(exam!==run||exam.i!==index)return;tickExam();if(exam!==run)return;if(exam.i===n-1){if(!chronoConfirm(n-chronoAnswerCount(exam.sel)))return;tickExam();if(exam===run)finishExam(false);}else{exam.i++;renderExamQ();}});
   row.appendChild(nx);
-  card.appendChild(row);
+  if(index<n-1){const early=el('button',{class:'btn ghost',type:'button'},'Terminer maintenant');early.addEventListener('click',()=>{if(exam!==run||exam.i!==index)return;tickExam();if(exam!==run||!chronoConfirm(n-chronoAnswerCount(exam.sel)))return;tickExam();if(exam===run)finishExam(false);});row.appendChild(early);}
+  row.style.flexWrap='wrap';card.appendChild(row);
   c.appendChild(card);
 }
 function finishExam(timedOut){
-  if(!exam) return;
-  if(exam.timer) clearInterval(exam.timer);
-  let ok=0; const byDom={}; const review=[]; const pool=exam.pool, sel=exam.sel;
-  pool.forEach((q,idx)=>{
-    const good=sel[idx]===q.a; if(good) ok++;
-    recordAnswer(q.skill+" ("+q.dom+")", good);
-    if(window.HTErr) HTErr.onAnswer(q, good, "Examen");
-    (byDom[q.dom]=byDom[q.dom]||{ok:0,n:0}); byDom[q.dom].n++; if(good) byDom[q.dom].ok++;
-    if(!good) review.push({q,sel:sel[idx]});
-  });
-  const total=pool.length; const pct=Math.round(ok/total*100);
-  if(window.HT&&HT.xp){ HT.xp.add(50,"mini-simulation"); HT.xp.inc("mocks"); }
-  exam=null;
-  $("#chronoRun").hidden=true; const r=$("#chronoResult"); r.hidden=false; r.innerHTML="";
-  const est=estimateScore();
-  const head=el("div",{class:"card",style:"text-align:center"});
-  head.innerHTML=(timedOut?'<span class="pill coral">Temps \u00e9coul\u00e9</span>':'<span class="pill green">Examen termin\u00e9</span>')
-   +'<div class="num" style="font-size:3rem;margin:10px 0">'+ok+' / '+total+'</div>'
-   +'<p style="font-weight:600;color:var(--ink)">'+(pct>=85?"Excellent rythme et pr\u00e9cision.":pct>=70?"Bon travail, tu y es presque.":"Continue : la r\u00e9gularit\u00e9 paie.")+'</p>'
-   +(est?'<p class="disclaimer">Score TOEIC estim\u00e9 actuel : <strong>'+est.score+'</strong> (estimation).</p>':'');
-  r.appendChild(head);
-  const dl=el("div",{class:"card",style:"margin-top:16px"}); dl.innerHTML="<h3>Par domaine</h3>";
-  Object.entries(byDom).forEach(([d,v])=>{ const p=Math.round(v.ok/v.n*100); const lv=levelOf(p); dl.appendChild(el("div",{class:"skill"},'<div class="h"><span>'+esc(d)+'</span><span class="v">'+p+'%</span></div><div class="bar"><i class="fill-'+lv.k+'" style="width:'+p+'%"></i></div>')); });
-  r.appendChild(dl);
-  if(review.length){
-    const rv=el("div",{class:"card",style:"margin-top:16px"}); rv.innerHTML="<h3>\u00c0 revoir ("+review.length+")</h3>";
-    review.forEach(x=>{ const item=el("div",{style:"border-top:1px solid var(--line);padding:12px 0"}); item.appendChild(el("div",{class:"q-stem",style:"font-size:1rem;margin:0 0 6px"}, formatStem(x.q.stem))); item.appendChild(renderDecort(x.q, x.sel)); rv.appendChild(item); });
-    r.appendChild(rv);
-  }
-  const cta=el("div",{style:"display:flex;gap:12px;flex-wrap:wrap;margin-top:16px"});
-  cta.innerHTML='<button class="btn primary" id="examAgain">Refaire un examen</button><button class="btn ghost" data-nav="dashboard">Voir mes progr\u00e8s</button>';
-  r.appendChild(cta);
-  $("#examAgain").addEventListener("click",renderChronoMenu);
-  r.scrollIntoView({behavior: prefersReduced()?"auto":"smooth"});
+ if(!exam)return;const run=exam;exam=null;if(run.timer)clearInterval(run.timer);chronoCancelAudio();
+ const totals=ChronoMetrics.blank(),byDom={},review=[];
+ run.pool.forEach((q,idx)=>{const status=ChronoMetrics.mark(q,run.sel[idx]),good=status==='correct';ChronoMetrics.add(totals,status);ChronoMetrics.add(byDom[q.dom]||(byDom[q.dom]={...ChronoMetrics.blank(),label:q.dom}),status);
+ if(status!=='omitted'){recordAnswer(q.skill+" ("+q.dom+")",good);if(window.HTErr)HTErr.onAnswer(q,good,"Examen");}
+ if(!good)review.push({q,sel:run.sel[idx],status});});
+ if(totals.correct+totals.wrong>0&&window.HT&&HT.xp){HT.xp.add(50,"mini-simulation");HT.xp.inc("mocks");}
+ $("#chronoRun").hidden=true;const r=$("#chronoResult");r.hidden=false;r.innerHTML="";
+ const head=el('div',{class:'card',style:'text-align:center'});head.appendChild(el('h2',null,timedOut?'Temps écoulé':'Examen terminé'));
+ head.appendChild(el('div',{class:'num',style:'font-size:3rem'},totals.correct+' / '+totals.total));head.appendChild(el('p',null,esc(chronoCountText(totals))));
+ head.appendChild(el('p',null,'Temps utilisé : '+fmtTime(run.duration-ChronoMetrics.remaining(run.deadline))+' (min:s) · Résultat brut, sans estimation de score TOEIC.'));r.appendChild(head);
+ const dl=el('div',{class:'card',style:'margin-top:16px'});dl.appendChild(el('h3',null,'Par domaine'));Object.values(byDom).forEach(row=>chronoStatusRow(dl,row));r.appendChild(dl);
+ chronoRecommendations(r,Object.values(byDom),false);chronoReview(r,review);
+ const cta=el('div',{style:'display:flex;gap:12px;flex-wrap:wrap;margin-top:16px'});cta.innerHTML='<button class="btn primary" id="examAgain">Refaire un examen</button><button class="btn ghost" data-nav="dashboard">Voir mes progrès</button>';r.appendChild(cta);$("#examAgain").addEventListener('click',renderChronoMenu);r.scrollIntoView({behavior:prefersReduced()?"auto":"smooth"});
 }
 
 /* ============================================================
@@ -2795,46 +2813,51 @@ function mockSections(){
 }
 function startMock(){
   if(exam&&exam.timer){ clearInterval(exam.timer); } exam=null;
-  mock={secs:mockSections(), si:0, bi:0, answers:{}, left:0, timer:null};
+  mock={secs:mockSections(),si:0,bi:0,answers:{},left:0,timer:null,active:false,times:[],expired:[]};
   $("#chronoMenu").hidden=true; $("#chronoResult").hidden=true; $("#chronoRun").hidden=false;
   renderSectionIntro();
 }
-function stopMock(){ if(mock&&mock.timer) clearInterval(mock.timer); mock=null; }
+function stopMock(){if(mock&&mock.timer)clearInterval(mock.timer);mock=null;chronoCancelAudio();}
 function renderSectionIntro(){
   if(mock.timer){ clearInterval(mock.timer); mock.timer=null; }
   const s=mock.secs[mock.si]; const c=$("#chronoRun"); c.innerHTML="";
   const card=el("div",{class:"card",style:"text-align:center"});
   card.innerHTML='<span class="pill teal">Section '+(mock.si+1)+' / 2</span><h2 style="margin:12px 0 6px">'+s.icon+' '+esc(s.name)+'</h2><p>'+esc(s.note)+'</p><p class="disclaimer">Durée de cette section : '+Math.round(s.secs/60)+' minutes.'+(mock.si===0?' L\'audio utilise la voix de ton appareil.':'')+'</p>';
   const b=el("button",{class:"btn primary block",style:"margin-top:8px"},"Commencer la section "+esc(s.name));
-  b.addEventListener("click",startSection);
+  const run=mock,section=mock.si;b.addEventListener("click",()=>{if(mock===run&&mock.si===section&&!mock.active)startSection();});
   card.appendChild(b); c.appendChild(card);
 }
+function mockAnswered(run,si){return Object.keys(run.answers).filter(k=>k.startsWith(si+'-')&&Number.isInteger(run.answers[k])).length;}
+function mockTotal(s){return s.blocks.reduce((n,b)=>n+b.qs.length,0);}
 function startSection(){
-  const s=mock.secs[mock.si]; mock.bi=0; mock.left=s.secs;
-  mock.timer=setInterval(tickMock,1000); renderMockBlock();
+ if(!mock||mock.active)return;const s=mock.secs[mock.si];mock.bi=0;mock.left=s.secs;mock.deadline=Date.now()+s.secs*1000;mock.w60=false;mock.w10=false;mock.active=true;
+ mock.timer=setInterval(tickMock,1000);renderMockBlock();
 }
 function tickMock(){
-  if(!mock) return; mock.left--;
-  const t=$("#mockTimer"); if(t){ t.textContent=fmtTime(mock.left); t.style.color=mock.left<=60?"var(--coral)":"var(--ink)"; }
-  if(mock.left===60) toast("1 minute restante dans cette section");
-  if(mock.left<=0){ clearInterval(mock.timer); endSection(); }
+ if(!mock||!mock.active)return;mock.left=ChronoMetrics.remaining(mock.deadline);
+ const t=$("#mockTimer");if(t){t.textContent=fmtTime(mock.left);t.style.color=mock.left<=60?"var(--coral)":"var(--ink)";}
+ const msg=ChronoMetrics.warning(mock,mock.left);if(msg)toast(msg);if(mock.left<=0)endSection(true);
 }
-function endSection(){
-  if(mock.timer) clearInterval(mock.timer);
-  if(mock.si < mock.secs.length-1){ mock.si++; renderSectionIntro(); window.scrollTo({top:0,behavior:prefersReduced()?"auto":"smooth"}); }
-  else finishMock();
+function endSection(timedOut=false){
+ if(!mock||!mock.active)return;mock.active=false;if(mock.timer)clearInterval(mock.timer);mock.timer=null;chronoCancelAudio();
+ mock.times[mock.si]=mock.secs[mock.si].secs-ChronoMetrics.remaining(mock.deadline);mock.expired[mock.si]=timedOut;
+ if(mock.si<mock.secs.length-1){mock.si++;renderSectionIntro();window.scrollTo({top:0,behavior:prefersReduced()?"auto":"smooth"});}else finishMock();
 }
 function renderMockBlock(){
+  if(!mock||!mock.active)return;const run=mock,si=mock.si,bi=mock.bi;
   const s=mock.secs[mock.si]; const block=s.blocks[mock.bi]; const n=s.blocks.length;
+  const valid=()=>mock===run&&mock.active&&mock.si===si&&mock.bi===bi;
+  const ready=()=>{if(!valid())return false;tickMock();return valid();};
   const c=$("#chronoRun"); c.innerHTML="";
-  c.appendChild(el("div",null,'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="pill coral">'+esc(s.name)+' · bloc '+(mock.bi+1)+" / "+n+'</span><span class="num" id="mockTimer" style="font-size:1.3rem">'+fmtTime(mock.left)+'</span></div><div class="progress"><i style="width:'+Math.round(mock.bi/n*100)+'%"></i></div>'));
+  c.appendChild(el("div",null,'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="pill coral">'+esc(s.name)+' · bloc '+(mock.bi+1)+" / "+n+'</span><span class="num" id="mockTimer" aria-live="off" style="font-size:1.3rem">'+fmtTime(mock.left)+'</span></div><div class="progress"><i style="width:'+Math.round(mock.bi/n*100)+'%"></i></div>'));
+  const answered=el('p',{class:'disclaimer'},mockAnswered(mock,si)+' / '+mockTotal(s)+' réponses renseignées');c.appendChild(answered);
   const card=el("div",{class:"card"});
   card.appendChild(el("div",{class:"eyebrow",style:"color:var(--teal)"}, esc(block.part)));
   if(block.instr) card.appendChild(el("p",{style:"margin:.2em 0 12px"}, esc(block.instr)));
   if(block.image){ var fig=el("div",{class:"scene-img"}); fig.appendChild(el("img",{src:block.image,alt:block.scene||"",loading:"lazy"})); card.appendChild(fig); } else if(block.scene) card.appendChild(el("div",{class:"note",style:"margin-bottom:12px"}, "Scène : "+esc(block.scene)));
   if(block.audio){
     const play=el("button",{class:"btn primary",style:"margin-bottom:10px"}); play.innerHTML='<span aria-hidden="true">&#128266;</span> Écouter';
-    play.addEventListener("click",e=>Speech.say(block.audio,e.currentTarget));
+    play.addEventListener("click",e=>{if(ready())Speech.say(block.audio,e.currentTarget);});
     card.appendChild(play);
     const det=el("details",{style:"margin:0 0 12px"}); det.innerHTML='<summary style="cursor:pointer;color:var(--blue);font-weight:600;min-height:40px;display:flex;align-items:center">Voir la transcription</summary><p style="margin:8px 0 0;color:var(--ink-soft);white-space:pre-line">'+esc(block.audio)+'</p>';
     card.appendChild(det);
@@ -2849,57 +2872,45 @@ function renderMockBlock(){
       b.innerHTML='<span class="key">'+"ABCD"[idx]+'</span><span style="flex:1">'+esc(o)+'</span>';
       if(block.optAudio){
         const ab=el("span",{class:"audio-btn","role":"button","tabindex":"0","aria-label":"Écouter la réponse "+"ABCD"[idx]},"&#128266;");
-        const sp=ev=>{ ev.stopPropagation(); Speech.say(o,ab); };
+        const sp=ev=>{ev.stopPropagation();if(ready())Speech.say(o,ab);};
         ab.addEventListener("click",sp);
         ab.addEventListener("keydown",ev=>{ if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();sp(ev);} });
         b.appendChild(ab);
       }
-      b.addEventListener("click",()=>{ mock.answers[qid]=idx; $$(".opt",opts).forEach(x=>x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true"); });
+      b.addEventListener("click",()=>{if(!ready())return;mock.answers[qid]=idx;answered.textContent=mockAnswered(mock,si)+' / '+mockTotal(s)+' réponses renseignées';$$(".opt",opts).forEach(x=>x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true"); });
       opts.appendChild(b);
     });
     card.appendChild(opts);
   });
   const row=el("div",{style:"display:flex;gap:10px;margin-top:16px"});
-  if(mock.bi>0){ const p=el("button",{class:"btn ghost"},"Précédent"); p.addEventListener("click",()=>{ mock.bi--; renderMockBlock(); }); row.appendChild(p); }
+  if(mock.bi>0){ const p=el("button",{class:"btn ghost"},"Précédent"); p.addEventListener("click",()=>{if(!ready())return;chronoCancelAudio();mock.bi--;renderMockBlock();}); row.appendChild(p); }
   const nx=el("button",{class:"btn primary",style:"flex:1"}, mock.bi===n-1?("Terminer la section "+esc(s.name)):"Suivant");
-  nx.addEventListener("click",()=>{ if(mock.bi===n-1) endSection(); else { mock.bi++; renderMockBlock(); window.scrollTo({top:0,behavior:prefersReduced()?"auto":"smooth"}); } });
-  row.appendChild(nx); card.appendChild(row); c.appendChild(card);
+  nx.addEventListener("click",()=>{if(!ready())return;if(mock.bi===n-1){if(!chronoConfirm(mockTotal(s)-mockAnswered(mock,si)))return;if(ready())endSection(false);}else{chronoCancelAudio();mock.bi++;renderMockBlock();window.scrollTo({top:0,behavior:prefersReduced()?"auto":"smooth"});}});
+  row.appendChild(nx);if(bi<n-1){const early=el('button',{class:'btn ghost',type:'button'},'Terminer la section maintenant');early.addEventListener('click',()=>{if(!ready()||!chronoConfirm(mockTotal(s)-mockAnswered(mock,si)))return;if(ready())endSection(false);});row.appendChild(early);}
+  row.style.flexWrap='wrap';card.appendChild(row);c.appendChild(card);
 }
 function finishMock(){
-  if(mock.timer) clearInterval(mock.timer);
-  let ok=0,total=0; const byPart={}; const review=[];
-  mock.secs.forEach((s,si)=>{
-    s.blocks.forEach((block,bi)=>{
-      const partName=block.part.split("—")[0].trim();
-      block.qs.forEach((q,qi)=>{
-        total++; const qid=si+"-"+bi+"-"+qi; const sel=mock.answers[qid];
-        const good=sel===q.a; if(good) ok++;
-        recordAnswer("Mini-simulation · "+partName, good);
-        (byPart[block.part]=byPart[block.part]||{ok:0,n:0}); byPart[block.part].n++; if(good) byPart[block.part].ok++;
-        if(!good) review.push({q:q, sel:sel, qtext:(block.audio||q.stem||"")});
-      });
-    });
-  });
-  const pct=Math.round(ok/total*100);
-  $("#chronoRun").hidden=true; const r=$("#chronoResult"); r.hidden=false; r.innerHTML="";
-  const est=estimateScore();
-  const head=el("div",{class:"card",style:"text-align:center"});
-  head.innerHTML='<span class="pill green">Mini-simulation terminée</span><div class="num" style="font-size:3rem;margin:10px 0">'+ok+' / '+total+'</div><p style="font-weight:600;color:var(--ink)">'+(pct>=85?"Très solide sur ce format !":pct>=70?"Bon résultat, continue.":"C\'est un entraînement : analyse tes erreurs ci-dessous.")+'</p>';
-  r.appendChild(head);
-  const dl=el("div",{class:"card",style:"margin-top:16px"}); dl.innerHTML="<h3>Résultats par partie</h3>";
-  Object.entries(byPart).forEach(([d,v])=>{ const p=Math.round(v.ok/v.n*100); const lv=levelOf(p); dl.appendChild(el("div",{class:"skill"},'<div class="h"><span>'+esc(d)+'</span><span class="v">'+v.ok+' / '+v.n+'</span></div><div class="bar"><i class="fill-'+lv.k+'" style="width:'+p+'%"></i></div>')); });
-  r.appendChild(dl);
-  if(review.length){
-    const rv=el("div",{class:"card",style:"margin-top:16px"}); rv.innerHTML="<h3>À revoir ("+review.length+")</h3>";
-    review.forEach(x=>{ const item=el("div",{style:"border-top:1px solid var(--line);padding:12px 0"}); const qt=x.qtext||x.q.stem||""; if(x.q.stem) item.appendChild(el("div",{class:"q-stem",style:"font-size:1rem;margin:0 0 6px"}, formatStem(x.q.stem))); else if(qt) item.appendChild(el("div",{class:"q-stem",style:"font-size:1rem;margin:0 0 6px"}, esc(qt))); item.appendChild(renderDecort(x.q, x.sel, qt)); rv.appendChild(item); });
-    r.appendChild(rv);
-  }
-  const cta=el("div",{style:"display:flex;gap:12px;flex-wrap:wrap;margin-top:16px"});
-  cta.innerHTML='<button class="btn primary" onclick="startMock()">Refaire la mini-simulation</button><button class="btn ghost" data-nav="dashboard">Voir mes progrès</button>';
-  r.appendChild(cta);
-  mock=null;
-  r.scrollIntoView({behavior:prefersReduced()?"auto":"smooth"});
+ if(!mock)return;const run=mock;mock=null;if(run.timer)clearInterval(run.timer);chronoCancelAudio();
+ const totals=ChronoMetrics.blank(),byPart={},byDetail={},sections=[],review=[];
+ run.secs.forEach((s,si)=>{const sec={...ChronoMetrics.blank(),label:s.name};sections.push(sec);
+ s.blocks.forEach((block,bi)=>{const partName=block.part.split("—")[0].trim(),part=Number(partName.match(/\d+/)[0]);
+ const row=byPart[part]||(byPart[part]={...ChronoMetrics.blank(),part,label:'Partie '+part});
+ const detail=part===7?(byDetail[block.part]||(byDetail[block.part]={...ChronoMetrics.blank(),label:block.part.split(' (')[0]})):null;
+ block.qs.forEach((q,qi)=>{const sel=run.answers[si+"-"+bi+"-"+qi],status=ChronoMetrics.mark(q,sel),good=status==='correct';
+ ChronoMetrics.add(totals,status);ChronoMetrics.add(sec,status);ChronoMetrics.add(row,status);if(detail)ChronoMetrics.add(detail,status);
+ if(status!=='omitted')recordAnswer("Mini-simulation · "+partName,good);
+ if(!good)review.push({q,sel,status,qtext:block.audio||q.stem||"",passage:block.passage,audio:block.audio});});});});
+ $("#chronoRun").hidden=true;const r=$("#chronoResult");r.hidden=false;r.innerHTML="";
+ const head=el('div',{class:'card',style:'text-align:center'});head.appendChild(el('h2',null,'Simulation longue terminée'));
+ head.appendChild(el('div',{class:'num',style:'font-size:3rem'},totals.correct+' / '+totals.total));head.appendChild(el('p',null,esc(chronoCountText(totals))));head.appendChild(el('p',{class:'disclaimer'},'Résultat brut : ne correspond pas à un score TOEIC officiel.'));r.appendChild(head);
+ const secCard=el('div',{class:'card',style:'margin-top:16px'});secCard.appendChild(el('h3',null,'Résultats et temps par section'));
+ sections.forEach((row,i)=>{chronoStatusRow(secCard,row);secCard.appendChild(el('p',{class:'disclaimer'},'Temps utilisé : '+fmtTime(run.times[i]||0)+' / '+fmtTime(run.secs[i].secs)+' (min:s)'+(run.expired[i]?' · Temps écoulé':'')));});r.appendChild(secCard);
+ const dl=el('div',{class:'card',style:'margin-top:16px'});dl.appendChild(el('h3',null,'Résultats par partie'));Object.values(byPart).forEach(row=>chronoStatusRow(dl,row));
+ Object.values(byDetail).forEach(row=>chronoStatusRow(dl,row));r.appendChild(dl);
+ chronoRecommendations(r,Object.values(byPart),true);chronoReview(r,review);
+ const cta=el('div',{style:'display:flex;gap:12px;flex-wrap:wrap;margin-top:16px'});cta.innerHTML='<button class="btn primary" onclick="startMock()">Refaire la simulation longue</button><button class="btn ghost" data-nav="dashboard">Voir mes progrès</button>';r.appendChild(cta);r.scrollIntoView({behavior:prefersReduced()?"auto":"smooth"});
 }
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(exam)tickExam();if(mock&&mock.active)tickMock();}});
 
 /* ============================================================
    Init
@@ -4447,7 +4458,7 @@ go("home");
 })();
 </script>
 
-<script src="ht-kit.js?v=20261220-43"></script>
+<script src="ht-kit.js?v=20261220-44"></script>
 <script src="ht-errors.js"></script>
 <script>
 /* ===================== DÉFI DU JOUR + SÉRIE (ajouté) =====================
