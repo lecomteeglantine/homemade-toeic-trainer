@@ -303,7 +303,7 @@ function exposeDataAPI(){
 }
 function addUpdateNotice(){
   if(!onRoot()||!("serviceWorker" in navigator))return;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{try{if(sessionStorage.getItem('ht_sw_reloaded_v35'))return;sessionStorage.setItem('ht_sw_reloaded_v35','1');location.reload();}catch(e){}});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{try{if(sessionStorage.getItem('ht_sw_reloaded_v36'))return;sessionStorage.setItem('ht_sw_reloaded_v36','1');location.reload();}catch(e){}});
 }
 function init(){exposeDataAPI();cleanHomepageCopy();hardenReset();addUpdateNotice();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
@@ -327,7 +327,7 @@ function cleanBank(){
   Q.splice(0,Q.length,...unique);
   B.__htP3Cleaned=true;
   window.HT=window.HT||{};
-  HT.BANK_QUALITY={version:31,questions:Q.length,vocab:(B.VOCAB||[]).length,balanced:true,duplicatesRemoved:true,linguisticAudit:true,questionsReviewed:222,sourceConsolidated:true};
+  HT.BANK_QUALITY={version:31,questions:Q.length,vocab:(B.VOCAB||[]).length,balanced:true,duplicatesRemoved:true,linguisticAudit:true,questionsReviewed:222,sourceConsolidated:true,sourceVersion:36,individualDistractors:Q.reduce((n,q)=>n+Object.keys(q.dx||{}).length,0)};
   return HT.BANK_QUALITY;
 }
 function recommendationFor(part){const map={
@@ -360,13 +360,13 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 
 /* ============================================================
-   v35 — consolidated deployment bridge
+   v36 — consolidated deployment bridge
    Loads the shared progress contract on the legacy monolithic
    homepage, hard-disables legacy diagnostic/scoring entry points,
    and exposes one release/version contract to all pages.
    ============================================================ */
 (function(){"use strict";
-  window.HT=window.HT||{};HT.RELEASE=35;
+  window.HT=window.HT||{};HT.RELEASE=36;
   const root=()=>/(?:^|\/)homemade-toeic-trainer\/?(?:index\.html)?$/.test(location.pathname);
   const $=(s,r)=>(r||document).querySelector(s);
   function loadProgress(cb){
@@ -385,7 +385,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     ];
     const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
     while(n=walker.nextNode()){if(!n.nodeValue||!n.nodeValue.trim())continue;let v=n.nodeValue;patterns.forEach(p=>{v=v.replace(p[0],p[1])});if(v!==n.nodeValue)n.nodeValue=v;}
-    const about=$('#about .card');if(about&&!about.querySelector('[data-ht-release]')){const p=document.createElement('p');p.dataset.htRelease='35';p.className='disclaimer';p.style.marginTop='12px';p.textContent='Version pédagogique stabilisée v35 · progression stockée uniquement sur cet appareil.';about.appendChild(p);}
+    const about=$('#about .card');if(about&&!about.querySelector('[data-ht-release]')){const p=document.createElement('p');p.dataset.htRelease='36';p.className='disclaimer';p.style.marginTop='12px';p.textContent='Version pédagogique stabilisée v36 · progression stockée uniquement sur cet appareil.';about.appendChild(p);}
     const credit=[...document.querySelectorAll('footer .disclaimer')].find(el=>/Tout le contenu pédagogique, les parcours et le système d['’]entraînement/i.test(el.textContent||''));if(credit)credit.textContent="© Eglantine Lecomte. Tout le contenu pédagogique, les parcours et le système d'entraînement ainsi que ce site ont été créés par Eglantine Lecomte, avec l'assistance de ChatGPT.";
   }
   function hardDisableLegacy(){if(!root())return;
@@ -406,7 +406,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     const complete=core.filter(a=>a.status==='complete').length,started=core.filter(a=>a.status!=='untouched').length;
     box.innerHTML='<span class="pill blue">Progression de la plateforme</span><h3 style="margin-top:10px">'+complete+' activité'+(complete>1?'s':'')+' terminée'+(complete>1?'s':'')+' sur '+core.length+'</h3><p>'+started+' activité'+(started>1?'s':'')+' commencée'+(started>1?'s':'')+'. Les jeux gardent leurs propres scores, mais le reset et la sauvegarde utilisent désormais un registre commun.</p>';
   }
-  function init(){scrub();hardDisableLegacy();loadProgress(()=>{mountProgress();if(!HT.__progressSubscribed&&HTProgress.subscribe){HT.__progressSubscribed=true;HTProgress.subscribe(()=>mountProgress());}try{HTProgress.record('platform',{release:35,event:'loaded'})}catch(e){}});}
+  function init(){scrub();hardDisableLegacy();loadProgress(()=>{mountProgress();if(!HT.__progressSubscribed&&HTProgress.subscribe){HT.__progressSubscribed=true;HTProgress.subscribe(()=>mountProgress());}try{HTProgress.record('platform',{release:36,event:'loaded'})}catch(e){}});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 

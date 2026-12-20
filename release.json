@@ -1,13 +1,17 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 35,
-  "name": "Listening Parts 1–4 — visual documents and unified progress",
-  "date": "2026-12-19",
-  "notes": "Preserves v34 Part 6 and all previous content. Listening Parts 1–4 now have 56 targeted questions, per-question local progress, backup/reset integration, and four new audio-plus-document situations using existing browser speech synthesis.",
+  "release": 36,
+  "name": "General question bank — individual feedback audit",
+  "date": "2026-12-20",
+  "notes": "Preserves the v35 Listening lab, Parts 6–7, diagnostic and all previous content. All 222 general-bank questions have individually authored explanations for all 666 distractors; 41 stems and 20 option sets refined, stable IDs and answer positions preserved. Existing general practice errors are reconciled by stable ID and former stem.",
   "questionBankAudit": {
     "source_questions": 222,
     "linguistic_audit": 222,
-    "runtime_quality_layer": 31
+    "runtime_quality_layer": 31,
+    "version": 36,
+    "individualDistractors": 666,
+    "revisedStems": 41,
+    "revisedOptionSets": 20
   },
   "diagnostic": {
     "version": 4,
@@ -26,7 +30,7 @@
     "triple_packs": 5
   },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v35",
+  "serviceWorkerCache": "homemade-toeic-v36",
   "part6": {
     "version": 1,
     "packs": 12,

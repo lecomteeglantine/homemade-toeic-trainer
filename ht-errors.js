@@ -32,16 +32,46 @@
       opts: Array.isArray(q.opts)?q.opts.slice():[],
       a: q.a,
       why: (q.why!=null?q.why:"") + "",
-      skill: (q.skill!=null?q.skill:(q.dom!=null?q.dom:"")) + ""
+      skill: (q.skill!=null?q.skill:(q.dom!=null?q.dom:"")) + "",
+      id: typeof q.id==="string"?q.id:null,
+      dx: q.dx&&typeof q.dx==="object"?q.dx:null
     };
   }
-  function sig(kind,nq){ return kind+"||"+nq.stem.slice(0,160); }
+  // Update only errors from the general question bank; preserve every count and date.
+  function bankQuestion(kind,q){
+    if(kind!=="Entraînement"||!q)return null;
+    var list=window.TOEIC_BANK&&window.TOEIC_BANK.QUESTIONS;
+    if(!Array.isArray(list))return null;
+    return list.find(function(x){return (q.id&&q.id===x.id)||q.stem===x.stem||(x.legacyStem&&q.stem===x.legacyStem)})||null;
+  }
+  function forKind(kind,q){return norm(bankQuestion(kind,q)||q);}
+  function sig(kind,nq){
+    return kind==="Entraînement"&&bankQuestion(kind,nq)?kind+"||id:"+nq.id:kind+"||"+nq.stem.slice(0,160);
+  }
+  function reconcile(){
+    var changed=false;
+    Object.keys(state.items).forEach(function(key){
+      var it=state.items[key];if(!it||!it.q)return;
+      var current=bankQuestion(it.kind,it.q);if(!current)return;
+      var nq=norm(current),newKey=sig(it.kind,nq);
+      if(newKey===key){if(JSON.stringify(it.q)!==JSON.stringify(nq)){it.q=nq;changed=true;}return;}
+      var existing=state.items[newKey];
+      if(existing){
+        existing.count=(Number(existing.count)||0)+(Number(it.count)||0);
+        existing.ts=Math.max(Number(existing.ts)||0,Number(it.ts)||0);
+        existing.q=nq;
+      }else state.items[newKey]=Object.assign({},it,{q:nq});
+      delete state.items[key];changed=true;
+    });
+    if(changed)save(state);
+  }
+  reconcile();
 
   var HTErr = window.HTErr = window.HTErr || {};
 
   HTErr.record = function(q, kind){
     kind = kind || "Exercice";
-    var nq = norm(q);
+    var nq = forKind(kind,q);
     if(!nq.stem || !nq.opts.length) return;        // rien à rejouer sans énoncé/options
     var s = sig(kind, nq);
     var ex = state.items[s];
@@ -49,7 +79,7 @@
     save(state); refresh();
   };
   HTErr.clear = function(kind, q){
-    var s = sig(kind, norm(q));
+    var s = sig(kind, forKind(kind,q));
     if(state.items[s]){ delete state.items[s]; save(state); refresh(); }
   };
   // Le hook unique à appeler à chaque réponse : range OU retire selon juste/faux
@@ -98,6 +128,13 @@
           var retry = el("button",{type:"button",class:"hterr-retry",text:"↻ Réessayer"});
           retry.addEventListener("click", function(){ refresh(); });
           fb.appendChild(retry);
+        }
+        if(it.q.dx){
+          it.q.opts.forEach(function(option,j){
+            if(j===it.q.a)return;
+            var detail=it.q.dx[j],note=typeof detail==="string"?detail:detail&&detail.note;
+            if(note)fb.appendChild(el("div",{class:"hterr-whytx",text:letter(j)+". "+option+" — "+note}));
+          });
         }
         card.appendChild(fb);
       });
