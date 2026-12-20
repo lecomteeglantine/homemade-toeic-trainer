@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 41,
-  "name": "Part 7 — single passage expansion",
+  "release": 42,
+  "name": "Listening Part 2 — indirect responses and implied meaning",
   "date": "2026-12-20",
-  "notes": "Adds four original single-document passages and sixteen questions (48 distractor explanations), focused on insertion, reference, vocabulary, inference and detail. The fifteen original packs, stable IDs, saved sessions and all other resources are preserved.",
+  "notes": "Adds an optional 15-question Part 2 review session covering indirect replies, negative questions and implied responses to requests, with 30 individual distractor explanations. The initial Part 2 sessions and IDs, other parts, saved progress and media are preserved. No new recordings.",
   "questionBankAudit": {
     "source_questions": 246,
     "linguistic_audit": 246,
@@ -33,7 +33,7 @@
     "individualDistractors": 228
   },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v41",
+  "serviceWorkerCache": "homemade-toeic-v42",
   "part6": {
     "version": 1,
     "packs": 15,
@@ -55,18 +55,19 @@
   },
   "listening": {
     "version": 1,
-    "questions": 68,
+    "questions": 83,
     "parts": [
       8,
-      12,
+      27,
       24,
       24
     ],
     "visualPacks": 4,
     "lessons": 24,
     "progressKey": "toeicListeningLab_v1",
-    "additionalQuestions": 12,
-    "additionalDistractors": 36,
-    "reviewPacks": 4
+    "additionalQuestions": 27,
+    "additionalDistractors": 66,
+    "reviewPacks": 4,
+    "part2ReviewQuestions": 15
   }
 }
