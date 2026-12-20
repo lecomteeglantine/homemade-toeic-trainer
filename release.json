@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 43,
-  "name": "Listening Parts 3–4 — new professional conversations and talks",
+  "release": 44,
+  "name": "Timed simulations — reliable deadlines and personalised review",
   "date": "2026-12-20",
-  "notes": "Adds two original conversations and two original talks, with 12 questions and 36 individual distractor explanations. Initial and review sessions, question IDs, saved progress, media and design are preserved. No new recordings.",
+  "notes": "Preserves all 200 structured simulation questions and three short formats. Deadline-based timing, omission-aware results, seven-part and section summaries, targeted recommendations and confirmation before stopping. No new recordings or scoring-scale estimate.",
   "questionBankAudit": {
     "source_questions": 246,
     "linguistic_audit": 246,
@@ -33,7 +33,7 @@
     "individualDistractors": 228
   },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v43",
+  "serviceWorkerCache": "homemade-toeic-v44",
   "part6": {
     "version": 1,
     "packs": 15,
@@ -71,5 +71,34 @@
     "part2ReviewQuestions": 15,
     "newOriginalPacks": 4,
     "newOriginalQuestions": 12
+  },
+  "simulations": {
+    "version": 1,
+    "structuredQuestions": 200,
+    "partCounts": [
+      6,
+      25,
+      39,
+      30,
+      30,
+      16,
+      54
+    ],
+    "sectionSeconds": [
+      2700,
+      4500
+    ],
+    "shortQuestions": [
+      10,
+      15,
+      24
+    ],
+    "shortSeconds": [
+      300,
+      480,
+      720
+    ],
+    "omittedCountAsIncorrectForRawScore": true,
+    "omittedExcludedFromLearningHistory": true
   }
 }
