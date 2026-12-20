@@ -1157,7 +1157,7 @@ html[data-focus="on"] .focus-hide{ display:none !important; }
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="toeic-bank.js"></script>
+<script src="toeic-bank.js?v=20261220-38"></script>
 <script>
 "use strict";
 /* ============================================================
@@ -2238,13 +2238,14 @@ function renderPracMenu(){
     const n = practicePool(s).length;
     const b=el("button",{class:"card",style:"text-align:left;cursor:pointer"});
     b.innerHTML='<span class="pill '+s.pill+'">'+n+' question'+(n>1?'s':'')+'</span><h3 style="margin:12px 0 4px">'+esc(s.label)+'</h3><p style="margin:0">Correction expliquée après chaque réponse.</p>';
-    b.addEventListener("click",()=>startPrac(s));
+    if(!n){b.disabled=true;b.title="Recharge la page pour actualiser la banque de questions.";}else b.addEventListener("click",()=>startPrac(s));
     m.appendChild(b);
   });
 }
 let pracState=null;
 function startPrac(set){
   const pool=practicePool(set);
+  if(!pool.length)return;
   shuffle(pool);
   pracState={set,pool,i:0,ok:0};
   $("#pracMenu").hidden=true; $("#pracRun").hidden=false;
@@ -4436,7 +4437,7 @@ go("home");
 })();
 </script>
 
-<script src="ht-kit.js"></script>
+<script src="ht-kit.js?v=20261220-38"></script>
 <script src="ht-errors.js"></script>
 <script>
 /* ===================== DÉFI DU JOUR + SÉRIE (ajouté) =====================
