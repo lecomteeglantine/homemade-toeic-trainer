@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 36,
-  "name": "General question bank — individual feedback audit",
+  "release": 37,
+  "name": "Part 7 Reading Lab — inference and cross-document practice",
   "date": "2026-12-20",
-  "notes": "Preserves the v35 Listening lab, Parts 6–7, diagnostic and all previous content. All 222 general-bank questions have individually authored explanations for all 666 distractors; 41 stems and 20 option sets refined, stable IDs and answer positions preserved. Existing general practice errors are reconciled by stable ID and former stem.",
+  "notes": "Adds S4, D5 and T6: three original professional passages and 12 questions with 36 individual distractor explanations. Retains the 12 previous dossiers, all stable IDs and saved sessions; Part 7 now has 15 packs and 60 questions. The v36 general-bank audit and all previous content remain intact.",
   "questionBankAudit": {
     "source_questions": 222,
     "linguistic_audit": 222,
@@ -23,14 +23,14 @@
   },
   "part7": {
     "version": 1,
-    "packs": 12,
-    "questions": 48,
-    "single_packs": 3,
-    "double_packs": 4,
-    "triple_packs": 5
+    "packs": 15,
+    "questions": 60,
+    "single_packs": 4,
+    "double_packs": 5,
+    "triple_packs": 6
   },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v36",
+  "serviceWorkerCache": "homemade-toeic-v37",
   "part6": {
     "version": 1,
     "packs": 12,
