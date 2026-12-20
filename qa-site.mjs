@@ -401,6 +401,7 @@ const p6Test=spawnSync(process.execPath,[path.join(ROOT,'qa-part6.mjs')],{encodi
   if(!['p34extra3','p34extra4','p34new3','p34new4','slice(6,8)','slice(8)','slice(0,6)','(step+(variant===2?8:variant===1?6:0))*3+i'].every(k=>home.includes(k)))throw Error('review session navigation or stable progress offset missing');
   ok();
 
+  if(!home.includes('16 situations professionnelles, 60 questions'))throw Error('stale Listening description');
   const fresh=banks[1].parts.flatMap(p=>p.slice(8)),freshBalance=[0,0,0,0];
   if(fresh.length!==4||fresh.some(p=>p.questions.length!==3||p.questions.some(q=>q[1].length!==4||new Set(q[1]).size!==4||q[3].length!==4||q[3].some(x=>!x)||!Number.isInteger(q[2])||q[2]<0||q[2]>3)))throw Error('new original pack feedback contract');
   const originals=banks[1].parts.flatMap(p=>p.slice(0,6));
