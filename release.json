@@ -1,17 +1,19 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 37,
-  "name": "Part 7 Reading Lab — inference and cross-document practice",
+  "release": 38,
+  "name": "Part 5 — targeted grammar and vocabulary practice",
   "date": "2026-12-20",
-  "notes": "Adds S4, D5 and T6: three original professional passages and 12 questions with 36 individual distractor explanations. Retains the 12 previous dossiers, all stable IDs and saved sessions; Part 7 now has 15 packs and 60 questions. The v36 general-bank audit and all previous content remain intact.",
+  "notes": "Adds 24 original Part 5 sentence-completion questions and 72 individual distractor explanations. The original 222 questions, vocabulary, stable IDs and saved progress remain unchanged. The new questions are available in a dedicated practice set and mixed practice. Parts 1–4, 6–7 and all existing resources are preserved.",
   "questionBankAudit": {
-    "source_questions": 222,
-    "linguistic_audit": 222,
+    "source_questions": 246,
+    "linguistic_audit": 246,
     "runtime_quality_layer": 31,
-    "version": 36,
-    "individualDistractors": 666,
+    "version": 38,
+    "individualDistractors": 738,
     "revisedStems": 41,
-    "revisedOptionSets": 20
+    "revisedOptionSets": 20,
+    "priorAuditedQuestions": 222,
+    "addedPart5Questions": 24
   },
   "diagnostic": {
     "version": 4,
@@ -30,7 +32,7 @@
     "triple_packs": 6
   },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v37",
+  "serviceWorkerCache": "homemade-toeic-v38",
   "part6": {
     "version": 1,
     "packs": 12,
