@@ -623,8 +623,7 @@ try{
  const render=home.slice(home.indexOf('function renderListen()'),home.indexOf('function answerListen('));
  const nodes=[],events=[];function el(tag,props,html){const x={tag,props,html,children:[],innerHTML:'',appendChild(n){this.children.push(n);},append(...ns){this.children.push(...ns);},addEventListener(e,fn){this[e]=fn;}};nodes.push(x);return x;}
  const host=el('div'),listenState={pool:[{prompt:'Question?',opts:['A','B','C'],a:1}],i:0};
- new Function(';console.log(`Checks passed: ${checks}`);if(warnings.length){console.log(`Warnings (${warnings.length}):`);warnings.forEach(x=>console.log('  ⚠ '+x))}if(errors.length){console.error(`Errors (${errors.length}):`);errors.forEach(x=>console.error('  ✖ '+x));process.exit(1)}console.log('Result: PASS — no blocking regression found.');
-,'el','esc','Speech','listenState','answerListen',render+';renderListen()')(()=>host,el,x=>x,{say:(s)=>events.push('audio:'+s)},listenState,i=>events.push('answer:'+i));
+ new Function('$','el','esc','Speech','listenState','answerListen',render+';renderListen()')(()=>host,el,x=>x,{say:(s)=>events.push('audio:'+s)},listenState,i=>events.push('answer:'+i));
  const rows=nodes.filter(n=>n.props?.class==='legacy-listen-row');
  if(rows.length!==3||rows.some(r=>r.children.length!==2||r.children.some(c=>c.tag!=='button'||c.children.length)))throw Error('nested audio buttons');
  rows[1].children[1].click();rows[1].children[0].click();if(events.join(',')!=='audio:B,answer:1')throw Error('audio and answer actions not independent');
