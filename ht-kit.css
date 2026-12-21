@@ -63,3 +63,27 @@ details.ht-tr>div,details.ht-tr>p{ padding-bottom:.7rem; margin:.2rem 0; }
 .ht-toast{ position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px); background:var(--ht-ink); color:#fff; padding:.7rem 1.1rem; border-radius:12px; font-weight:700; opacity:0; transition:opacity .3s, transform .3s; z-index:9999; box-shadow:0 8px 24px rgba(0,0,0,.25); }
 .ht-toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
 @media (prefers-reduced-motion:reduce){ .ht-bar-fill,.ht-wb-fill,.ht-toast{ transition:none; } }
+
+/* V45 — reading labs use the saved main-site accessibility preferences. */
+html[data-reading-lab] .reading-a11y{margin:0 0 16px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+html[data-reading-lab] .reading-a11y summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;color:var(--ink)}
+html[data-reading-lab] .reading-a11y-fields{display:flex;flex-wrap:wrap;gap:6px 16px}
+html[data-reading-lab] .reading-a11y-fields label{min-height:44px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:100%}
+html[data-reading-lab] .reading-a11y select{font:inherit;max-width:100%;min-height:44px;padding:4px 8px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px}
+html[data-reading-lab] .reading-a11y input{accent-color:var(--blue2);width:1.2em;height:1.2em}
+html[data-reading-lab][data-text=large]{font-size:118%}
+html[data-reading-lab][data-text=xlarge]{font-size:134%}
+html[data-reading-lab][data-dys=on] body{font-family:"Atkinson Hyperlegible","Lexend",Arial,sans-serif;letter-spacing:.012em;word-spacing:.06em}
+html[data-reading-lab][data-dys=on] .passage,html[data-reading-lab][data-dys=on] p,html[data-reading-lab][data-dys=on] .opt{line-height:1.85}
+html[data-reading-lab][data-motion=reduced],html[data-reading-lab][data-motion=reduced] *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+html[data-reading-lab][data-focus=on] .hero .facts,html[data-reading-lab][data-focus=on] .focus-hide{display:none!important}
+html[data-reading-lab][data-contrast=high]{--blue:#1746ae;--blue2:#103680;--ink:#111827;--muted:#27364c;--line:#71819b;--bg:#fff;--card:#fff;--green:#11582e;--red:#812211;--amber:#654c0a}
+html[data-reading-lab][data-contrast=high] body{background:#fff;color:var(--ink)}
+html[data-reading-lab][data-contrast=high] .btn:not(.ghost){background:var(--blue2);color:white}
+html[data-reading-lab][data-contrast=high] .mode,html[data-reading-lab][data-contrast=high] .opt,html[data-reading-lab][data-contrast=high] .btn.ghost{border-color:var(--line)}
+html[data-reading-lab][data-contrast=high] :focus-visible{outline:4px solid #111827;outline-offset:3px}
+html[data-reading-lab] .grid>*,html[data-reading-lab] .workbench>*,html[data-reading-lab] .dashboard>*,html[data-reading-lab] .result-grid>*{min-width:0}
+html[data-reading-lab] .top,html[data-reading-lab] .runbar,html[data-reading-lab] .progline,html[data-reading-lab] .pack-result,html[data-reading-lab] .history-line{flex-wrap:wrap}
+html[data-reading-lab] .btn,html[data-reading-lab] .opt,html[data-reading-lab] .mode{overflow-wrap:anywhere;white-space:normal;max-width:100%;min-height:44px}
+html[data-reading-lab] .doc,html[data-reading-lab] .passage,html[data-reading-lab] .card{overflow-wrap:anywhere}
+@media(max-width:420px){html[data-reading-lab] .reading-a11y-fields{display:grid;grid-template-columns:minmax(0,1fr)}html[data-reading-lab] .runbar .spacer{display:none}html[data-reading-lab] .runbar .btn{flex:1 1 100%}}
