@@ -1,5 +1,5 @@
 /* ============================================================
-   Homemade TOEIC Trainer — Progress Core v1 (release v45)
+   Homemade TOEIC Trainer — Progress Core v1 (release v46)
    One read/write contract for all local progress. No server.
    ============================================================ */
 (function(global){
@@ -23,7 +23,7 @@
   function status(started,complete){return complete?"complete":started?"in_progress":"untouched"}
   function act(id,label,started,complete,done,total,extra){var out={id:id,label:label,status:status(started,complete),done:n(done),total:total==null?null:n(total)};if(out.total!=null)out.percent=pct(Math.min(out.done,out.total),out.total);if(extra)Object.assign(out,extra);return out}
   function rootActivity(){var s=obj(json("l1toeic.v1")),g=obj(s.global),answered=n(g.n),words=arr(s.mywords).length;return act("training","Homepage training",answered>0||words>0,false,answered,null,{answered:answered,words:words});}
-  function diagnostic(){var s=obj(json("ht_toeic_diagnostic_v3")),r=s.lastResult,a=s.attempt;var complete=!!r,started=complete||!!a;return act("diagnostic","Mini-diagnostic",started,complete,complete?n(r.ok):a?n(a.index):0,complete?n(r.n):24,{listening:r&&r.listening?r.listening:null,reading:r&&r.reading?r.reading:null});}
+  function diagnostic(){var s=obj(json("ht_toeic_diagnostic_v3")),r=s.lastResult,a=s.attempt,active=!!(a&&!a.completed&&Number.isInteger(a.index)&&a.index>=0&&a.index<24),complete=!!r&&!active;return act("diagnostic","Mini-diagnostic",!!r||active,complete,active?a.index:r?n(r.ok):0,r&&!active?n(r.n):24,{hasPreviousResult:!!r,previousScore:r?n(r.ok):null,previousTotal:r?n(r.n):null,activeAttempt:active,listening:r&&r.listening?r.listening:null,reading:r&&r.reading?r.reading:null});}
   function corporate(){var s=obj(json("CORP_MYSTERIES_V2")),done=Object.keys(obj(s.completed)).length;return act("corporate","Corporate Mysteries",done>0||n(s.score)>0,done>=1,done,1,{score:n(s.score)});}
   function kingdom(){var s=obj(json("HT_TOEIC_KINGDOM_V1")),tr=obj(s.trials),done=Object.values(tr).filter(function(x){return x&&x.done}).length;return act("kingdom","Successful TOEIC Kingdom",done>0||Object.keys(tr).length>0,done>=8,done,8,{bonus:!!s.bonusCleared});}
   function survival(){var s=obj(json("HT_SURVIVAL_ISLAND_V1")),done=uniq(arr(s.completed)).length,started=done>0||!!obj(s.adventure).active||n(obj(s.stats).answered)>0;return act("survival","Survival Island",started,done>=8,done,8,{answered:n(obj(s.stats).answered),correct:n(obj(s.stats).correct)});}
@@ -49,13 +49,53 @@
   function record(activity,detail){if(!activity)return;var list=events(),ev={at:new Date().toISOString(),activity:String(activity),detail:detail||null};list.push(ev);writeEvents(list);return ev}
   function summary(){var a=activities(),started=a.filter(function(x){return x.status!=="untouched"}),completed=a.filter(function(x){return x.status==="complete"});return {version:VERSION,started:started.length,completed:completed.length,activities:a,lastEvent:events().slice(-1)[0]||null};}
   function snapshot(){var out={};KEYS.forEach(function(k){var v=raw(k);if(v!==null)out[k]=v});return out}
+  function isRecord(v){return v!==null&&typeof v==="object"&&!Array.isArray(v)}
+  function validStoredValue(k,v){
+    if(KEYS.indexOf(k)<0||typeof v!=="string")return false;
+    if(k==="ht_accent")return /^en-(?:US|GB|AU|CA)$/.test(v);
+    var x;try{x=JSON.parse(v)}catch(e){return false}
+    if(k==="htoeic_speed_v1")return typeof x==="number"&&Number.isFinite(x)&&x>0&&x<=2;
+    if(k===EVENT_KEY)return Array.isArray(x)&&x.every(function(e){return isRecord(e)&&typeof e.activity==="string"&&typeof e.at==="string"});
+    if(!isRecord(x))return false;
+    if(k==="l1toeic.v1"){
+      if(x.a11y!=null&&!isRecord(x.a11y)||x.global!=null&&!isRecord(x.global)||x.mywords!=null&&!Array.isArray(x.mywords))return false;
+    }
+    if(k==="ht_toeic_diagnostic_v3"){
+      if(![3,4].includes(x.version)||x.history!=null&&!Array.isArray(x.history))return false;
+      if(x.attempt!=null){var a=x.attempt;if(!isRecord(a)||!Number.isInteger(a.index)||a.index<0||a.index>24||!Array.isArray(a.items)||a.items.length!==24||!Array.isArray(a.answers)||a.answers.length!==a.index||!a.items.every(function(i){return isRecord(i)&&typeof i.id==="string"&&Array.isArray(i.options)&&[3,4].includes(i.options.length)&&Number.isInteger(i.correct)&&i.correct>=0&&i.correct<i.options.length}))return false;}
+      if(x.lastResult!=null){var r=x.lastResult;if(!isRecord(r)||r.n!==24||!Number.isInteger(r.ok)||r.ok<0||r.ok>24||!["listening","reading"].every(function(p){return isRecord(r[p])&&r[p].n===12&&Number.isInteger(r[p].ok)&&r[p].ok>=0&&r[p].ok<=12})||r.ok!==r.listening.ok+r.reading.ok)return false;}
+    }
+    if(k==="toeicPart7Lab_v1"||k==="toeicPart6Lab_v1"){if(x.version!==1||x.completed!=null&&!isRecord(x.completed)||x.stats!=null&&!isRecord(x.stats)||x.history!=null&&!Array.isArray(x.history)||x.session!=null&&!isRecord(x.session))return false;}
+    if(k==="toeicListeningLab_v1")return x.version===1&&isRecord(x.items)&&Object.values(x.items).every(function(i){return isRecord(i)&&Number.isInteger(i.attempts)&&i.attempts>0&&typeof i.lastCorrect==="boolean"});
+    return true;
+  }
+  function restoreSnapshot(data,storage){
+    storage=storage||global.localStorage;
+    if(!isRecord(data)||!storage)return {ok:false,reason:"invalid"};
+    var entries=Object.entries(data),before={},changed=[];
+    if(!entries.length||entries.some(function(pair){return !validStoredValue(pair[0],pair[1])}))return {ok:false,reason:"invalid"};
+    try{KEYS.forEach(function(k){before[k]=storage.getItem(k);});}catch(e){return {ok:false,reason:"unavailable"}}
+    var oldRecording=recording;recording=true;
+    try{
+      // Remove only recognised keys. Keep an in-memory copy until every value is verified.
+      KEYS.forEach(function(k){changed.push(k);storage.removeItem(k);});
+      entries.forEach(function(pair){storage.setItem(pair[0],pair[1]);});
+      KEYS.forEach(function(k){var expected=Object.prototype.hasOwnProperty.call(data,k)?data[k]:null;if(storage.getItem(k)!==expected)throw Error("verification");});
+    }catch(e){
+      var rollback=true;changed.forEach(function(k){try{storage.removeItem(k);}catch(err){/* verification below decides */}});
+      changed.forEach(function(k){try{if(before[k]!==null)storage.setItem(k,before[k]);}catch(err){/* verification below decides */}});
+      try{rollback=changed.every(function(k){return storage.getItem(k)===before[k]});}catch(err){rollback=false}
+      return {ok:false,reason:rollback?"rolled_back":"rollback_failed"};
+    }finally{recording=oldRecording;}
+    lastSig={};notify("restore");return {ok:true,count:entries.length};
+  }
   function reset(opts){opts=opts||{};var preserve=opts.preserveSettings!==false,keep={};if(preserve){var r=obj(json("l1toeic.v1"));keep.a11y=r.a11y;keep.target=r.target;keep.dailyGoal=r.dailyGoal;keep.accent=raw("ht_accent");keep.speed=raw("htoeic_speed_v1");}
     KEYS.forEach(function(k){try{global.localStorage&&global.localStorage.removeItem(k)}catch(e){}});
     if(preserve&&global.localStorage){var root={};if(keep.a11y)root.a11y=keep.a11y;if(keep.target!=null)root.target=keep.target;if(keep.dailyGoal!=null)root.dailyGoal=keep.dailyGoal;try{global.localStorage.setItem("l1toeic.v1",JSON.stringify(root));if(keep.accent!=null)global.localStorage.setItem("ht_accent",keep.accent);if(keep.speed!=null)global.localStorage.setItem("htoeic_speed_v1",keep.speed)}catch(e){}}
     notify("reset");return true;
   }
   function activityForKey(key){var map={"l1toeic.v1":"training","ht_toeic_diagnostic_v3":"diagnostic","CORP_MYSTERIES_V2":"corporate","HT_TOEIC_KINGDOM_V1":"kingdom","HT_SURVIVAL_ISLAND_V1":"survival","zombieGrammarSurvival_v2":"zombie","detectiveAcademy_v2":"detective","toeicEscapeGame_v2":"escape","grammarTimeMachine_v2":"grammar","phrasalVerbCity_v2":"phrasal","modalGalaxyExplorer_v2":"modal","toeicSentenceBuilder_v1":"sentences","htt_pron":"pronunciation","toeicPart7Lab_v1":"part7","toeicPart6Lab_v1":"part6","toeicListeningLab_v1":"listening"};return map[key]||null}
-  function installMonitor(){if(!global.Storage||!global.Storage.prototype||global.Storage.prototype.__htProgressPatched)return false;var p=global.Storage.prototype,orig=p.setItem;try{p.setItem=function(k,v){var ret=orig.apply(this,arguments);if(!recording){var id=activityForKey(String(k));if(id){var a=id==="listening"?(function(){var list=[1,2,3,4].map(listening),done=list.reduce(function(n,x){return n+x.done},0);return act("listening","Listening Parts 1–4",done>0,done===56,done,56,{answered:list.reduce(function(n,x){return n+x.answered},0),correct:list.reduce(function(n,x){return n+x.correct},0)})})():activities().find(function(x){return x.id===id}),sig=a?JSON.stringify([a.status,a.done,a.total,a.score,a.best,a.answered,a.correct]):String(v).length;if(lastSig[id]!==sig){lastSig[id]=sig;record(id,{status:a&&a.status,done:a&&a.done,total:a&&a.total});notify(String(k));}}}return ret};p.__htProgressPatched=true;return true}catch(e){return false}}
-  var api={VERSION:VERSION,EVENT_KEY:EVENT_KEY,keys:function(){return KEYS.slice()},readJSON:json,activities:activities,summary:summary,snapshot:snapshot,reset:reset,record:record,events:events,subscribe:subscribe,installMonitor:installMonitor};
+  function installMonitor(){if(!global.Storage||!global.Storage.prototype||global.Storage.prototype.__htProgressPatched)return false;var p=global.Storage.prototype,orig=p.setItem;try{p.setItem=function(k,v){var ret=orig.apply(this,arguments);if(!recording){var id=activityForKey(String(k));if(id){var a=id==="listening"?(function(){var list=[1,2,3,4].map(listening),done=list.reduce(function(n,x){return n+x.done},0);return act("listening","Listening Parts 1–4",done>0,done===95,done,95,{answered:list.reduce(function(n,x){return n+x.answered},0),correct:list.reduce(function(n,x){return n+x.correct},0)})})():activities().find(function(x){return x.id===id}),sig=a?JSON.stringify([a.status,a.done,a.total,a.score,a.best,a.answered,a.correct]):String(v).length;if(lastSig[id]!==sig){lastSig[id]=sig;record(id,{status:a&&a.status,done:a&&a.done,total:a&&a.total});notify(String(k));}}}return ret};p.__htProgressPatched=true;return true}catch(e){return false}}
+  var api={VERSION:VERSION,EVENT_KEY:EVENT_KEY,keys:function(){return KEYS.slice()},readJSON:json,activities:activities,summary:summary,snapshot:snapshot,validStoredValue:validStoredValue,restoreSnapshot:restoreSnapshot,reset:reset,record:record,events:events,subscribe:subscribe,installMonitor:installMonitor};
   global.HTProgress=api;installMonitor();
 })(typeof window!=="undefined"?window:globalThis);

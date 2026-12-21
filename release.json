@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 45,
-  "name": "Navigation and shared reading accessibility",
+  "release": 46,
+  "name": "Session safety and reliable progress restoration",
   "date": "2026-12-21",
-  "notes": "Seven direct Part routes, safer mobile navigation, accurate last-workshop links and shared reading accessibility preferences. Existing banks, progress keys and simulation timing preserved.",
+  "notes": "Reading Part 7 session validation and timer preservation; diagnostic review retained across attempts; direct workshop recommendations; verified backup restoration with rollback attempt. All banks and storage keys preserved.",
   "questionBankAudit": {
     "source_questions": 246,
     "linguistic_audit": 246,
@@ -33,7 +33,7 @@
     "individualDistractors": 228
   },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v45",
+  "serviceWorkerCache": "homemade-toeic-v46",
   "part6": {
     "version": 1,
     "packs": 15,
@@ -105,5 +105,12 @@
     "partRoutes": 7,
     "verifiedInternalPages": 18,
     "readingAccessibility": true
+  },
+  "sessionSafety": {
+    "part7": true,
+    "diagnostic": true,
+    "restoreVerification": true,
+    "rollbackOnFailure": true,
+    "directDiagnosticRecommendations": true
   }
 }
