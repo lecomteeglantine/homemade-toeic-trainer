@@ -243,7 +243,7 @@ function diagDB(){try{return JSON.parse(localStorage.getItem("ht_toeic_diagnosti
 function fixBankSemantics(){ /* v31: source bank is already audited and balanced; no runtime mutation. */ }
 function redirectDiagnostic(e){let b=e.target.closest&&e.target.closest('[data-nav="diagnostic"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();location.href="diagnostic-toeic.html";}
 function replaceDiagSection(){let s=$("#diagnostic");if(!s)return;s.innerHTML='<span class="eyebrow">Diagnostic</span><h1>Mini-diagnostic TOEIC Listening &amp; Reading</h1><div class="card"><span class="pill teal">24 questions · Parts 1 à 7</span><h3 style="margin-top:12px">Un vrai diagnostic court, séparé de l’entraînement</h3><p>12 questions de Listening et 12 de Reading. Le résultat repère tes points forts et faibles sans conversion artificielle en score TOEIC.</p><a class="btn primary" href="diagnostic-toeic.html">Démarrer le diagnostic</a></div>';}
-function renderDashboardV3(){if(typeof Store==="undefined")return;let db=diagDB(),r=db&&db.lastResult,empty=$("#dashEmpty"),full=$("#dashFull");if(!empty||!full)return;empty.hidden=!!r;full.hidden=!r;if(!r){let p=empty.querySelector("p");if(p)p.textContent="Tu verras ici ton dernier résultat de diagnostic, ta progression d'entraînement et les compétences à renforcer.";return;}let pct=Math.round(r.ok/r.n*100),g=$("#scoreGauge");if(g)g.innerHTML='<div style="font:800 3rem var(--display);color:var(--blue)">'+r.ok+' / '+r.n+'</div><div style="font-weight:700">'+pct+' %</div><div class="disclaimer">Listening '+r.listening.ok+'/12 · Reading '+r.reading.ok+'/12</div>';let pill=g&&g.parentElement.querySelector(".pill");if(pill)pill.textContent="Dernier mini-diagnostic";if($("#confLine"))$("#confLine").textContent=(r.band&&r.band.label?r.band.label:"Diagnostic terminé")+" · "+(r.when||"")+" · aucune conversion artificielle en score TOEIC";let obj=$("#targetInput")&&$("#targetInput").closest(".card");if(obj){let h=obj.querySelector("h3");if(h)h.textContent="Mon objectif officiel";if($("#gapLine"))$("#gapLine").textContent="Ton objectif officiel reste un repère personnel. Le mini-diagnostic ne prétend pas prédire ce score.";let j=obj.querySelector(".journey");if(j)j.hidden=true;}let streak=Store.get("streak",{count:0}),glob=Store.get("global",{n:0}),mw=Store.get("mywords",[]);if($("#stStreak"))$("#stStreak").textContent=streak.count||0;if($("#stAnswered"))$("#stAnswered").textContent=glob.n||0;if($("#stWords"))$("#stWords").textContent=(mw||[]).length;if($("#stAcc"))$("#stAcc").textContent=pct+"%";let al=$("#stAcc")&&$("#stAcc").parentElement.querySelector(".l");if(al)al.textContent="réussite au dernier diagnostic";let bars=$("#skillBars"),weak={p:null,pct:101};if(bars){bars.innerHTML="";for(let p=1;p<=7;p++){let v=(r.byPart||{})[String(p)]||{ok:0,n:0},pp=v.n?Math.round(v.ok/v.n*100):0;if(pp<weak.pct)weak={p:p,pct:pp};let row=document.createElement("div");row.className="skill";row.innerHTML='<div class="h"><span>Part '+p+'</span><span class="v">'+v.ok+' / '+v.n+' · '+pp+'%</span></div><div class="bar" role="progressbar" aria-label="Part '+p+' accuracy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pp+'"><i style="display:block;height:100%;width:'+pp+'%;background:linear-gradient(90deg,var(--teal,#18b9b0),var(--blue,#4f7cff));border-radius:inherit"></i></div>';bars.appendChild(row);}}if($("#nextStepLine"))$("#nextStepLine").innerHTML='Priorité conseillée : <strong>Part '+(weak.p||"—")+'</strong>.';let goal=Store.get("dailyGoal",10),d=Store.get("daily",{date:dayKey(),count:0}),done=d.date===dayKey()?d.count:0;if($("#goalInput"))$("#goalInput").value=goal;if($("#goalBar"))$("#goalBar").style.width=Math.min(100,Math.round(done/goal*100))+"%";if($("#goalLine"))$("#goalLine").textContent=done+" / "+goal+" aujourd'hui";}
+function renderDashboardV3(){if(typeof Store==="undefined")return;let db=diagDB(),r=db&&db.lastResult,empty=$("#dashEmpty"),full=$("#dashFull");if(!empty||!full)return;empty.hidden=!!r;full.hidden=!r;if(!r){let p=empty.querySelector("p");if(p)p.textContent="Tu verras ici ton dernier résultat de diagnostic, ta progression d'entraînement et les compétences à renforcer.";return;}let pct=Math.round(r.ok/r.n*100),g=$("#scoreGauge");if(g)g.innerHTML='<div style="font:800 3rem var(--display);color:var(--blue)">'+r.ok+' / '+r.n+'</div><div style="font-weight:700">'+pct+' %</div><div class="disclaimer">Listening '+r.listening.ok+'/12 · Reading '+r.reading.ok+'/12</div>';let pill=g&&g.parentElement.querySelector(".pill");if(pill)pill.textContent="Dernier mini-diagnostic";if($("#confLine"))$("#confLine").textContent=(r.band&&r.band.label?r.band.label:"Diagnostic terminé")+" · "+(r.when||"")+" · aucune conversion artificielle en score TOEIC";let obj=$("#targetInput")&&$("#targetInput").closest(".card");if(obj){let h=obj.querySelector("h3");if(h)h.textContent="Mon objectif officiel";if($("#gapLine"))$("#gapLine").textContent="Ton objectif officiel reste un repère personnel. Le mini-diagnostic ne prétend pas prédire ce score.";let j=obj.querySelector(".journey");if(j)j.hidden=true;}let streak=Store.get("streak",{count:0}),glob=Store.get("global",{n:0}),mw=Store.get("mywords",[]);if($("#stStreak"))$("#stStreak").textContent=streak.count||0;if($("#stAnswered"))$("#stAnswered").textContent=glob.n||0;if($("#stWords"))$("#stWords").textContent=(mw||[]).length;if($("#stAcc"))$("#stAcc").textContent=pct+"%";let al=$("#stAcc")&&$("#stAcc").parentElement.querySelector(".l");if(al)al.textContent="réussite au dernier diagnostic";let bars=$("#skillBars"),weak={p:null,pct:101};if(bars){bars.innerHTML="";for(let p=1;p<=7;p++){let v=(r.byPart||{})[String(p)]||{ok:0,n:0},pp=v.n?Math.round(v.ok/v.n*100):0;if(v.n&&v.ok<v.n&&pp<weak.pct)weak={p:p,pct:pp};let row=document.createElement("div");row.className="skill";row.innerHTML='<div class="h"><span>Part '+p+'</span><span class="v">'+v.ok+' / '+v.n+' · '+pp+'%</span></div><div class="bar" role="progressbar" aria-label="Part '+p+' accuracy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pp+'"><i style="display:block;height:100%;width:'+pp+'%;background:linear-gradient(90deg,var(--teal,#18b9b0),var(--blue,#4f7cff));border-radius:inherit"></i></div>';bars.appendChild(row);}}if($("#nextStepLine"))$("#nextStepLine").innerHTML=weak.p?'Priorité conseillée : <strong>Part '+weak.p+'</strong>.':'Aucun point faible repéré dans ce mini-diagnostic. Confirme ce résultat avec une simulation plus longue.';let goal=Store.get("dailyGoal",10),d=Store.get("daily",{date:dayKey(),count:0}),done=d.date===dayKey()?d.count:0;if($("#goalInput"))$("#goalInput").value=goal;if($("#goalBar"))$("#goalBar").style.width=Math.min(100,Math.round(done/goal*100))+"%";if($("#goalLine"))$("#goalLine").textContent=done+" / "+goal+" aujourd'hui";}
 function scrubLegacyCopy(){
   
   let about=$("#about p");if(about)about.textContent=about.textContent.replace(/et un score estimé\.?/i,"et un suivi de progression.");
@@ -295,7 +295,7 @@ function exposeDataAPI(){
 }
 function addUpdateNotice(){
   if(!onRoot()||!("serviceWorker" in navigator))return;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{try{if(sessionStorage.getItem('ht_sw_reloaded_v47'))return;sessionStorage.setItem('ht_sw_reloaded_v47','1');location.reload();}catch(e){}});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{try{if(sessionStorage.getItem('ht_sw_reloaded_v48'))return;sessionStorage.setItem('ht_sw_reloaded_v48','1');location.reload();}catch(e){}});
 }
 function init(){exposeDataAPI();cleanHomepageCopy();hardenReset();addUpdateNotice();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
@@ -342,9 +342,9 @@ function enrichDashboard(){
   if(!/(?:^|\/)homemade-toeic-trainer\/?(?:index\.html)?$/.test(location.pathname))return;
   try{
     const db=JSON.parse(localStorage.getItem("ht_toeic_diagnostic_v3")||"null"),r=db&&db.lastResult;if(!r)return;
-    let weak=null;for(let p=1;p<=7;p++){const v=(r.byPart||{})[String(p)]||{ok:0,n:0};if(!v.n)continue;const pct=v.ok/v.n;if(!weak||pct<weak.pct||(pct===weak.pct&&v.n>weak.n))weak={p,pct,n:v.n}}
+    let weak=null;for(let p=1;p<=7;p++){const v=(r.byPart||{})[String(p)]||{ok:0,n:0};if(!v.n||v.ok>=v.n)continue;const pct=v.ok/v.n;if(!weak||pct<weak.pct||(pct===weak.pct&&v.n>weak.n))weak={p,pct,n:v.n}}
     const rec=weak&&recommendationFor(weak.p),line=$("#nextStepLine");
-    if(line&&rec)line.innerHTML='Priorité conseillée : <strong>Part '+weak.p+'</strong> · '+rec.title+' — <a href="'+rec.href+'">'+rec.label+'</a>';
+    if(line)line.innerHTML=rec?'Priorité conseillée : <strong>Part '+weak.p+'</strong> · '+rec.title+' — <a href="'+rec.href+'">'+rec.label+'</a>':'Aucun point faible repéré dans ce mini-diagnostic. Confirme ce résultat avec une simulation plus longue.';
   }catch(e){}
 }
 function init(){cleanBank();addSystemCheckLink();setTimeout(enrichDashboard,0);window.HT=window.HT||{};HT.recommendationForPart=recommendationFor;HT.cleanQuestionBank=cleanBank;}
@@ -352,20 +352,20 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 
 /* ============================================================
-   v47 — consolidated deployment bridge
+   v48 — consolidated deployment bridge
    Loads the shared progress contract on the legacy monolithic
    homepage, hard-disables legacy diagnostic/scoring entry points,
    and exposes one release/version contract to all pages.
    ============================================================ */
 (function(){"use strict";
-  window.HT=window.HT||{};HT.RELEASE=47;
+  window.HT=window.HT||{};HT.RELEASE=48;
   const root=()=>/(?:^|\/)homemade-toeic-trainer\/?(?:index\.html)?$/.test(location.pathname);
   const $=(s,r)=>(r||document).querySelector(s);
   function loadProgress(cb){
     if(window.HTProgress){cb&&cb();return;}
     let old=document.querySelector('script[data-ht-progress-core]');
     if(old){old.addEventListener('load',()=>cb&&cb(),{once:true});return;}
-    let s=document.createElement('script');s.src='progress-core.js?v=20261221-47';s.dataset.htProgressCore='1';s.async=false;s.onload=()=>cb&&cb();s.onerror=()=>{};(document.head||document.documentElement).appendChild(s);
+    let s=document.createElement('script');s.src='progress-core.js?v=20261221-48';s.dataset.htProgressCore='1';s.async=false;s.onload=()=>cb&&cb();s.onerror=()=>{};(document.head||document.documentElement).appendChild(s);
   }
   function scrub(){if(!root())return;
     const meta=document.querySelector('meta[name="description"]');if(meta)meta.content='Homemade TOEIC Trainer — entraînement pédagogique TOEIC Listening & Reading : mini-diagnostic, vocabulaire, prononciation, jeux et progression locale. Créé par Eglantine Lecomte. Non affilié à ETS Global.';
@@ -377,7 +377,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     ];
     const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
     while(n=walker.nextNode()){if(!n.nodeValue||!n.nodeValue.trim())continue;let v=n.nodeValue;patterns.forEach(p=>{v=v.replace(p[0],p[1])});if(v!==n.nodeValue)n.nodeValue=v;}
-    const about=$('#about .card');if(about&&!about.querySelector('[data-ht-release]')){const p=document.createElement('p');p.dataset.htRelease='47';p.className='disclaimer';p.style.marginTop='12px';p.textContent='Version pédagogique stabilisée v47 · progression stockée uniquement sur cet appareil.';about.appendChild(p);}
+    const about=$('#about .card');if(about&&!about.querySelector('[data-ht-release]')){const p=document.createElement('p');p.dataset.htRelease='48';p.className='disclaimer';p.style.marginTop='12px';p.textContent='Version pédagogique stabilisée v48 · progression stockée uniquement sur cet appareil.';about.appendChild(p);}
     const credit=[...document.querySelectorAll('footer .disclaimer')].find(el=>/Tout le contenu pédagogique, les parcours et le système d['’]entraînement/i.test(el.textContent||''));if(credit)credit.textContent="© Eglantine Lecomte. Tout le contenu pédagogique, les parcours et le système d'entraînement ainsi que ce site ont été créés par Eglantine Lecomte, avec l'assistance de ChatGPT.";
   }
   function hardDisableLegacy(){if(!root())return;

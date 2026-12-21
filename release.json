@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 47,
-  "name": "Pedagogical clarity and distractor precision",
+  "release": 48,
+  "name": "Student journey final stabilisation",
   "date": "2026-12-21",
-  "notes": "28 targeted pedagogical corrections across existing banks, diagnostic, Listening, full simulation and vocabulary. Existing IDs, correct answer positions, media and storage keys preserved. Legacy diagnostic distractors are migrated only for unanswered questions.",
+  "notes": "Four targeted usability fixes: diagnostic recommendations for perfect scores, consistent onboarding durations, separate legacy Part 2 audio controls and explicit English voice availability. Existing banks, scores, IDs, assets and storage keys preserved.",
   "questionBankAudit": {
     "source_questions": 246,
     "linguistic_audit": 246,
@@ -33,7 +33,7 @@
     "individualDistractors": 228
   },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v47",
+  "serviceWorkerCache": "homemade-toeic-v48",
   "part6": {
     "version": 1,
     "packs": 15,
@@ -122,5 +122,12 @@
     "listening": 1,
     "simulation": 10,
     "vocabulary": 3
+  },
+  "studentJourneyAudit": {
+    "corrections": 4,
+    "perfectDiagnostic": true,
+    "onboardingTiming": true,
+    "legacyPart2Controls": true,
+    "voiceAvailability": true
   }
 }
