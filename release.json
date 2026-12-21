@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 46,
-  "name": "Session safety and reliable progress restoration",
+  "release": 47,
+  "name": "Pedagogical clarity and distractor precision",
   "date": "2026-12-21",
-  "notes": "Reading Part 7 session validation and timer preservation; diagnostic review retained across attempts; direct workshop recommendations; verified backup restoration with rollback attempt. All banks and storage keys preserved.",
+  "notes": "28 targeted pedagogical corrections across existing banks, diagnostic, Listening, full simulation and vocabulary. Existing IDs, correct answer positions, media and storage keys preserved. Legacy diagnostic distractors are migrated only for unanswered questions.",
   "questionBankAudit": {
     "source_questions": 246,
     "linguistic_audit": 246,
@@ -33,7 +33,7 @@
     "individualDistractors": 228
   },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v46",
+  "serviceWorkerCache": "homemade-toeic-v47",
   "part6": {
     "version": 1,
     "packs": 15,
@@ -112,5 +112,15 @@
     "restoreVerification": true,
     "rollbackOnFailure": true,
     "directDiagnosticRecommendations": true
+  },
+  "pedagogicalAudit": {
+    "corrections": 28,
+    "bank": 5,
+    "part6": 1,
+    "part7": 5,
+    "diagnostic": 3,
+    "listening": 1,
+    "simulation": 10,
+    "vocabulary": 3
   }
 }

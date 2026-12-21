@@ -583,7 +583,7 @@ window.TOEIC_BANK.VOCAB = [
   {
     "w": "inventory",
     "ipa": "/ˈɪn.vən.tər.i/",
-    "fr": "inventaire",
+    "fr": "stock, inventaire (liste ou comptage des stocks)",
     "ex": "The inventory is updated weekly.",
     "col": [
       "inventory management",
@@ -597,7 +597,7 @@ window.TOEIC_BANK.VOCAB = [
   {
     "w": "backorder",
     "ipa": "/ˈbækˌɔː.dər/",
-    "fr": "commande en attente",
+    "fr": "commande en attente de réapprovisionnement (backorder / back order)",
     "ex": "The product is on backorder.",
     "col": [
       "place on backorder",
@@ -1999,7 +1999,7 @@ window.TOEIC_BANK.VOCAB = [
   },
   {
     "w": "apparent",
-    "fr": "évident",
+    "fr": "évident, manifeste ; apparent, qui semble être (selon le contexte)",
     "ex": "The problem became apparent.",
     "t": "Vocabulaire avancé",
     "ipa": "/əˈpær.ənt/",
@@ -3805,7 +3805,7 @@ window.TOEIC_BANK.VOCAB = [
   {
     "w": "back order",
     "ipa": "/ˈbæk ˌɔː.dər/",
-    "fr": "commande en attente de réapprovisionnement",
+    "fr": "commande en attente de réapprovisionnement (backorder / back order)",
     "ex": "The replacement part is on back order.",
     "col": [
       "on back order",
@@ -4249,9 +4249,9 @@ window.TOEIC_BANK.QUESTIONS = [
     "id": "E09-001",
     "dom": "Collocations",
     "skill": "Service client",
-    "stem": "A customer who was unhappy with the service submitted a formal ____.",
+    "stem": "A dissatisfied customer requested a solution by submitting a formal ____ about the poor service.",
     "opts": [
-      "accusation",
+      "compliment",
       "complaint",
       "dissatisfaction",
       "regret"
@@ -4261,7 +4261,7 @@ window.TOEIC_BANK.QUESTIONS = [
     "dx": {
       "0": {
         "t": "sens",
-        "note": "Accusation commencerait par an et signifie une accusation, plus grave qu’une réclamation."
+        "note": "Compliment désigne un éloge ; ce client mécontent demande au contraire une solution à un problème."
       },
       "2": {
         "t": "sens",
@@ -7207,7 +7207,7 @@ window.TOEIC_BANK.QUESTIONS = [
     "id": "D10-001",
     "dom": "Connecteurs",
     "skill": "Between vs Among",
-    "stem": "There was a general feeling of unease ____ the members of the winning team.",
+    "stem": "There was a general feeling of unease ____ staff as a whole after the announcement.",
     "opts": [
       "between",
       "beside",
@@ -7215,11 +7215,11 @@ window.TOEIC_BANK.QUESTIONS = [
       "into"
     ],
     "a": 2,
-    "why": "Among signifie au sein du groupe des membres de l’équipe.",
+    "why": "Among désigne un sentiment partagé au sein de l’ensemble du personnel.",
     "dx": {
       "0": {
         "t": "sens",
-        "note": "Between convient aux relations entre individus distingués ; ici on décrit un sentiment partagé au sein d’un groupe."
+        "note": "Between peut relier plusieurs personnes ou groupes distincts ; as a whole indique ici un groupe envisagé collectivement, d’où among."
       },
       "1": {
         "t": "sens",
@@ -7774,7 +7774,7 @@ window.TOEIC_BANK.QUESTIONS = [
     "id": "D20-001",
     "dom": "Connecteurs",
     "skill": "Whereas (opposition)",
-    "stem": "Sales increased in Asia, ____ they fell in Europe.",
+    "stem": "The two markets were affected by unrelated factors. Sales increased in Asia, ____ they fell in Europe.",
     "opts": [
       "therefore",
       "moreover",
@@ -7794,7 +7794,7 @@ window.TOEIC_BANK.QUESTIONS = [
       },
       "3": {
         "t": "sens",
-        "note": "Because présenterait la baisse européenne comme la cause de la hausse asiatique, ce que le texte n’établit pas."
+        "note": "Because ferait de la baisse européenne la cause de la hausse asiatique, alors que les facteurs sont explicitement indépendants."
       }
     }
   },
@@ -9045,7 +9045,7 @@ window.TOEIC_BANK.QUESTIONS = [
     "id": "X06-006",
     "dom": "Connecteurs",
     "skill": "Whereas (contraste)",
-    "stem": "Sales rose in the north ____ they fell in the south.",
+    "stem": "Regional results were independent of one another. Sales rose in the north ____ they fell in the south.",
     "opts": [
       "because",
       "therefore",
@@ -9057,7 +9057,7 @@ window.TOEIC_BANK.QUESTIONS = [
     "dx": {
       "0": {
         "t": "sens",
-        "note": "Because présenterait la baisse dans le sud comme cause de la hausse dans le nord, ce que le texte n’établit pas."
+        "note": "Because établirait un lien de cause à effet alors que le texte précise que les résultats sont indépendants."
       },
       "1": {
         "t": "forme",
@@ -9805,7 +9805,7 @@ window.TOEIC_BANK.QUESTIONS = [
     "id": "X09-001",
     "dom": "Vocabulaire",
     "skill": "Collocation",
-    "stem": "Please settle the outstanding ____ shown on your invoice.",
+    "stem": "After deducting your initial deposit, please settle the outstanding ____ shown on your final invoice.",
     "opts": [
       "budget",
       "salary",
@@ -9825,7 +9825,7 @@ window.TOEIC_BANK.QUESTIONS = [
       },
       "3": {
         "t": "sens",
-        "note": "Deposit désigne un acompte ou une caution ; le solde restant dû est balance."
+        "note": "Deposit désigne l’acompte déjà déduit ; le montant qu’il reste à régler est le solde (balance)."
       }
     }
   },

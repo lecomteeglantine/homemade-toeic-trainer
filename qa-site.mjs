@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Homemade TOEIC Trainer — zero-regression QA v46. No dependencies. */
+/* Homemade TOEIC Trainer — zero-regression QA v47. No dependencies. */
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -29,8 +29,8 @@ for(const f of html){const t=fs.readFileSync(f,'utf8');const markup=t.replace(/<
 // Manifest
 try{const mf=JSON.parse(fs.readFileSync(path.join(ROOT,'manifest.webmanifest'),'utf8'));if(mf.orientation!=='any')err('manifest.webmanifest: orientation must be any');for(const i of mf.icons||[]){if(!fs.existsSync(path.join(ROOT,i.src)))err(`manifest: missing icon ${i.src}`)}ok()}catch(e){err(`manifest.webmanifest invalid: ${e.message}`)}
 // Service worker
-try{const sw=fs.readFileSync(path.join(ROOT,'sw.js'),'utf8');if(!/homemade-toeic-v46/.test(sw))err('sw.js: expected cache homemade-toeic-v46');if(!/NETWORK_FIRST/.test(sw)||!/ht-kit\.js/.test(sw)||!/progress-core\.js/.test(sw))err('sw.js: critical deployment files must use network-first refresh');for(const m of sw.matchAll(/["']\.\/([^"']+)["']/g)){const u=m[1].split(/[?#]/)[0];if(u==='')continue;const f=path.join(ROOT,u);if(!fs.existsSync(f))err(`sw.js: cached file missing from repository: ${u}`)}ok()}catch(e){err(`sw.js check failed: ${e.message}`)}
-try{const r=JSON.parse(fs.readFileSync(path.join(ROOT,'release.json'),'utf8'));if(r.release!==46)err(`release.json: expected release 46, found ${r.release}`);if(r.serviceWorkerCache!=='homemade-toeic-v46')err('release.json: service worker cache metadata mismatch');if(r.progressCore!==1)err('release.json: Progress Core v1 metadata missing');ok()}catch(e){err(`release.json invalid: ${e.message}`)}
+try{const sw=fs.readFileSync(path.join(ROOT,'sw.js'),'utf8');if(!/homemade-toeic-v47/.test(sw))err('sw.js: expected cache homemade-toeic-v47');if(!/NETWORK_FIRST/.test(sw)||!/ht-kit\.js/.test(sw)||!/progress-core\.js/.test(sw))err('sw.js: critical deployment files must use network-first refresh');for(const m of sw.matchAll(/["']\.\/([^"']+)["']/g)){const u=m[1].split(/[?#]/)[0];if(u==='')continue;const f=path.join(ROOT,u);if(!fs.existsSync(f))err(`sw.js: cached file missing from repository: ${u}`)}ok()}catch(e){err(`sw.js check failed: ${e.message}`)}
+try{const r=JSON.parse(fs.readFileSync(path.join(ROOT,'release.json'),'utf8'));if(r.release!==47)err(`release.json: expected release 47, found ${r.release}`);if(r.serviceWorkerCache!=='homemade-toeic-v47')err('release.json: service worker cache metadata mismatch');if(r.progressCore!==1)err('release.json: Progress Core v1 metadata missing');ok()}catch(e){err(`release.json invalid: ${e.message}`)}
 try{const pc=fs.readFileSync(path.join(ROOT,'progress-core.js'),'utf8');if(!/global\.HTProgress=api/.test(pc)||!/EVENT_KEY="htoeic_progress_events_v1"/.test(pc))err('progress-core.js: public contract missing');ok()}catch(e){err(`progress-core.js check failed: ${e.message}`)}
 const PROGRESS_PAGES=['diagnostic-toeic.html','sauvegarde-progression.html','flashcards.html','constructeur-de-phrases.html','prononciation-ecoute.html','corporate-mysteries.html','successful-toeic-kingdom.html','survival-island-listening.html','zombie-prepositions-survival.html','escape-game-toeic.html','detective-game.html','grammar-time-machine.html','phrasal-verb-city.html','modal-galaxy-explorer.html','part7-reading.html','part6-text.html','system-check.html'];for(const n of PROGRESS_PAGES){const t=path.join(ROOT,n);if(!fs.existsSync(t)){err(`P4: supported page missing ${n}`);continue}const c=fs.readFileSync(t,'utf8');if(!/progress-core\.js/.test(c))err(`P4: ${n} does not load progress-core.js`);else ok()}
 // Shared bank: raw structural checks + post-fix quality checks.
@@ -46,7 +46,7 @@ try{const sandbox={window:{},document:undefined,Set,Map,Array,String,Object,RegE
   const added=Q.filter(q=>/^P5N-/.test(q.id)),addedCounts=[0,0,0,0];added.forEach(q=>addedCounts[q.a]++);
   if(added.length!==24||addedCounts.some(n=>n!==6)||Array.from({length:24},(_,i)=>'P5N-'+String(i+1).padStart(3,'0')).some(id=>!added.some(q=>q.id===id)))err('Part 5: new question IDs or A/B/C/D balance invalid');else ok();
   const practiceHome=fs.readFileSync(path.join(ROOT,'index.html'),'utf8'),practiceCode=practiceHome.match(/const PRAC_SETS=\[[\s\S]*?function renderPracMenu\(\)\{/);
-  if(!practiceHome.includes('toeic-bank.js?v=20261220-38')||!practiceHome.includes('ht-kit.js?v=20261221-46'))err('Part 5: versioned script URLs missing');else ok();
+  if(!practiceHome.includes('toeic-bank.js?v=20261221-47')||!practiceHome.includes('ht-kit.js?v=20261221-47'))err('Part 5: versioned script URLs missing');else ok();
   if(!practiceCode)err('Part 5: targeted practice menu missing');else{const practiceBox={QUESTIONS:Q};vm.createContext(practiceBox);const pc=vm.runInContext(practiceCode[0].replace('function renderPracMenu(){','')+';({sets:PRAC_SETS,pool:practicePool})',practiceBox);const newSet=pc.sets.find(s=>s.id==='p5-v38');if(!newSet||pc.pool(newSet).length!==24||pc.pool(newSet).some(q=>!q.id.startsWith('P5N-'))||pc.pool(pc.sets.find(s=>s.id==='mix')).length!==246)err('Part 5: targeted and mixed practice pools inconsistent');else ok();}
   const counts=[0,0,0,0];Q.forEach(q=>{if(q.opts?.length===4&&q.a>=0&&q.a<4)counts[q.a]++});const mx=Math.max(...counts),mn=Math.min(...counts);if(mx-mn>Q.length*.18)warn(`toeic-bank source answer positions are biased ${counts.join('/')}; source bank must stay balanced.`);
   vm.runInContext(fs.readFileSync(path.join(ROOT,'toeic-bank-fixes.js'),'utf8'),sandbox,{filename:'toeic-bank-fixes.js'});B=sandbox.window.TOEIC_BANK;Q=B.QUESTIONS;V=B.VOCAB;const stemSeen=new Set();for(const q of Q){const k=String(q.stem).trim().toLowerCase().replace(/\s+/g,' ')+'|'+String(q.opts[q.a]).trim().toLowerCase();if(stemSeen.has(k))err(`toeic-bank post-fix: exact duplicate remains: ${q.id}`);stemSeen.add(k)}if(JSON.stringify(Q).includes('asster'))err('toeic-bank post-fix: typo asster remains');
@@ -116,7 +116,7 @@ try{const sandbox={window:{},document:undefined,Set,Map,Array,String,Object,RegE
 // Known high-risk regressions.
 function text(name){const f=path.join(ROOT,name);return fs.existsSync(f)?fs.readFileSync(f,'utf8'):''}
 // Runtime linguistic layer must mirror the standalone audited patch.
-let kit=text('ht-kit.js');if(kit){if(!/sourceConsolidated:true/.test(kit)||!/questionsReviewed:246/.test(kit))err('ht-kit.js: v31 source-bank contract is missing');if(!/v46 — consolidated deployment bridge/.test(kit)||!/progress-core\.js/.test(kit)||!/HT\.RELEASE=46/.test(kit))err('ht-kit.js: v46 consolidation layer is missing');else ok();if(!/ainsi que ce site ont été créés par Eglantine Lecomte, avec l'assistance de ChatGPT/.test(kit))err('ht-kit.js: requested footer credit is missing');else ok();if(!/ht_sw_reloaded_v46/.test(kit))err('ht-kit.js: service-worker reload marker is stale');else ok()}
+let kit=text('ht-kit.js');if(kit){if(!/sourceConsolidated:true/.test(kit)||!/questionsReviewed:246/.test(kit))err('ht-kit.js: v31 source-bank contract is missing');if(!/v47 — consolidated deployment bridge/.test(kit)||!/progress-core\.js/.test(kit)||!/HT\.RELEASE=47/.test(kit))err('ht-kit.js: v47 consolidation layer is missing');else ok();if(!/ainsi que ce site ont été créés par Eglantine Lecomte, avec l'assistance de ChatGPT/.test(kit))err('ht-kit.js: requested footer credit is missing');else ok();if(!/ht_sw_reloaded_v47/.test(kit))err('ht-kit.js: service-worker reload marker is stale');else ok()}
 
 // Games, diagnostic and shared-tool regression checks.
 let kingdom=text('successful-toeic-kingdom.html');if(kingdom){if(/parseInt\s*\([^\n]{0,120}replace\(\/\[\^0-9\]/.test(kingdom))err('Successful Kingdom: old money parser returned');if(!/August/.test(kingdom)||!/December/.test(kingdom))err('Successful Kingdom: month list incomplete');if(!/serviceWorker\.register/.test(kingdom))err('Successful Kingdom: no service worker registration');else ok()}
@@ -172,7 +172,7 @@ let pron=text('prononciation-ecoute.html');if(pron){
   if(!pron.includes('weak:[')||!pron.includes('Weak forms & connected speech')||!pron.includes('scoreBoard')||!pron.includes('three fifty'))err('Pronunciation: weak-forms/number-trap/category-score expansion missing');else ok()
 }
 let backup=text('sauvegarde-progression.html');if(backup){if(!/VERSION=4/.test(backup)||!/HTProgress\.keys/.test(backup))err('Backup: P4 whitelist/version contract missing');if(!backup.includes('#reloadBtn[hidden]{display:none!important}'))err('Backup: reload button hidden until valid restore');if(/for\s*\([^)]*localStorage\.length/.test(backup))err('Backup: whole-origin localStorage export returned');else ok()}
-let sys=text('system-check.html');if(sys){if(!/Quality check v46/.test(sys)||!/homemade-toeic-v46/.test(sys)||!/Progression unifiée/.test(sys))err('System Check: v46/progress checks missing');if(!/__htcheck/.test(sys)||!/freshSeq/.test(sys))err('System Check: cache-busting deployment verification missing');if(/Aucune voix anglaise trouvée/.test(sys))err('System Check: speech synthesis false-negative wording returned');else ok()}
+let sys=text('system-check.html');if(sys){if(!/Quality check v47/.test(sys)||!/homemade-toeic-v47/.test(sys)||!/Progression unifiée/.test(sys))err('System Check: v47/progress checks missing');if(!/__htcheck/.test(sys)||!/freshSeq/.test(sys))err('System Check: cache-busting deployment verification missing');if(/Aucune voix anglaise trouvée/.test(sys))err('System Check: speech synthesis false-negative wording returned');else ok()}
 
 // v30.9 live-dashboard coherence regressions.
 {
@@ -232,7 +232,7 @@ let sys=text('system-check.html');if(sys){if(!/Quality check v46/.test(sys)||!/h
   }
 }
 
-// v46 Part 7 Reading Lab.
+// v47 Part 7 Reading Lab.
 {
   const page=text('part7-reading.html'),bankText=text('part7-bank.js'),home=text('index.html'),sw=text('sw.js'),pc=text('progress-core.js');
   if(!page||!bankText)err('Part 7: page or bank missing');
@@ -292,14 +292,14 @@ let sys=text('system-check.html');if(sys){if(!/Quality check v46/.test(sys)||!/h
       const mixed=api.makeSession('mixed');if(mixed.packs.map(x=>x.level).join(',')!=='single,double,triple'||mixed.packs.reduce((n,p)=>n+p.questions.length,0)!==12)throw Error('mixed session changed');
       ok();
       if(!/part7-reading\.html/.test(home))err('Part 7: homepage card missing');
-      if(!/part7-reading\.html/.test(sw)||!sw.includes('part7-bank.js?v=20261220-41')||!page.includes('part7-bank.js?v=20261220-41')||!page.includes('progress-core.js?v=20261221-46'))err('Part 7: service worker cache coverage missing');
+      if(!/part7-reading\.html/.test(sw)||!sw.includes('part7-bank.js?v=20261221-47')||!page.includes('part7-bank.js?v=20261221-47')||!page.includes('progress-core.js?v=20261221-47'))err('Part 7: service worker cache coverage missing');
       if(!/toeicPart7Lab_v1/.test(pc)||!/Part 7 Reading Lab/.test(pc))err('Part 7: unified progress adapter missing');
       else ok();
     }catch(e){err(`Part 7 QA could not run: ${e.stack||e.message}`)}
   }
 }
 
-// v46 Part 6 Text Completion Lab.
+// v47 Part 6 Text Completion Lab.
 {
   const page=text('part6-text.html'),bank=text('part6-bank.js'),runner=text('part6-lab.js'),home=text('index.html'),sw=text('sw.js'),pc=text('progress-core.js');
   try{
@@ -318,7 +318,7 @@ let sys=text('system-check.html');if(sys){if(!/Quality check v46/.test(sys)||!/h
       }
     }
     if(qids.size!==60||counts.some(n=>n!==15)||Object.values(levels).some(n=>n!==5))err('Part 6: 60 questions, balanced 15/15/15/15 and five packs per level required');
-    if(!page.includes('part6-bank.js?v=20261220-39')||!page.includes('part6-lab.js?v=20261220-39')||!page.includes('progress-core.js?v=20261221-46')||!['part6-bank.js','part6-lab.js'].every(f=>sw.includes(f+'?v=20261220-39'))||!sw.includes('progress-core.js?v=20261221-46')||!runner.includes('validSession')||!runner.includes('s.answers.length!==s.index')||!runner.includes('localStorage')||!runner.includes('serviceWorker.register'))err('Part 6 runner: persistence/anti-double-credit/PWA contract missing');
+    if(!page.includes('part6-bank.js?v=20261221-47')||!page.includes('part6-lab.js?v=20261221-47')||!page.includes('progress-core.js?v=20261221-47')||!['part6-bank.js','part6-lab.js'].every(f=>sw.includes(f+'?v=20261221-47'))||!sw.includes('progress-core.js?v=20261221-47')||!runner.includes('validSession')||!runner.includes('s.answers.length!==s.index')||!runner.includes('localStorage')||!runner.includes('serviceWorker.register'))err('Part 6 runner: persistence/anti-double-credit/PWA contract missing');
     if(!home.includes('part6-text.html')||!text('diagnostic-toeic.html').includes('href:"part6-text.html"')||!kit.includes('href:"part6-text.html"'))err('Part 6: navigation/recommendation contract missing');
     if(!['part6-bank.js','part6-lab.js','part6-text.html'].every(f=>sw.includes(f))||!pc.includes('toeicPart6Lab_v1')||!text('sauvegarde-progression.html').includes('toeicPart6Lab_v1'))err('Part 6: offline/progress/backup contract missing');
     ok();
@@ -531,7 +531,7 @@ try{
  if(Object.keys(routes).join(',')!=='1,2,3,4,5,6,7')throw Error('expected seven routes');
  for(let n=1;n<=4;n++)if(!home.includes('id="'+routes[n].target+'"')||!home.includes('data-part-nav="'+n+'"'))throw Error('missing Part '+n);
  if(routes[5].target!=='practice-set-p5-v38'||!home.includes('data-part-nav="5"')||!home.includes('id:"practice-set-"+s.id'))throw Error('Part 5 route absent');
- for(const n of [6,7]){const pg=fs.readFileSync(path.join(ROOT,routes[n].page),'utf8');if(!pg.includes('data-reading-lab="'+n+'"')||!pg.includes('id="readingA11y"')||!pg.includes('reading-accessibility.js?v=20261221-46'))throw Error('reading accessibility missing Part '+n);}
+ for(const n of [6,7]){const pg=fs.readFileSync(path.join(ROOT,routes[n].page),'utf8');if(!pg.includes('data-reading-lab="'+n+'"')||!pg.includes('id="readingA11y"')||!pg.includes('reading-accessibility.js?v=20261221-47'))throw Error('reading accessibility missing Part '+n);}
  if((home.match(/window\.go\.__navHelpers = true/g)||[]).length!==1||!home.includes('closeMobileMore')||!home.includes('aria-modal')||!home.includes('if(r!==false&&id===active'))throw Error('navigation contract incomplete');
  const box={};new Function('window',code)(box);const api=box.HTReadingAccess;
  let value=JSON.stringify({a11y:{text:'large',dys:true,custom:7},progress:{keep:23},lastView:'practice'});
@@ -564,7 +564,7 @@ try{
 }catch(e){err('V46 Part 7 session safety: '+e.message)}
 try{
  const page=text('diagnostic-toeic.html'),box={};new Function('window',text('diagnostic-bank.js'))(box);const sets=box.HTDiagnosticBank.sets;
- const validator=page.slice(page.indexOf('function validState('),page.indexOf('let db=load()'));
+ const validator=page.slice(page.indexOf('const LEGACY_DIAG_OPTIONS='),page.indexOf('let db=load()'));
  const valid=new Function('VERSION','TOTAL','QUESTION_SETS',validator+';return validState')(4,24,sets);
  const make=page.slice(page.indexOf('function makeAttempt()'),page.indexOf('function qFor('));
  for(const variant of ['A','B','C']){const session=new Function('VERSION','chooseVariant','questionsFor','shuffle',make+';return makeAttempt()')(4,()=>variant,v=>sets[v],x=>x.slice().reverse());
@@ -579,4 +579,33 @@ try{
  ok();
 }catch(e){err('V46 diagnostic safety: '+e.message)}
 
-console.log(`\nHomemade TOEIC Trainer QA v46`);console.log(`Checks passed: ${checks}`);if(warnings.length){console.log(`Warnings (${warnings.length}):`);warnings.forEach(x=>console.log('  ⚠ '+x))}if(errors.length){console.error(`Errors (${errors.length}):`);errors.forEach(x=>console.error('  ✖ '+x));process.exit(1)}console.log('Result: PASS — no blocking regression found.');
+
+try{
+ const page=text('diagnostic-toeic.html'),box={};new Function('window',text('diagnostic-bank.js'))(box);const sets=box.HTDiagnosticBank.sets;
+ const validator=page.slice(page.indexOf('const LEGACY_DIAG_OPTIONS='),page.indexOf('let db=load()'));
+ const api=new Function('VERSION','TOTAL','QUESTION_SETS',validator+';return {validState,refreshUnansweredOptions}')(4,24,sets);
+ const make=page.slice(page.indexOf('function makeAttempt()'),page.indexOf('function qFor('));
+ const session=new Function('VERSION','chooseVariant','questionsFor','shuffle',make+';return makeAttempt()')(4,()=>'B',v=>sets[v],x=>x.slice().reverse());
+ const first=session.items.findIndex(i=>i.id==='b-p5-01'),second=session.items.findIndex(i=>i.id==='b-p6-02');
+ session.items[first].options=session.items[first].options.map(x=>x==='has reviewed'?'reviews':x);
+ session.items[second].options=session.items[second].options.map(x=>x==='despite'?'because':x);
+ for(let i=0;i<second;i++){const item=session.items[i],q=sets.B[i];item.selected=i===first?item.options.indexOf('reviews'):item.correct;item.submitted=true;session.answers.push({id:q.id,part:q.part,section:q.section,selected:item.selected,correct:item.correct,ok:item.selected===item.correct});}
+ session.index=second;session.items[second].selected=session.items[second].options.indexOf('because');
+ const original=JSON.stringify(session.answers);
+ if(!api.validState(session))throw Error('legacy diagnostic rejected');
+ const change=api.refreshUnansweredOptions(session);
+ if(!change.changed||!change.cleared||session.items[second].selected!==null||!session.items[second].options.includes('despite')||!session.items[first].options.includes('reviews')||JSON.stringify(session.answers)!==original||!api.validState(session))throw Error('legacy migration changed previously submitted results');
+ ok();
+}catch(e){err('V47 legacy diagnostic migration: '+e.message)}
+try{
+ const r=JSON.parse(text('release.json')),home=text('index.html');
+ const counts=r.pedagogicalAudit;
+ if(counts.corrections!==28||Object.entries(counts).filter(([k])=>k!=='corrections').reduce((n,[k,v])=>n+v,0)!==28)throw Error('audit scope');
+ const full=new Function(home.match(/const FULLMOCK = \{[\s\S]+?\n\};/)[0]+';return FULLMOCK')();
+ if([...full.listening,...full.reading].flatMap(b=>b.qs).length!==200)throw Error('simulation question count changed');
+ for(const phrase of ['Cheese-free vegetable wrap, fruit','three new offices since January','The supplier is based in Leeds.','Yes, if she places the order before noon.','What does GreenTech manufacture?','Scheduling an interview within two weeks.','Which booking detail does L. Brand explicitly confirm is correct?'])if(!home.includes(phrase))throw Error('missing correction: '+phrase);
+ if(!text('diagnostic-toeic.html').includes('diagnostic-bank.js?v=20261221-47')||!text('sw.js').includes('diagnostic-bank.js?v=20261221-47'))throw Error('diagnostic cache version');
+ ok();
+}catch(e){err('V47 pedagogical audit: '+e.message)}
+
+console.log(`\nHomemade TOEIC Trainer QA v47`);console.log(`Checks passed: ${checks}`);if(warnings.length){console.log(`Warnings (${warnings.length}):`);warnings.forEach(x=>console.log('  ⚠ '+x))}if(errors.length){console.error(`Errors (${errors.length}):`);errors.forEach(x=>console.error('  ✖ '+x));process.exit(1)}console.log('Result: PASS — no blocking regression found.');
