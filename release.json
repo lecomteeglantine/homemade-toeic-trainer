@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 48,
-  "name": "Student journey final stabilisation",
+  "release": 49,
+  "name": "Official ETS Global resource links",
   "date": "2026-12-21",
-  "notes": "Four targeted usability fixes: diagnostic recommendations for perfect scores, consistent onboarding durations, separate legacy Part 2 audio controls and explicit English voice availability. Existing banks, scores, IDs, assets and storage keys preserved.",
+  "notes": "Contextual links to official ETS resources, independently of exercises, assets and local progress. Existing content and storage keys preserved.",
   "questionBankAudit": {
     "source_questions": 246,
     "linguistic_audit": 246,
@@ -33,7 +33,7 @@
     "individualDistractors": 228
   },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v48",
+  "serviceWorkerCache": "homemade-toeic-v49",
   "part6": {
     "version": 1,
     "packs": 15,
@@ -129,5 +129,10 @@
     "onboardingTiming": true,
     "legacyPart2Controls": true,
     "voiceAvailability": true
+  },
+  "etsResources": {
+    "version": 1,
+    "parts": 7,
+    "externalLinks": true
   }
 }
