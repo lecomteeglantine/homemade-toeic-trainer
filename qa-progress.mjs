@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Homemade TOEIC Trainer — Progress Core contract QA v46. */
+/* Homemade TOEIC Trainer — Progress Core contract QA v47. */
 import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
@@ -135,4 +135,4 @@ const failure=P.restoreSnapshot(incoming,failing);is(!failure.ok&&failure.reason
 const success=P.restoreSnapshot(incoming);is(success.ok&&success.count===2,'restore success');eq(P.snapshot(),incoming,'restored snapshot differs');eq(storage.getItem('foreign-site-secret'),'leave-me-alone','restore touched unrelated key');
 is(!P.validStoredValue('ht_toeic_diagnostic_v3',JSON.stringify({version:4,attempt:{index:1,items:Array(24).fill(null),answers:[]}})),'corrupt diagnostic accepted');
 
-console.log('Progress Core QA v46: PASS — 19 adapters, resume, completion, snapshot, reset, event log and transactional restore validated.');
+console.log('Progress Core QA v47: PASS — 19 adapters, resume, completion, snapshot, reset, event log and transactional restore validated.');

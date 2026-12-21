@@ -590,7 +590,7 @@
         "section": "Listening",
         "kind": "talk",
         "block": "b-talk1",
-        "prompt": "When is the main entrance expected to reopen?",
+        "prompt": "What reopening time does the speaker give at the end of the announcement?",
         "options": [
           "At noon.",
           "At 12:15 p.m.",
@@ -598,22 +598,22 @@
           "At 1 p.m."
         ],
         "correct": 2,
-        "why": "The message gives 12:30 p.m. as the expected reopening time."
+        "why": "At the end, the speaker explicitly gives 12:30 p.m. as the expected reopening time; noon is the end of the scheduled inspection period."
       },
       {
         "id": "b-p5-01",
         "part": 5,
         "section": "Reading",
         "kind": "sentence",
-        "prompt": "The finance team ____ the budget figures before the board meeting tomorrow.",
+        "prompt": "The finance team ____ the budget figures at 9 a.m. tomorrow, before the board meeting.",
         "options": [
-          "reviews",
+          "has reviewed",
           "reviewed",
           "will review",
           "reviewing"
         ],
         "correct": 2,
-        "why": "The action is future relative to now: will review."
+        "why": "The future action is explicitly scheduled for tomorrow, so will review is the only future form among the options."
       },
       {
         "id": "b-p5-02",
@@ -685,12 +685,12 @@
         "prompt": "Blank 2",
         "options": [
           "when",
-          "because",
+          "despite",
           "unless",
           "although"
         ],
         "correct": 0,
-        "why": "The confirmation is sent when a place has been reserved."
+        "why": "The system sends a confirmation when the reservation has been made; when introduces the time clause."
       },
       {
         "id": "b-p6-03",

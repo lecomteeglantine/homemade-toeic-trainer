@@ -794,7 +794,7 @@ window.HTPart6Bank = {
       "kind": "Internal email",
       "level": "stretch",
       "header": "From: IT Services · Subject: Changes to software deployment",
-      "body": "The new expense management platform was due to go live on Wednesday. During final testing, the team discovered an issue that [1] some users from uploading receipts. The release has therefore been postponed.\n\nThe developers have identified the source of the problem and are working on a fix. [2] Staff should continue to submit claims through the existing system until further notice.\n\nThe training materials are already available on the intranet. [3], employees need not repeat the introductory course if they have completed it previously.\n\nA revised launch date will be announced once the fix has been [4].",
+      "body": "The new expense management platform was due to go live on Wednesday. During final testing, the team discovered an issue that [1] some users from uploading receipts. The release has therefore been postponed.\n\nThe developers have identified the source of the problem and are working on a fix. [2] Staff should continue to submit claims through the existing system until further notice.\n\nThe content of the introductory course has not changed, and the same training materials are already available on the intranet. [3], employees need not repeat the introductory course if they have completed it previously.\n\nA revised launch date will be announced once the fix has been [4].",
       "questions": [
         {
           "id": "P6-11-1",
@@ -840,7 +840,7 @@ window.HTPart6Bank = {
             "Otherwise"
           ],
           "a": 2,
-          "why": "Available unchanged materials mean trained staff do not need to repeat the introduction.",
+          "why": "The introductory course has not changed, so staff who already completed it do not need to repeat it. Accordingly expresses that consequence.",
           "dx": {
             "0": "The second statement does not oppose availability.",
             "1": "No reflection on an earlier decision is expressed.",

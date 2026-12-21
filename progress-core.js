@@ -1,5 +1,5 @@
 /* ============================================================
-   Homemade TOEIC Trainer — Progress Core v1 (release v46)
+   Homemade TOEIC Trainer — Progress Core v1 (release v47)
    One read/write contract for all local progress. No server.
    ============================================================ */
 (function(global){
