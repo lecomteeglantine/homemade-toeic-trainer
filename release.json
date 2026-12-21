@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 44,
-  "name": "Timed simulations — reliable deadlines and personalised review",
-  "date": "2026-12-20",
-  "notes": "Preserves all 200 structured simulation questions and three short formats. Deadline-based timing, omission-aware results, seven-part and section summaries, targeted recommendations and confirmation before stopping. No new recordings or scoring-scale estimate.",
+  "release": 45,
+  "name": "Navigation and shared reading accessibility",
+  "date": "2026-12-21",
+  "notes": "Seven direct Part routes, safer mobile navigation, accurate last-workshop links and shared reading accessibility preferences. Existing banks, progress keys and simulation timing preserved.",
   "questionBankAudit": {
     "source_questions": 246,
     "linguistic_audit": 246,
@@ -33,7 +33,7 @@
     "individualDistractors": 228
   },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v44",
+  "serviceWorkerCache": "homemade-toeic-v45",
   "part6": {
     "version": 1,
     "packs": 15,
@@ -100,5 +100,10 @@
     ],
     "omittedCountAsIncorrectForRawScore": true,
     "omittedExcludedFromLearningHistory": true
+  },
+  "navigation": {
+    "partRoutes": 7,
+    "verifiedInternalPages": 18,
+    "readingAccessibility": true
   }
 }

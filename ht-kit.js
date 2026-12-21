@@ -295,7 +295,7 @@ function exposeDataAPI(){
 }
 function addUpdateNotice(){
   if(!onRoot()||!("serviceWorker" in navigator))return;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{try{if(sessionStorage.getItem('ht_sw_reloaded_v44'))return;sessionStorage.setItem('ht_sw_reloaded_v44','1');location.reload();}catch(e){}});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{try{if(sessionStorage.getItem('ht_sw_reloaded_v45'))return;sessionStorage.setItem('ht_sw_reloaded_v45','1');location.reload();}catch(e){}});
 }
 function init(){exposeDataAPI();cleanHomepageCopy();hardenReset();addUpdateNotice();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
@@ -352,20 +352,20 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 
 /* ============================================================
-   v44 — consolidated deployment bridge
+   v45 — consolidated deployment bridge
    Loads the shared progress contract on the legacy monolithic
    homepage, hard-disables legacy diagnostic/scoring entry points,
    and exposes one release/version contract to all pages.
    ============================================================ */
 (function(){"use strict";
-  window.HT=window.HT||{};HT.RELEASE=44;
+  window.HT=window.HT||{};HT.RELEASE=45;
   const root=()=>/(?:^|\/)homemade-toeic-trainer\/?(?:index\.html)?$/.test(location.pathname);
   const $=(s,r)=>(r||document).querySelector(s);
   function loadProgress(cb){
     if(window.HTProgress){cb&&cb();return;}
     let old=document.querySelector('script[data-ht-progress-core]');
     if(old){old.addEventListener('load',()=>cb&&cb(),{once:true});return;}
-    let s=document.createElement('script');s.src='progress-core.js?v=20261220-44';s.dataset.htProgressCore='1';s.async=false;s.onload=()=>cb&&cb();s.onerror=()=>{};(document.head||document.documentElement).appendChild(s);
+    let s=document.createElement('script');s.src='progress-core.js?v=20261221-45';s.dataset.htProgressCore='1';s.async=false;s.onload=()=>cb&&cb();s.onerror=()=>{};(document.head||document.documentElement).appendChild(s);
   }
   function scrub(){if(!root())return;
     const meta=document.querySelector('meta[name="description"]');if(meta)meta.content='Homemade TOEIC Trainer — entraînement pédagogique TOEIC Listening & Reading : mini-diagnostic, vocabulaire, prononciation, jeux et progression locale. Créé par Eglantine Lecomte. Non affilié à ETS Global.';
@@ -377,7 +377,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     ];
     const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
     while(n=walker.nextNode()){if(!n.nodeValue||!n.nodeValue.trim())continue;let v=n.nodeValue;patterns.forEach(p=>{v=v.replace(p[0],p[1])});if(v!==n.nodeValue)n.nodeValue=v;}
-    const about=$('#about .card');if(about&&!about.querySelector('[data-ht-release]')){const p=document.createElement('p');p.dataset.htRelease='44';p.className='disclaimer';p.style.marginTop='12px';p.textContent='Version pédagogique stabilisée v44 · progression stockée uniquement sur cet appareil.';about.appendChild(p);}
+    const about=$('#about .card');if(about&&!about.querySelector('[data-ht-release]')){const p=document.createElement('p');p.dataset.htRelease='45';p.className='disclaimer';p.style.marginTop='12px';p.textContent='Version pédagogique stabilisée v45 · progression stockée uniquement sur cet appareil.';about.appendChild(p);}
     const credit=[...document.querySelectorAll('footer .disclaimer')].find(el=>/Tout le contenu pédagogique, les parcours et le système d['’]entraînement/i.test(el.textContent||''));if(credit)credit.textContent="© Eglantine Lecomte. Tout le contenu pédagogique, les parcours et le système d'entraînement ainsi que ce site ont été créés par Eglantine Lecomte, avec l'assistance de ChatGPT.";
   }
   function hardDisableLegacy(){if(!root())return;
@@ -415,8 +415,8 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   const root=()=>/(?:^|\/)homemade-toeic-trainer\/?(?:index\.html)?$/.test(location.pathname);
   function diagDB(){try{return JSON.parse(localStorage.getItem("ht_toeic_diagnostic_v3")||"null")}catch(e){return null}}
   function validAttempt(a){return !!(a&&!a.completed&&Number.isFinite(Number(a.index))&&Number(a.index)>=0&&Number(a.index)<24&&Array.isArray(a.answers));}
-  function getLast(){try{return window.Store?Store.get("lastView",""):((JSON.parse(localStorage.getItem("l1toeic.v1")||"{}")||{}).lastView||"")}catch(e){return ""}}
-  function setLast(v){try{if(window.Store)Store.set("lastView",v);else{const r=JSON.parse(localStorage.getItem("l1toeic.v1")||"{}")||{};r.lastView=v;localStorage.setItem("l1toeic.v1",JSON.stringify(r));}}catch(e){}}
+  function getLast(){try{return typeof Store!=="undefined"?Store.get("lastView",""):((JSON.parse(localStorage.getItem("l1toeic.v1")||"{}")||{}).lastView||"")}catch(e){return ""}}
+  function setLast(v){try{if(typeof Store!=="undefined")Store.set("lastView",v);else{const r=JSON.parse(localStorage.getItem("l1toeic.v1")||"{}")||{};r.lastView=v;localStorage.setItem("l1toeic.v1",JSON.stringify(r));}}catch(e){}}
   function syncResume(){
     if(!root())return;
     const btn=$(".nav-pill.resume"),last=getLast(),a=diagDB()&&diagDB().attempt;

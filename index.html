@@ -123,7 +123,15 @@ html[data-contrast="high"] .tab[aria-current="page"]{ outline:2px solid var(--bl
 .mobile-more-item .gly{font-size:1.2rem}
 @media(max-width:720px){
   .tabs-in{overflow:visible;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
-  .tab{min-width:0;padding:5px 2px;font-size:.66rem}
+  .tab{min-width:0;padding:5px 2px;font-size:.66rem;overflow-wrap:anywhere;white-space:normal;min-height:48px}
+  nav.tabs{padding-bottom:env(safe-area-inset-bottom,0px)}
+  .mobile-more{bottom:calc(78px + env(safe-area-inset-bottom,0px));max-height:70dvh}
+  .mobile-more-item{min-width:0;overflow-wrap:anywhere}
+  .sh-path .lk .btn{max-width:100%;white-space:normal;text-align:center;overflow-wrap:anywhere}
+  .grid>*{min-width:0}
+  .card{overflow-wrap:anywhere}
+  html[data-text="xlarge"] .mobile-more-grid{grid-template-columns:1fr}
+  html[data-text="xlarge"] .tab{font-size:.60rem}
   .tab .gly{font-size:1.2rem}
 }
 @media(min-width:721px){.mobile-more,.mobile-more-bg{display:none!important}}
@@ -383,7 +391,7 @@ html[data-focus="on"] .focus-hide{ display:none !important; }
 @media (max-width:620px){ .dj-streak{ min-width:110px; } }
 
 </style>
-<link rel="stylesheet" href="ht-kit.css">
+<link rel="stylesheet" href="ht-kit.css?v=20261221-45">
 </head>
 <body class="ht-kit">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -564,11 +572,11 @@ html[data-focus="on"] .focus-hide{ display:none !important; }
         <div class="sh-paths">
           <div class="sh-path">
             <div class="pl"><span aria-hidden="true">🎧</span> Listening faible</div>
-            <div class="lk"><button class="btn ghost small" data-nav="listening">Parts 1 à 4</button><button class="btn ghost small" data-nav="pron">Pronunciation Academy</button></div>
+            <div class="lk"><button class="btn ghost small" data-part-nav="1">Part 1 · Photographies</button><button class="btn ghost small" data-part-nav="2">Part 2 · Questions-réponses</button><button class="btn ghost small" data-part-nav="3">Part 3 · Conversations</button><button class="btn ghost small" data-part-nav="4">Part 4 · Annonces</button><button class="btn ghost small" data-nav="pron">Pronunciation Academy</button></div>
           </div>
           <div class="sh-path">
             <div class="pl"><span aria-hidden="true">📖</span> Reading faible</div>
-            <div class="lk"><button class="btn ghost small" data-nav="practice">Part 5 (exercices)</button><a class="btn ghost small" href="part6-text.html">Part 6 Text Completion Lab</a><a class="btn ghost small" href="part7-reading.html">Part 7 Reading Lab</a><button class="btn ghost small" data-nav="grammar">Grammaire TOEIC</button></div>
+            <div class="lk"><button class="btn ghost small" data-part-nav="5">Part 5 · Phrases à compléter</button><a class="btn ghost small" href="part6-text.html">Part 6 Text Completion Lab</a><a class="btn ghost small" href="part7-reading.html">Part 7 Reading Lab</a><button class="btn ghost small" data-nav="grammar">Grammaire TOEIC</button></div>
           </div>
           <div class="sh-path">
             <div class="pl"><span aria-hidden="true">📚</span> Vocabulaire faible</div>
@@ -1182,6 +1190,7 @@ const Store = (function(){
     get(k, d){ return (k in mem) ? mem[k] : d; },
     set(k, v){ mem[k] = v; save(); },
     all(){ return mem; },
+    refresh(){ return load(); },
     clear(){ mem = {}; save(); }
   };
 })();
@@ -1908,6 +1917,7 @@ const TABS = [
  {id:"whatis",label:"Le TOEIC",gly:"&#128216;"},
  {id:"diagnostic",label:"Diagnostic",gly:"&#129504;"},
  {id:"practice",label:"Exercices",gly:"&#9999;&#65039;"},
+ {id:"grammar",label:"Grammaire",gly:"&#128214;"},
  {id:"chrono",label:"Mini-simulation",gly:"&#9201;&#65039;"},
  {id:"vocab",label:"Vocab",gly:"&#128218;"},
  {id:"pron",label:"Prononciation",gly:"&#128483;&#65039;"},
@@ -1924,6 +1934,15 @@ function tabButton(t,extraClass="tab"){
   const b=el("button",{class:extraClass,"data-nav":t.id,"aria-label":t.label});
   b.type="button";b.innerHTML='<span class="gly" aria-hidden="true">'+t.gly+'</span>'+t.label;return b;
 }
+// V45: accessible mobile navigation.
+let mobileInert=[];
+function closeMobileMore(restore=true){
+  const bg=$("#mobileMoreBg"),panel=$("#mobileMore");if(!panel?.classList.contains("open"))return;
+  bg.classList.remove("open");panel.classList.remove("open");
+  mobileInert.forEach(x=>x.inert=false);mobileInert=[];
+  const btn=$("#mobileMoreBtn");btn?.setAttribute("aria-expanded","false");
+  if(restore)btn?.focus();
+}
 function ensureMobileMore(){
   if(document.getElementById("mobileMore"))return;
   const bg=el("div",{class:"mobile-more-bg",id:"mobileMoreBg"});
@@ -1932,36 +1951,47 @@ function ensureMobileMore(){
   document.body.append(bg,panel);
   const grid=panel.querySelector("#mobileMoreGrid");
   TABS.filter(t=>!MOBILE_CORE.includes(t.id)).forEach(t=>grid.appendChild(tabButton(t,"mobile-more-item")));
-  const close=()=>{bg.classList.remove("open");panel.classList.remove("open");document.getElementById("mobileMoreBtn")?.setAttribute("aria-expanded","false")};
-  bg.addEventListener("click",close);panel.querySelector("#closeMobileMore").addEventListener("click",close);
-  panel.addEventListener("click",e=>{if(e.target.closest("[data-nav]"))close()});
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("open"))close()});
+  bg.addEventListener("click",()=>closeMobileMore());panel.querySelector("#closeMobileMore").addEventListener("click",()=>closeMobileMore());
+  panel.addEventListener("click",e=>{if(e.target.closest("[data-nav]"))closeMobileMore()});
+  document.addEventListener("keydown",e=>{
+    if(!panel.classList.contains("open"))return;
+    if(e.key==="Escape"){e.preventDefault();closeMobileMore();return;}
+    if(e.key==="Tab"){const list=Array.from(panel.querySelectorAll("button:not([disabled]),a[href]")),first=list[0],last=list.at(-1);
+      if(e.shiftKey&&(document.activeElement===first||!panel.contains(document.activeElement))){e.preventDefault();last?.focus();}
+      else if(!e.shiftKey&&(document.activeElement===last||!panel.contains(document.activeElement))){e.preventDefault();first?.focus();}
+    }
+  });
 }
 function openMobileMore(){
   ensureMobileMore();const bg=$("#mobileMoreBg"),panel=$("#mobileMore"),btn=$("#mobileMoreBtn");
+  if(panel.classList.contains("open"))return;
   bg.classList.add("open");panel.classList.add("open");btn?.setAttribute("aria-expanded","true");
-  panel.querySelector("[data-nav]")?.focus();
+  mobileInert=Array.from(document.querySelectorAll("header,main,nav.tabs,footer,.nav-dock,.pwa-install,#pwaInstallBtn")).filter(x=>!x.inert&&!panel.contains(x));
+  mobileInert.forEach(x=>x.inert=true);
+  panel.querySelector("#closeMobileMore")?.focus();
 }
 function buildTabs(){
   const bar=$("#tabBar");bar.innerHTML="";
   const mobile=isMobileNav(),visible=mobile?TABS.filter(t=>MOBILE_CORE.includes(t.id)):TABS;
   visible.forEach(t=>bar.appendChild(tabButton(t)));
   if(mobile){
-    const more=el("button",{class:"tab",id:"mobileMoreBtn","aria-label":"Plus de rubriques","aria-haspopup":"dialog","aria-expanded":"false"});
+    const more=el("button",{class:"tab",id:"mobileMoreBtn","aria-label":"Plus de rubriques","aria-haspopup":"dialog","aria-controls":"mobileMore","aria-expanded":"false"});
     more.type="button";more.innerHTML='<span class="gly" aria-hidden="true">☰</span>Plus';more.addEventListener("click",openMobileMore);bar.appendChild(more);
     ensureMobileMore();
   }
 }
 let navWasMobile=isMobileNav();
-window.addEventListener("resize",()=>{const m=isMobileNav();if(m!==navWasMobile){navWasMobile=m;buildTabs();const active=$(".view.active")?.id||"home";syncTabState(active)}});
+window.addEventListener("resize",()=>{const m=isMobileNav();if(m!==navWasMobile){closeMobileMore(false);navWasMobile=m;buildTabs();const active=$(".view.active")?.id||"home";syncTabState(active)}});
 function syncTabState(id){
-  $$("#tabBar .tab[data-nav]").forEach(t=>t.setAttribute("aria-current",t.getAttribute("data-nav")===id?"page":"false"));
+  $$("#tabBar .tab[data-nav],#mobileMoreGrid [data-nav]").forEach(t=>t.setAttribute("aria-current",t.getAttribute("data-nav")===id?"page":"false"));
   const more=$("#mobileMoreBtn");if(more)more.setAttribute("aria-current",MOBILE_CORE.includes(id)?"false":"page");
 }
 function go(id){
+  const target=document.getElementById(id);if(!target||!target.classList.contains("view"))return false;
+  const previous=$(".view.active")?.id;
   if((typeof exam!=="undefined"&&exam)||(typeof mock!=="undefined"&&mock)){
-    if(id==="chrono"&&$("#chrono").classList.contains("active"))return;
-    if(!window.confirm("Quitter cette simulation ? Les réponses de la session en cours ne seront pas enregistrées."))return;
+    if(id==="chrono"&&$("#chrono").classList.contains("active"))return true;
+    if(!window.confirm("Quitter cette simulation ? Les réponses de la session en cours ne seront pas enregistrées."))return false;
     if(exam)stopExam();if(mock)stopMock();
   }
   $$(".view").forEach(v=>v.classList.toggle("active", v.id===id));
@@ -1970,16 +2000,33 @@ function go(id){
   if(id==="dashboard") renderDashboard();
   if(id==="mywords") renderMyWords();
   if(id==="chrono") renderChronoMenu();
-  if(id==="listening"){startListen();ListeningProgress.refresh();}
+  if(id==="listening"){if(previous!=="listening")startListen();ListeningProgress.refresh();}
   if(id!=="chrono" && typeof exam!=="undefined" && exam) stopExam();
   if(id!=="chrono" && typeof mock!=="undefined" && mock) stopMock();
-  $("#main").focus && $("#main").setAttribute("tabindex","-1");
+  $("#main").setAttribute("tabindex","-1");
+  const heading=target.querySelector("h1");if(heading&&document.readyState!=="loading"){heading.tabIndex=-1;heading.focus({preventScroll:true});}
   // mark daily streak on any navigation into learning
   if(["diagnostic","practice","vocab","pron","traps","mywords","listening","chrono"].includes(id)) touchStreak();
+  return true;
+}
+const TOEIC_PART_ROUTES={1:{view:"listening",target:"p12start1"},2:{view:"listening",target:"p12start2"},3:{view:"listening",target:"p34start3"},4:{view:"listening",target:"p34start4"},5:{view:"practice",target:"practice-set-p5-v38"},6:{page:"part6-text.html"},7:{page:"part7-reading.html"}};
+function openToeicPart(part){
+ const route=TOEIC_PART_ROUTES[part];if(!route)return false;
+ if(route.page){location.href=route.page;return true;}
+ if(go(route.view)===false)return false;
+ if(part===5){$("#pracMenu").hidden=false;$("#pracRun").hidden=true;}
+ const target=document.getElementById(route.target);if(!target)return false;
+ Store.set("lastPart",part);target.focus({preventScroll:true});target.scrollIntoView({block:"center",behavior:"auto"});return true;
 }
 function prefersReduced(){ return document.documentElement.getAttribute("data-motion")==="reduced" || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
 
 document.addEventListener("click",e=>{
+  const p=e.target.closest("[data-part-nav]");if(p){e.preventDefault();openToeicPart(Number(p.dataset.partNav));return;}
+  const source=e.target.closest("button[id]"),active=$(".view.active")?.id;
+  if(source&&!source.disabled){
+    const part=({p12start1:1,p12start2:2,p12extra2:2,p34start3:3,p34start4:4,p34extra3:3,p34extra4:4,p34new3:3,p34new4:4,"practice-set-p5-v38":5})[source.id];
+    if(part&&TOEIC_PART_ROUTES[part].view===active){Store.set("lastView",active);Store.set("lastPart",part);}
+  }
   const n = e.target.closest("[data-nav]");
   if(n){ e.preventDefault(); go(n.getAttribute("data-nav")); }
 });
@@ -2246,7 +2293,7 @@ function renderPracMenu(){
   const m=$("#pracMenu"); m.innerHTML="";
   PRAC_SETS.forEach(s=>{
     const n = practicePool(s).length;
-    const b=el("button",{class:"card",style:"text-align:left;cursor:pointer"});
+    const b=el("button",{class:"card",id:"practice-set-"+s.id,style:"text-align:left;cursor:pointer"});
     b.innerHTML='<span class="pill '+s.pill+'">'+n+' question'+(n>1?'s':'')+'</span><h3 style="margin:12px 0 4px">'+esc(s.label)+'</h3><p style="margin:0">Correction expliquée après chaque réponse.</p>';
     if(!n){b.disabled=true;b.title="Recharge la page pour actualiser la banque de questions.";}else b.addEventListener("click",()=>startPrac(s));
     m.appendChild(b);
@@ -3767,10 +3814,10 @@ go("home");
     chrono:"Mini-simulation", vocab:"Vocabulaire", pron:"Prononciation",
     listening:"Écoute", traps:"Faux amis", mywords:"My Words",
     examday:"Le jour J", resources:"Ressources", grammar:"Grammaire",
-    about:"À propos"
+    about:"À propos", part6:"Part 6", part7:"Part 7"
   };
   // Écrans qu'on NE retient PAS comme « dernière activité ».
-  var SKIP = { home:1, dashboard:1 };
+  var SKIP = { home:1, dashboard:1, about:1, search:1, resources:1, whatis:1, examday:1 };
   var LAST_KEY = "lastView";
 
   var dock, resumeBtn, dashBtn;
@@ -3787,8 +3834,9 @@ go("home");
     window.go = function(id){
       var r = orig.apply(this, arguments);
       try{
-        if (id && !SKIP[id]) setLast(id);
-        refresh(id || activeViewId());
+        const active=activeViewId();
+        if(r!==false&&id===active&&!SKIP[id]){setLast(id);Store.set("lastPart",null);}
+        refresh(active);
       }catch(e){}
       return r;
     };
@@ -3798,12 +3846,14 @@ go("home");
   /* ---- Affichage des deux boutons selon l'écran courant ---- */
   function refresh(current){
     current = current || activeViewId();
+    if(dock)dock.dataset.view=current;
     var lv = getLast();
     if (dashBtn) dashBtn.style.display = (current === "dashboard") ? "none" : "inline-flex";
     if (resumeBtn){
       if (lv && LABELS[lv] && lv !== current){
         resumeBtn.style.display = "inline-flex";
-        resumeBtn.innerHTML = '<span aria-hidden="true">&#9654;</span> Reprendre — ' + LABELS[lv];
+        var part=Store.get("lastPart",null),lab=TOEIC_PART_ROUTES[part]?.view===lv?"Part "+part:LABELS[lv];
+        resumeBtn.textContent="Retour — "+lab;resumeBtn.setAttribute("aria-label","Retour à l’atelier "+lab);
       } else {
         resumeBtn.style.display = "none";
       }
@@ -3826,6 +3876,7 @@ go("home");
       + ".nav-pill.resume{background:var(--bg,#fff);color:var(--ink,#22324B);border:1px solid var(--line,#ECE6DA)}"
       + ".nav-pill.resume:hover{background:var(--bg2,#F8F4EC)}"
       + ".nav-pill:focus-visible{outline:3px solid var(--ink,#22324B);outline-offset:2px}"
+      + "@media(max-width:720px){.nav-dock{position:static;align-items:stretch;flex-direction:row;flex-wrap:wrap;justify-content:center;padding:10px 12px}.nav-pill{min-height:44px;white-space:normal;max-width:100%;overflow-wrap:anywhere}.nav-pill.dash{display:none!important}.nav-dock:not([data-view=home]):not([data-view=dashboard]){display:none!important}}"
       + "@media print{.nav-dock{display:none!important}}";
     var st=document.createElement("style"); st.id="nav-helpers-style"; st.textContent=css;
     document.head.appendChild(st);
@@ -3841,7 +3892,10 @@ go("home");
     resumeBtn.setAttribute("aria-label","Reprendre où j’en étais");
     resumeBtn.innerHTML='<span aria-hidden="true">&#9654;</span> Reprendre';
     resumeBtn.addEventListener("click", function(){
-      var lv=getLast(); if(lv && typeof window.go==="function") window.go(lv);
+      var lv=getLast(),part=Store.get("lastPart",null);
+      if(lv==="part6"||lv==="part7"){location.href=lv==="part6"?"part6-text.html":"part7-reading.html";return;}
+      if(TOEIC_PART_ROUTES[part]?.view===lv){openToeicPart(part);return;}
+      if(lv && typeof window.go==="function") window.go(lv);
     });
 
     dashBtn = ce("button","nav-pill dash");
@@ -3852,7 +3906,7 @@ go("home");
 
     dock.appendChild(resumeBtn);
     dock.appendChild(dashBtn);
-    document.body.appendChild(dock);
+    document.querySelector("main")?.before(dock);
     positionDock();
   }
 
@@ -3871,6 +3925,8 @@ go("home");
     hookGo();
     refresh(activeViewId());
     window.addEventListener("resize", positionDock);
+    window.addEventListener("pageshow",e=>{if(e.persisted){Store.refresh();refresh(activeViewId());}});
+    window.addEventListener("storage",e=>{if(e.key==="l1toeic.v1"){Store.refresh();refresh(activeViewId());}});
   });
 })();
 </script>
@@ -3890,123 +3946,7 @@ go("home");
     flex:none;
   }
 </style>
-<script>
-(function () {
-  "use strict";
 
-  // Noms lisibles des écrans (pour le bouton « Reprendre »).
-  var LABELS = {
-    whatis:"Le TOEIC", diagnostic:"Diagnostic", practice:"Exercices",
-    chrono:"Mini-simulation", vocab:"Vocabulaire", pron:"Prononciation",
-    listening:"Écoute", traps:"Faux amis", mywords:"My Words",
-    examday:"Le jour J", resources:"Ressources", grammar:"Grammaire",
-    about:"À propos"
-  };
-  // Écrans qu'on NE retient PAS comme « dernière activité ».
-  var SKIP = { home:1, dashboard:1 };
-  var LAST_KEY = "lastView";
-
-  var dock, resumeBtn, dashBtn;
-
-  function ce(tag, cls, html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
-  function getLast(){ try{ return (typeof Store!=="undefined" && Store.get(LAST_KEY,"")) || ""; }catch(e){ return ""; } }
-  function setLast(v){ try{ if(typeof Store!=="undefined") Store.set(LAST_KEY,v); }catch(e){} }
-  function activeViewId(){ var v=document.querySelector(".view.active"); return v?v.id:"home"; }
-
-  /* ---- On enrobe go() pour suivre la dernière activité, sans rien casser ---- */
-  function hookGo(){
-    if (typeof window.go !== "function" || window.go.__navHelpers) return;
-    var orig = window.go;
-    window.go = function(id){
-      var r = orig.apply(this, arguments);
-      try{
-        if (id && !SKIP[id]) setLast(id);
-        refresh(id || activeViewId());
-      }catch(e){}
-      return r;
-    };
-    window.go.__navHelpers = true;
-  }
-
-  /* ---- Affichage des deux boutons selon l'écran courant ---- */
-  function refresh(current){
-    current = current || activeViewId();
-    var lv = getLast();
-    if (dashBtn) dashBtn.style.display = (current === "dashboard") ? "none" : "inline-flex";
-    if (resumeBtn){
-      if (lv && LABELS[lv] && lv !== current){
-        resumeBtn.style.display = "inline-flex";
-        resumeBtn.innerHTML = '<span aria-hidden="true">&#9654;</span> Reprendre — ' + LABELS[lv];
-      } else {
-        resumeBtn.style.display = "none";
-      }
-    }
-    if (dock){
-      var bothHidden = dashBtn && resumeBtn &&
-        dashBtn.style.display === "none" && resumeBtn.style.display === "none";
-      dock.style.display = bothHidden ? "none" : "flex";
-    }
-  }
-
-  /* ---- Styles ---- */
-  function injectStyle(){
-    if (document.getElementById("nav-helpers-style")) return;
-    var css = ""
-      + ".nav-dock{position:fixed;right:16px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}"
-      + ".nav-pill{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border:0;border-radius:999px;cursor:pointer;font:inherit;font-weight:600;font-size:.95rem;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.18)}"
-      + ".nav-pill.dash{background:var(--blue,#4F7CFF);color:#fff}"
-      + ".nav-pill.dash:hover{filter:brightness(1.06)}"
-      + ".nav-pill.resume{background:var(--bg,#fff);color:var(--ink,#22324B);border:1px solid var(--line,#ECE6DA)}"
-      + ".nav-pill.resume:hover{background:var(--bg2,#F8F4EC)}"
-      + ".nav-pill:focus-visible{outline:3px solid var(--ink,#22324B);outline-offset:2px}"
-      + "@media print{.nav-dock{display:none!important}}";
-    var st=document.createElement("style"); st.id="nav-helpers-style"; st.textContent=css;
-    document.head.appendChild(st);
-  }
-
-  /* ---- Le dock flottant (les deux boutons) ---- */
-  function injectDock(){
-    if (document.querySelector(".nav-dock")) { dock=document.querySelector(".nav-dock"); return; }
-    dock = ce("div","nav-dock");
-
-    resumeBtn = ce("button","nav-pill resume");
-    resumeBtn.type="button";
-    resumeBtn.setAttribute("aria-label","Reprendre où j’en étais");
-    resumeBtn.innerHTML='<span aria-hidden="true">&#9654;</span> Reprendre';
-    resumeBtn.addEventListener("click", function(){
-      var lv=getLast(); if(lv && typeof window.go==="function") window.go(lv);
-    });
-
-    dashBtn = ce("button","nav-pill dash");
-    dashBtn.type="button";
-    dashBtn.setAttribute("data-nav","dashboard");   // la navigation existante s'en charge
-    dashBtn.setAttribute("aria-label","Retour au tableau de bord");
-    dashBtn.innerHTML='<span aria-hidden="true">&#128202;</span> Tableau de bord';
-
-    dock.appendChild(resumeBtn);
-    dock.appendChild(dashBtn);
-    document.body.appendChild(dock);
-    positionDock();
-  }
-
-  /* ---- Place le dock juste au-dessus de la barre d'onglets ---- */
-  function positionDock(){
-    if (!dock) return;
-    var bar = document.querySelector("nav.tabs");
-    var h = (bar && bar.offsetHeight) ? bar.offsetHeight : 64;
-    dock.style.bottom = (h + 16) + "px";
-  }
-
-  function ready(fn){ if(document.readyState!=="loading") fn(); else document.addEventListener("DOMContentLoaded",fn); }
-  ready(function(){
-    injectStyle();
-    injectDock();
-    hookGo();
-    refresh(activeViewId());
-    window.addEventListener("resize", positionDock);
-  });
-})();
-</script>
 <script>
 (function () {
   "use strict";
@@ -4187,7 +4127,7 @@ go("home");
     var orig = window.go;
     window.go = function(id){
       var r = orig.apply(this, arguments);
-      if(id==="search"){
+      if(id==="search"&&r!==false){
         try{
           buildIndex();
           setTimeout(function(){
@@ -4204,7 +4144,7 @@ go("home");
   /* ---- Raccourci clavier « / » ---- */
   function hookShortcut(){
     document.addEventListener("keydown", function(e){
-      if(e.key==="/" ){
+      if(e.key==="/" && !document.getElementById("mobileMore")?.classList.contains("open")){
         var tag = (e.target && e.target.tagName || "").toLowerCase();
         if(tag==="input"||tag==="textarea"||tag==="select"||(e.target&&e.target.isContentEditable)) return;
         e.preventDefault();
@@ -4458,7 +4398,7 @@ go("home");
 })();
 </script>
 
-<script src="ht-kit.js?v=20261220-44b"></script>
+<script src="ht-kit.js?v=20261221-45"></script>
 <script src="ht-errors.js"></script>
 <script>
 /* ===================== DÉFI DU JOUR + SÉRIE (ajouté) =====================
