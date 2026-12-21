@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Homemade TOEIC Trainer — Progress Core contract QA v45. */
+/* Homemade TOEIC Trainer — Progress Core contract QA v46. */
 import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
@@ -123,4 +123,16 @@ P.reset({preserveSettings:true});is(notifications>=1,'progress subscribers were 
 P.record('diagnostic',{status:'complete',done:24,total:24});
 eq(P.events().length,1,'event recording');is(P.events()[0].activity==='diagnostic','event activity');
 for(let i=0;i<100;i++)P.record('training',{i});is(P.events().length<=80,'event log is not bounded');
-console.log('Progress Core QA v45: PASS — 19 adapters, resume, completion, snapshot, reset and event log validated.');
+
+clear();
+put('ht_toeic_diagnostic_v3',{version:4,attempt:{index:7,completed:false},lastResult:{ok:18,n:24,listening:{ok:8,n:12},reading:{ok:10,n:12}}});
+eq(by('diagnostic').status,'in_progress','new attempt supersedes completion status');eq(by('diagnostic').done,7,'new attempt progress');eq(by('diagnostic').previousScore,18,'previous score retained');
+clear();put('l1toeic.v1',{global:{n:21},a11y:{text:'large'}});put('toeicSentenceBuilder_v1',{solved:7});storage.setItem('foreign-site-secret','leave-me-alone');
+const beforeRestore=P.snapshot();const bad=P.restoreSnapshot({'l1toeic.v1':'[]'});is(!bad.ok&&bad.reason==='invalid','invalid root rejected');eq(P.snapshot(),beforeRestore,'invalid backup modified existing storage');
+const incoming={'l1toeic.v1':JSON.stringify({global:{n:81},a11y:{text:'normal'}}),'toeicSentenceBuilder_v1':JSON.stringify({solved:15})};
+let failOnce=true;const failing={getItem:k=>storage.getItem(k),removeItem:k=>storage.removeItem(k),setItem:(k,v)=>{if(k==='toeicSentenceBuilder_v1'&&failOnce){failOnce=false;throw Error('quota')}storage.setItem(k,v)}};
+const failure=P.restoreSnapshot(incoming,failing);is(!failure.ok&&failure.reason==='rolled_back','restore rollback status');eq(P.snapshot(),beforeRestore,'rollback did not restore original snapshot');
+const success=P.restoreSnapshot(incoming);is(success.ok&&success.count===2,'restore success');eq(P.snapshot(),incoming,'restored snapshot differs');eq(storage.getItem('foreign-site-secret'),'leave-me-alone','restore touched unrelated key');
+is(!P.validStoredValue('ht_toeic_diagnostic_v3',JSON.stringify({version:4,attempt:{index:1,items:Array(24).fill(null),answers:[]}})),'corrupt diagnostic accepted');
+
+console.log('Progress Core QA v46: PASS — 19 adapters, resume, completion, snapshot, reset, event log and transactional restore validated.');
