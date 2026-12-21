@@ -171,7 +171,7 @@ let pron=text('prononciation-ecoute.html');if(pron){
   if(!pron.includes('Which stress pattern do you hear in record')||!pron.includes('RE-cord (noun)')||!pron.includes('re-CORD (verb)'))err('Pronunciation: stress prompts are not explicit enough');
   if(!pron.includes('weak:[')||!pron.includes('Weak forms & connected speech')||!pron.includes('scoreBoard')||!pron.includes('three fifty'))err('Pronunciation: weak-forms/number-trap/category-score expansion missing');else ok()
 }
-let backup=text('sauvegarde-progression.html');if(backup){if(!/VERSION=4/.test(backup)||!/HTProgress\.keys/.test(backup))err('Backup: P4 whitelist/version contract missing');if(/for\s*\([^)]*localStorage\.length/.test(backup))err('Backup: whole-origin localStorage export returned');else ok()}
+let backup=text('sauvegarde-progression.html');if(backup){if(!/VERSION=4/.test(backup)||!/HTProgress\.keys/.test(backup))err('Backup: P4 whitelist/version contract missing');if(!backup.includes('#reloadBtn[hidden]{display:none!important}'))err('Backup: reload button hidden until valid restore');if(/for\s*\([^)]*localStorage\.length/.test(backup))err('Backup: whole-origin localStorage export returned');else ok()}
 let sys=text('system-check.html');if(sys){if(!/Quality check v46/.test(sys)||!/homemade-toeic-v46/.test(sys)||!/Progression unifiée/.test(sys))err('System Check: v46/progress checks missing');if(!/__htcheck/.test(sys)||!/freshSeq/.test(sys))err('System Check: cache-busting deployment verification missing');if(/Aucune voix anglaise trouvée/.test(sys))err('System Check: speech synthesis false-negative wording returned');else ok()}
 
 // v30.9 live-dashboard coherence regressions.
