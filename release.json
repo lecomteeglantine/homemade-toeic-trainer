@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 49,
-  "name": "Official ETS Global resource links",
+  "release": 50,
+  "name": "TOEIC blanc intégral guidé et corrigé pas à pas",
   "date": "2026-12-21",
-  "notes": "Contextual links to official ETS resources, independently of exercises, assets and local progress. Existing content and storage keys preserved.",
+  "notes": "Separate guided mock test; existing exercises, simulations and storage keys preserved.",
   "questionBankAudit": {
     "source_questions": 246,
     "linguistic_audit": 246,
@@ -33,7 +33,7 @@
     "individualDistractors": 228
   },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v49",
+  "serviceWorkerCache": "homemade-toeic-v50",
   "part6": {
     "version": 1,
     "packs": 15,
@@ -134,5 +134,22 @@
     "version": 1,
     "parts": 7,
     "externalLinks": true
+  },
+  "guidedMock": {
+    "version": 1,
+    "questions": 200,
+    "partCounts": [
+      6,
+      25,
+      39,
+      30,
+      30,
+      16,
+      54
+    ],
+    "photos": 6,
+    "progressKey": "toeicGuidedMock_v1",
+    "indicativeScore": true,
+    "browserSpeech": true
   }
 }
