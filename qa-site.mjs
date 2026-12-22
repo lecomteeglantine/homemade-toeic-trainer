@@ -639,4 +639,5 @@ try{
   ok();
 }catch(e){err('V49 ETS resources: '+e.message)}
 {const guided=spawnSync(process.execPath,["qa-guided.mjs"],{cwd:ROOT,encoding:"utf8"});if(guided.status!==0)err("Guided mock QA: "+guided.stderr);else ok()}
+{const mobile=spawnSync(process.execPath,["qa-guided-mobile.mjs"],{cwd:ROOT,encoding:"utf8",timeout:60000});if(mobile.status!==0)err("Guided mobile QA: "+(mobile.stderr||mobile.error));else {console.log(mobile.stdout.trim());if(mobile.stdout.includes("MOBILE QA PASS"))ok()}}
 console.log(`\nHomemade TOEIC Trainer QA v51`);console.log(`Checks passed: ${checks}`);if(warnings.length){console.log(`Warnings (${warnings.length}):`);warnings.forEach(x=>console.log('  ⚠ '+x))}if(errors.length){console.error(`Errors (${errors.length}):`);errors.forEach(x=>console.error('  ✖ '+x));process.exit(1)}console.log('Result: PASS — no blocking regression found.');
