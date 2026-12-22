@@ -33,5 +33,12 @@ try{
  await evaluate(`(()=>{const next=()=>[...document.querySelectorAll('button')].find(x=>/Question suivante|Voir mon bilan/.test(x.textContent));next().click();for(let i=1;i<200;i++){document.querySelector('.option').click();next().click()}return document.querySelectorAll('.skill-card').length})()`).then(n=>assert.equal(n,11));
  for(const w of [360,390,430]){await width(w);await waitFor("innerWidth==="+w);assert.equal(await fits("result "+w),w)}
  assert.ok(await evaluate("!!document.querySelector('.skill-card a[href*=\"youtube.com\"]')"));
+ await send("Page.navigate",{url:"http://127.0.0.1:"+server.address().port+"/adaptive-revision.html"});await waitFor("!!document.querySelector('#adaptive-app .tiles')");await width(390);await waitFor("innerWidth===390");await fits("adaptive home");
+ assert.ok(await evaluate("document.querySelector('#adaptive-app').textContent.includes('Diagnostic importé')"));
+ await evaluate(`[...document.querySelectorAll('.tiles article')].find(x=>x.querySelector('h3')?.textContent==='Nature des mots et syntaxe').querySelector('button').click()`);await fits("adaptive lesson");
+ await evaluate(`[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Commencer le mini-test')).click()`);await waitFor("!!document.querySelector('.choices button')");await fits("adaptive question");await evaluate("document.querySelector('.choices button').click()");await send("Page.reload");await waitFor("!!document.querySelector('.choices button')");assert.ok(await evaluate("document.querySelector('#adaptive-app h2').textContent.includes('2/5')"));
+ await evaluate(`(()=>{for(let i=1;i<5;i++)document.querySelector('.choices button').click();return document.querySelectorAll('#adaptive-app article').length})()`).then(n=>assert.equal(n,5));
+ for(const w of [360,390,430]){await width(w);await waitFor("innerWidth==="+w);assert.equal(await fits("adaptive correction "+w),w)}
+ console.log("ADAPTIVE MOBILE QA PASS: import, lesson, mini-test, reload, correction, 360/390/430 CSS px.");
  console.log("MOBILE QA PASS: real Chromium 360/390/430 CSS px; photo, answer, reload and competency results without horizontal overflow.");
 }finally{socket?.close();child.kill();server.close();try{fs.rmSync(dir,{recursive:true,force:true})}catch{}}
