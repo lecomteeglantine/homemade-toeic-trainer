@@ -224,3 +224,7 @@ La vidéothèque référence 36 vidéos TOEIC gratuites (281 passages horodatés
 Deuxième enrichissement : stratégies Listening et Part 6, grammaire ciblée, faux amis et vocabulaire professionnel. Les icônes de vocabulaire utilisent des correspondances exactes ; les thèmes renvoient uniquement aux passages pertinents.
 
 Troisième enrichissement : accents TOEIC, pièges sonores, exemples de compréhension d’heures et de quantités, pronoms relatifs, dénombrables, adjectifs en -ed/-ing, et exercices de grammaire. Les modules Pronunciation & Listening et Survival Island ont leurs propres liens, sans cours IELTS ni cours générique. Les sous-thèmes non documentés ne reçoivent pas de lien artificiel.
+
+## V53 — TOEIC blanc sans guidage
+
+200 original questions, 45-minute Listening and 75-minute Reading limits, single user-triggered playback per group, no hints or correction until submission, indicative linear score and detailed individual feedback. Existing generated photographs are reused with new statements. The exam has distinct local storage and the adaptive pathway imports the latest completed mock; incomplete/failed audio limits import to Reading. Browser voices are device-dependent and the test is not officially calibrated.

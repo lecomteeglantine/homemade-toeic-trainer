@@ -295,7 +295,7 @@ function exposeDataAPI(){
 }
 function addUpdateNotice(){
   if(!onRoot()||!("serviceWorker" in navigator))return;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{try{if(sessionStorage.getItem('ht_sw_reloaded_v52'))return;sessionStorage.setItem('ht_sw_reloaded_v52','1');location.reload();}catch(e){}});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{try{if(sessionStorage.getItem('ht_sw_reloaded_v53'))return;sessionStorage.setItem('ht_sw_reloaded_v53','1');location.reload();}catch(e){}});
 }
 function init(){exposeDataAPI();cleanHomepageCopy();hardenReset();addUpdateNotice();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
@@ -352,20 +352,20 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 
 /* ============================================================
-   v52 — consolidated deployment bridge
+   v53 — consolidated deployment bridge
    Loads the shared progress contract on the legacy monolithic
    homepage, hard-disables legacy diagnostic/scoring entry points,
    and exposes one release/version contract to all pages.
    ============================================================ */
 (function(){"use strict";
-  window.HT=window.HT||{};HT.RELEASE=52;
+  window.HT=window.HT||{};HT.RELEASE=53;
   const root=()=>/(?:^|\/)homemade-toeic-trainer\/?(?:index\.html)?$/.test(location.pathname);
   const $=(s,r)=>(r||document).querySelector(s);
   function loadProgress(cb){
     if(window.HTProgress){cb&&cb();return;}
     let old=document.querySelector('script[data-ht-progress-core]');
     if(old){old.addEventListener('load',()=>cb&&cb(),{once:true});return;}
-    let s=document.createElement('script');s.src='progress-core.js?v=20261221-48';s.dataset.htProgressCore='1';s.async=false;s.onload=()=>cb&&cb();s.onerror=()=>{};(document.head||document.documentElement).appendChild(s);
+    let s=document.createElement('script');s.src='progress-core.js?v=20261222-53';s.dataset.htProgressCore='1';s.async=false;s.onload=()=>cb&&cb();s.onerror=()=>{};(document.head||document.documentElement).appendChild(s);
   }
   function scrub(){if(!root())return;
     const meta=document.querySelector('meta[name="description"]');if(meta)meta.content='Homemade TOEIC Trainer — entraînement pédagogique TOEIC Listening & Reading : mini-diagnostic, vocabulaire, prononciation, jeux et progression locale. Créé par Eglantine Lecomte. Non affilié à ETS Global.';

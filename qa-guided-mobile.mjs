@@ -39,6 +39,21 @@ try{
  await evaluate(`[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Commencer le mini-test')).click()`);await waitFor("!!document.querySelector('.choices button')");await fits("adaptive question");await evaluate("document.querySelector('.choices button').click()");await send("Page.reload");await waitFor("!!document.querySelector('.choices button')");assert.ok(await evaluate("document.querySelector('#adaptive-app h2').textContent.includes('2/5')"));
  await evaluate(`(()=>{for(let i=1;i<5;i++)document.querySelector('.choices button').click();return document.querySelectorAll('#adaptive-app article').length})()`).then(n=>assert.equal(n,5));
  for(const w of [360,390,430]){await width(w);await waitFor("innerWidth==="+w);assert.equal(await fits("adaptive correction "+w),w)}
+ await send("Page.navigate",{url:"http://127.0.0.1:"+server.address().port+"/exam-toeic.html"});await waitFor("!!document.querySelector('#app button')");await width(390);await waitFor("innerWidth===390");await fits("exam intro");
+ // Seed a genuine exam state, avoiding reliance on installed OS voice packs.
+ await evaluate(`(()=>{const s=HTExam.begin(HTExam.blank());localStorage.setItem(HTExam.key,JSON.stringify(s));return true})()`);await send("Page.reload");await waitFor("!!document.querySelector('#app img')?.naturalWidth");await fits("exam photo");
+ assert.ok(await evaluate("!document.querySelector('.hint,.correct,.incorrect,.panel') && [...document.querySelectorAll('.option')].every(b=>/^[ABCD]\\.$/.test(b.textContent))"));
+ await evaluate("document.querySelector('.option').click()");assert.ok(await evaluate("!!document.querySelector('.selected') && !document.querySelector('.correct,.incorrect')"));
+ await send("Page.reload");await waitFor("!!document.querySelector('.selected')");await fits("exam resumed");
+ await evaluate(`(()=>{let s=JSON.parse(localStorage.getItem(HTExam.key));HTExam.markPlayed(s,HTExamBank.groups[0].id);localStorage.setItem(HTExam.key,JSON.stringify(s));return true})()`);await send("Page.reload");await waitFor("document.querySelector('#play-once')?.disabled");
+ await evaluate(`(()=>{let s=JSON.parse(localStorage.getItem(HTExam.key));s.deadline=Date.now()-1;localStorage.setItem(HTExam.key,JSON.stringify(s));return true})()`);await send("Page.reload");await waitFor("document.querySelector('#app h2')?.textContent==='Listening terminé'");
+ await evaluate("document.querySelector('#app button').click()");await waitFor("!!document.querySelector('.number-grid')");await fits("exam reading");
+ await evaluate("document.querySelector('.option').click()");await evaluate("document.querySelector('.number-grid button:last-child').click()");await fits("exam multi-document");
+ await evaluate(`(()=>{let s=JSON.parse(localStorage.getItem(HTExam.key));s.deadline=Date.now()-1;localStorage.setItem(HTExam.key,JSON.stringify(s));return true})()`);await send("Page.reload");await waitFor("document.querySelector('#app h2')?.textContent==='Ton bilan indicatif'");
+ await evaluate("[...document.querySelectorAll('button')].find(x=>x.textContent==='Part 7').click()");await waitFor("!!document.querySelector('#review details')");await evaluate("document.querySelector('#review details').open=true");
+ for(const w of [360,390,430]){await width(w);await waitFor("innerWidth==="+w);assert.equal(await fits("exam correction "+w),w)}
+ await send("Page.navigate",{url:"http://127.0.0.1:"+server.address().port+"/adaptive-revision.html"});await waitFor("document.querySelector('#adaptive-app')?.textContent.includes('Reading uniquement')");await fits("exam adaptive import");
+ console.log("EXAM MOBILE QA PASS: photo, hidden corrections, selection, reload, single-play lock, expiration, Reading navigation, deferred feedback, adaptive import, 360/390/430 CSS px.");
  console.log("ADAPTIVE MOBILE QA PASS: import, lesson, mini-test, reload, correction, 360/390/430 CSS px.");
  console.log("MOBILE QA PASS: real Chromium 360/390/430 CSS px; photo, answer, reload and competency results without horizontal overflow.");
 }finally{socket?.close();child.kill();server.close();try{fs.rmSync(dir,{recursive:true,force:true})}catch{}}
