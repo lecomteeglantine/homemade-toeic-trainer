@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 52,
-  "name": "Adaptive revision pathway",
+  "release": 53,
+  "name": "Independent full-length timed mock",
   "date": "2026-12-22",
-  "notes": "Adaptive plans, spaced revision, 457 curated questions and 348 vocabulary cards; existing banks retained.",
+  "notes": "200 original exam questions, deferred correction, timed sections, separate local progress, adaptive import. Existing photographs reused.",
   "questionBankAudit": {
     "source_questions": 246,
     "linguistic_audit": 246,
@@ -33,7 +33,7 @@
     "individualDistractors": 228
   },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v52",
+  "serviceWorkerCache": "homemade-toeic-v53",
   "part6": {
     "version": 1,
     "packs": 15,
@@ -170,5 +170,26 @@
       14,
       30
     ]
+  },
+  "examMock": {
+    "version": 1,
+    "questions": 200,
+    "partCounts": [
+      6,
+      25,
+      39,
+      30,
+      30,
+      16,
+      54
+    ],
+    "sectionSeconds": [
+      2700,
+      4500
+    ],
+    "progressKey": "toeicExamMock_v1",
+    "browserSpeech": true,
+    "existingPhotos": 6,
+    "deferredCorrection": true
   }
 }
