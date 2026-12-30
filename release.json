@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 53,
-  "name": "Independent full-length timed mock",
-  "date": "2026-12-22",
-  "notes": "200 original exam questions, deferred correction, timed sections, separate local progress, adaptive import. Existing photographs reused.",
+  "release": 54,
+  "name": "Pilot audio integration",
+  "date": "2026-12-30",
+  "notes": "Integrates four recorded pilot exercises into the 200-question full-length mock. Existing photographs, deferred correction, timed sections, local progress and adaptive import are preserved.",
   "questionBankAudit": {
     "source_questions": 246,
     "linguistic_audit": 246,
@@ -33,7 +33,7 @@
     "individualDistractors": 228
   },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v53",
+  "serviceWorkerCache": "homemade-toeic-v54",
   "part6": {
     "version": 1,
     "packs": 15,
@@ -189,6 +189,8 @@
     ],
     "progressKey": "toeicExamMock_v1",
     "browserSpeech": true,
+    "recordedAudioFiles": 4,
+    "recordedAudioGroups": ["EXAM-001", "EXAM-007", "EXAM-032–EXAM-034", "EXAM-071–EXAM-073"],
     "existingPhotos": 6,
     "deferredCorrection": true
   }
