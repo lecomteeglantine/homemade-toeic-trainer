@@ -6,7 +6,7 @@ Live site: `https://lecomteeglantine.github.io/homemade-toeic-trainer/`
 
 ## Current release
 
-**Release 34 — 18 December 2026**
+**Release 54 — 30 December 2026**
 
 The trainer is local-first: learner progress is stored in the browser. No learner progress is sent to a server.
 
@@ -20,6 +20,7 @@ The short diagnostic reports raw performance (`/24`, Listening `/12`, Reading `/
 - `part6-text.html` / `part6-bank.js` / `part6-lab.js` — dedicated Part 6 Text Completion Lab: 12 original texts, 48 questions.
 - `part7-reading.html` / `part7-bank.js` — dedicated Part 7 Reading Lab with 9 original document packs and 36 questions.
 - `audio/diag-*.mp3` — 24 fixed listening files; every learner hears the same recording.
+- `audio/TOEIC_Pilot_*.mp3` — four recorded exercises attached to their exam-question groups; all other exam groups retain browser speech.
 - `scripts/generate-diagnostic-audio.py` — reproducible neural-audio build script.
 - `toeic-bank.js` — canonical shared TOEIC question/vocabulary bank.
 - `toeic-bank-fixes.js` — temporary compatibility shim; linguistic corrections are now consolidated in `toeic-bank.js`.
@@ -228,3 +229,7 @@ Troisième enrichissement : accents TOEIC, pièges sonores, exemples de compréh
 ## V53 — TOEIC blanc sans guidage
 
 200 original questions, 45-minute Listening and 75-minute Reading limits, single user-triggered playback per group, no hints or correction until submission, indicative linear score and detailed individual feedback. Existing generated photographs are reused with new statements. The exam has distinct local storage and the adaptive pathway imports the latest completed mock; incomplete/failed audio limits import to Reading. Browser voices are device-dependent and the test is not officially calibrated.
+
+## V54 — Audio pilote
+
+Four MP3 recordings are integrated into EXAM-001, EXAM-007, EXAM-032–034 and EXAM-071–073. Multi-question conversations and talks play once per group. Other groups keep the existing browser-speech behavior; pilot recordings are cached for offline use.

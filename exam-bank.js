@@ -3,8 +3,8 @@
 const questions=[],groups=[];const counts=[6,25,39,30,30,16,54];
 // Correct answer first in authoring format, then shuffle with a fixed, balanced per-part key.
 const keys=counts.map((n,p)=>{const alphabet=p===1?'ABC':'ABCD';let a=Array.from({length:n},(_,i)=>alphabet[i%alphabet.length]),seed=197+p*7919;for(let i=a.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a.join('')});
-function pack(part,title,support,rows,visual='',image=''){
- const group={id:'XG'+(groups.length+1),part,title,support,visual,image,ids:[]};groups.push(group);
+function pack(part,title,support,rows,visual='',image='',audio=''){
+ const group={id:'XG'+(groups.length+1),part,title,support,visual,image,audio,ids:[]};groups.push(group);
  for(const row of rows.trim().split('\n')){
   const [skill,stem,...pairs]=row.split('|');const opts=[],feedback=[];for(const p of pairs){const [option,why]=p.split('~');opts.push(option);feedback.push(why)}
   const n=questions.length+1, k=questions.filter(q=>q.part===part).length, target='ABCD'.indexOf(keys[part-1][k]);if(target<0||target>=opts.length)throw Error('Missing answer key '+part+' '+k);
@@ -12,8 +12,8 @@ function pack(part,title,support,rows,visual='',image=''){
   const q={id:'EXAM-'+String(n).padStart(3,'0'),n,part,group:group.id,skill,stem,opts:order.map(i=>opts[i]),answer:target,feedback:order.map(i=>feedback[i])};questions.push(q);group.ids.push(q.id)
  }
 }
-const photo=(i,row)=>pack(1,'Photograph','','observation|Which statement best describes the photograph?|'+row,'','images/guided/photo-'+i+'.jpg');
-photo(1,`A chair is pulled away from the desk.~La chaise est en retrait du bureau.|The woman is looking out of the window.~Son regard est dirigé vers le document.|The plants have been taken outside.~Les plantes sont à l’intérieur.|A computer screen is facing the woman.~L’ordinateur est fermé.`);
+const photo=(i,row,audio='')=>pack(1,'Photograph','','observation|Which statement best describes the photograph?|'+row,'','images/guided/photo-'+i+'.jpg',audio);
+photo(1,`A chair is pulled away from the desk.~La chaise est en retrait du bureau.|The woman is looking out of the window.~Son regard est dirigé vers le document.|The plants have been taken outside.~Les plantes sont à l’intérieur.|A computer screen is facing the woman.~L’ordinateur est fermé.`,'audio/TOEIC_Pilot_Part1_Office.mp3');
 photo(2,`A pallet jack is positioned in front of some boxes.~Le transpalette est au premier plan devant les cartons.|The boxes are being delivered by a lorry.~Aucun camion ni livraison en cours visible.|A ladder is leaning against the shelves.~Aucune échelle appuyée visible.|The floor is covered with loose papers.~Le sol est dégagé.`);
 photo(3,`A plant has been placed on the table.~Une plante en pot occupe la table.|A woman is standing beside the door.~La femme est assise.|The men are shaking hands.~Ils ne se serrent pas la main.|The chairs are being moved into a row.~Les personnes sont assises autour de la table.`);
 photo(4,`There are some seats along the windows.~Des bancs sont disposés le long des fenêtres.|One traveller is pushing a shopping trolley.~Ils tirent des valises.|A woman is seated next to a suitcase.~Elle marche.|The floor is being swept.~Personne ne balaie.`);
@@ -44,8 +44,8 @@ Didn't the technician replace the battery?|He only cleaned the contacts.~Rectifi
 How far is the depot from here?|It's a ten-minute drive.~Distance exprimée par le temps du trajet.|It closes at ten.~Heure de fermeture.|We deposited the cash.~Deposit signifie déposer de l’argent.
 Would you rather take the early shift?|I'd prefer to start at noon.~Exprime une préférence opposée.|The shift key is broken.~Shift désigne une touche du clavier.|We started the engine.~Action passée sans préférence.
 There's a typo in the product catalogue.|I'll correct it before it goes to print.~Propose de corriger avant impression.|The product is out of stock.~Disponibilité produit, pas faute.|I typed for twenty minutes.~Durée de frappe, pas solution.`;
-for(const r of p2.split('\n')){let [stem,...opts]=r.split('|');pack(2,'Question–Response',stem,'response|'+stem+'|'+opts.join('|'))}
-const talk=(part,title,script,rows,visual='')=>pack(part,title,script,rows,visual);
+for(const [i,r] of p2.split('\n').entries()){let [stem,...opts]=r.split('|');pack(2,'Question–Response',stem,'response|'+stem+'|'+opts.join('|'),'','',i===0?'audio/TOEIC_Pilot_Part2_Signed_Contracts.mp3':'')}
+const talk=(part,title,script,rows,visual='',audio='')=>pack(part,title,script,rows,visual,'',audio);
 talk(3,'Fabric samples',`Woman: I'm calling from Arlen Interiors. Your fabric samples arrived, but the pale green one is missing.
 Man: I'm sorry. It's temporarily unavailable. The mill is sending us another batch on Wednesday.
 Woman: Our designer needs to make a decision on Thursday morning.
@@ -53,7 +53,7 @@ Man: I'll reserve a sample and arrange an overnight delivery. There's no charge 
 Woman: That should give us just enough time.`,`
 detail|What is missing from the delivery?|A green fabric sample~Elle précise la couleur manquante.|A furniture leg~Aucune pièce de meuble.|A design catalogue~Aucun catalogue mentionné.|An invoice~Aucune facture.
 inference|What is the woman's main concern?|Meeting a decision deadline~Le choix doit être fait jeudi matin.|Paying for a replacement~L’envoi est gratuit.|Changing the colour scheme~Elle veut recevoir l’échantillon prévu.|Finding a designer~Un designer travaille déjà sur le projet.
-detail|What does the man offer to do?|Send the sample by overnight delivery~Il propose un envoi express.|Visit the design studio~Aucune visite proposée.|Refund the entire order~Aucun remboursement intégral.|Contact the designer directly~Il parle de l’expédition.`);
+detail|What does the man offer to do?|Send the sample by overnight delivery~Il propose un envoi express.|Visit the design studio~Aucune visite proposée.|Refund the entire order~Aucun remboursement intégral.|Contact the designer directly~Il parle de l’expédition.`, '', 'audio/TOEIC_Pilot_Part3_Fabric_Samples.mp3');
 talk(3,'A refurbished office',`Man: Have you seen the new break room? The contractors finished yesterday.
 Woman: Yes, the cupboards look great. But the coffee machine won't fit under them.
 Man: We could move it to the counter by the sink, but that space is reserved for the microwave.
@@ -146,7 +146,7 @@ detail|What will the man do immediately?|Post a notice on the ramp~Il annonce ce
 talk(4,'Library message',`Thank you for calling the Westbrook Business Library. Our reference collection is currently being moved to the first floor. Until Tuesday, access to printed directories will be by appointment only. Please request the title you need through our online form at least one working day before your visit. The study rooms and newspapers downstairs remain available as usual. If you have booked a meeting room, you do not need to make any changes to your booking.`,`
 detail|What is being moved?|The reference collection~Les ouvrages de référence changent d’étage.|The meeting rooms~Aucun déplacement.|The newspaper collection~Accessible normalement.|The library entrance~Pas de changement.
 conditions|What is required to consult printed directories?|An advance appointment through an online form~Rendez-vous demandé au moins un jour ouvré avant.|A new membership card~Aucune carte supplémentaire.|A fee paid at reception~Aucun paiement.|A telephone reservation on the same day~La demande est en ligne et anticipée.
-detail|Which service remains unchanged?|The study rooms~Elles restent accessibles.|Access to printed directories~Accès temporairement sur rendez-vous.|The location of reference books~Ils sont déplacés.|The opening of the first floor collection~En cours de transfert.`);
+detail|Which service remains unchanged?|The study rooms~Elles restent accessibles.|Access to printed directories~Accès temporairement sur rendez-vous.|The location of reference books~Ils sont déplacés.|The opening of the first floor collection~En cours de transfert.`, '', 'audio/TOEIC_Pilot_Part4_Library_Message.mp3');
 talk(4,'Safety briefing',`Before using the new cutting machine, please check that the protective screen is locked into position. Even experienced operators must complete today's demonstration, as the controls differ from those on our older machine. Your access card will be activated only after a supervisor has signed your training record. If you notice an unusual noise or vibration during operation, use the emergency stop and contact maintenance. Do not attempt to adjust any internal components yourself.`,`
 inference|What is the purpose of the talk?|To explain safe use of a new machine~Consignes pour écran, formation et arrêt.|To advertise a training company~Pas de publicité.|To recruit maintenance staff~Pas de recrutement.|To announce a factory closure~Pas de fermeture.
 conditions|When is an access card activated?|After supervisor approval of the training record~Condition explicite.|As soon as the employee arrives~L’arrivée ne suffit pas.|Before the demonstration~La démonstration est obligatoire.|After buying a machine~Aucun achat individuel.
