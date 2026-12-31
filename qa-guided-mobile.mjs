@@ -11,7 +11,7 @@ const chrome=["google-chrome","google-chrome-stable","chromium","chromium-browse
 if(!chrome){console.log("MOBILE QA SKIPPED: no runnable Chromium on this runner.");process.exit(0)}
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),"toeic-mobile-"));
 const server=http.createServer((req,res)=>{const file=path.resolve(root,"."+new URL(req.url,"http://127.0.0.1").pathname);if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404).end();return}
-const type={".html":"text/html; charset=utf-8",".js":"application/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".jpg":"image/jpeg"}[path.extname(file)]||"application/octet-stream";res.setHeader("Content-Type",type);fs.createReadStream(file).pipe(res)});
+const type={".html":"text/html; charset=utf-8",".js":"application/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".jpg":"image/jpeg",".webp":"image/webp"}[path.extname(file)]||"application/octet-stream";res.setHeader("Content-Type",type);fs.createReadStream(file).pipe(res)});
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
 const child=spawn(chrome,["--headless=new","--no-sandbox","--disable-gpu","--disable-dev-shm-usage","--remote-debugging-port=0","--user-data-dir="+dir,"about:blank"],{stdio:"ignore"});
 let socket;const delay=ms=>new Promise(r=>setTimeout(r,ms));
