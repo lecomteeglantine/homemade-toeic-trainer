@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Homemade TOEIC Trainer — zero-regression QA v54. No dependencies. */
+/* Homemade TOEIC Trainer — zero-regression QA v55. No dependencies. */
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -15,7 +15,7 @@ const files=walk(ROOT), rel=p=>path.relative(ROOT,p).replaceAll(path.sep,'/');
 // Nested HTML files under asset folders (for example images/index.html) are not site routes;
 // resolving their relative href/src values as pages creates false missing-asset failures.
 const html=files.filter(f=>/\.html?$/i.test(f)&&path.dirname(f)===ROOT), js=files.filter(f=>/\.js$/i.test(f)&&!f.endsWith('qa-site.mjs'));
-const nestedHtml=files.filter(f=>/\.html?$/i.test(f)&&path.dirname(f)!==ROOT);if(nestedHtml.length)warn(`nested HTML ignored as non-route: ${nestedHtml.map(rel).join(', ')}`);
+const nestedHtml=files.filter(f=>/\.html?$/i.test(f)&&path.dirname(f)!==ROOT);
 function cleanRef(v){return v.split('#')[0].split('?')[0].trim()}
 function localTarget(from,v){v=cleanRef(v);if(!v||v==='#'||/^(?:https?:|mailto:|tel:|data:|blob:|javascript:)/i.test(v)||/[${}<>]/.test(v))return null;let t=v.startsWith('/')?path.join(ROOT,v.replace(/^\/+/,'')):path.resolve(path.dirname(from),v);if(v.endsWith('/'))t=path.join(t,'index.html');return t}
 // JS files syntax
@@ -26,11 +26,15 @@ for(const f of html){const t=fs.readFileSync(f,'utf8');const markup=t.replace(/<
   const refs=[];for(const m of markup.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/gi))refs.push(m[1]);
   for(const v of refs){const target=localTarget(f,v);if(!target)continue;if(!fs.existsSync(target)){const ext=path.extname(cleanRef(v)).toLowerCase();if(['.html','.js','.css','.json','.webmanifest','.svg','.png','.jpg','.jpeg','.webp','.mp3','.wav'].includes(ext))err(`${rel(f)}: missing local asset ${v}`)}else ok()}
 }
+// Nested HTML is not a site route (asset folders may contain examples); still verify its
+// markup IDs and inline JavaScript so these files remain covered without resolving routes
+// relative to an asset directory.
+for(const f of nestedHtml){const t=fs.readFileSync(f,'utf8'),markup=t.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,'');const ids=[...markup.matchAll(/\bid\s*=\s*["']([^"']+)["']/gi)].map(m=>m[1]),dup=[...new Set(ids.filter((x,i)=>ids.indexOf(x)!==i))];if(dup.length)err(`${rel(f)}: duplicate id(s): ${dup.join(', ')}`);else ok();for(const m of t.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){if(/\bsrc\s*=/i.test(m[1])||/type\s*=\s*["'](?:application\/ld\+json|application\/json)["']/i.test(m[1]))continue;try{new Function(m[2]);ok()}catch(e){err(`${rel(f)}: inline script syntax error: ${e.message}`)}}}
 // Manifest
 try{const mf=JSON.parse(fs.readFileSync(path.join(ROOT,'manifest.webmanifest'),'utf8'));if(mf.orientation!=='any')err('manifest.webmanifest: orientation must be any');for(const i of mf.icons||[]){if(!fs.existsSync(path.join(ROOT,i.src)))err(`manifest: missing icon ${i.src}`)}ok()}catch(e){err(`manifest.webmanifest invalid: ${e.message}`)}
 // Service worker
-try{const sw=fs.readFileSync(path.join(ROOT,'sw.js'),'utf8');if(!/homemade-toeic-v54/.test(sw))err('sw.js: expected cache homemade-toeic-v54');if(!/NETWORK_FIRST/.test(sw)||!/ht-kit\.js/.test(sw)||!/progress-core\.js/.test(sw))err('sw.js: critical deployment files must use network-first refresh');for(const m of sw.matchAll(/["']\.\/([^"']+)["']/g)){const u=m[1].split(/[?#]/)[0];if(u==='')continue;const f=path.join(ROOT,u);if(!fs.existsSync(f))err(`sw.js: cached file missing from repository: ${u}`)}ok()}catch(e){err(`sw.js check failed: ${e.message}`)}
-try{const r=JSON.parse(fs.readFileSync(path.join(ROOT,'release.json'),'utf8'));if(r.release!==54)err(`release.json: expected release 54, found ${r.release}`);if(r.serviceWorkerCache!=='homemade-toeic-v54')err('release.json: service worker cache metadata mismatch');if(r.progressCore!==1)err('release.json: Progress Core v1 metadata missing');ok()}catch(e){err(`release.json invalid: ${e.message}`)}
+try{const sw=fs.readFileSync(path.join(ROOT,'sw.js'),'utf8');if(!/homemade-toeic-v55/.test(sw))err('sw.js: expected cache homemade-toeic-v55');if(!/NETWORK_FIRST/.test(sw)||!/ht-kit\.js/.test(sw)||!/progress-core\.js/.test(sw))err('sw.js: critical deployment files must use network-first refresh');for(const m of sw.matchAll(/["']\.\/([^"']+)["']/g)){const u=m[1].split(/[?#]/)[0];if(u==='')continue;const f=path.join(ROOT,u);if(!fs.existsSync(f))err(`sw.js: cached file missing from repository: ${u}`)}ok()}catch(e){err(`sw.js check failed: ${e.message}`)}
+try{const r=JSON.parse(fs.readFileSync(path.join(ROOT,'release.json'),'utf8'));if(r.release!==55)err(`release.json: expected release 55, found ${r.release}`);if(r.serviceWorkerCache!=='homemade-toeic-v55')err('release.json: service worker cache metadata mismatch');if(r.progressCore!==1)err('release.json: Progress Core v1 metadata missing');ok()}catch(e){err(`release.json invalid: ${e.message}`)}
 try{const pc=fs.readFileSync(path.join(ROOT,'progress-core.js'),'utf8');if(!/global\.HTProgress=api/.test(pc)||!/EVENT_KEY="htoeic_progress_events_v1"/.test(pc))err('progress-core.js: public contract missing');ok()}catch(e){err(`progress-core.js check failed: ${e.message}`)}
 const PROGRESS_PAGES=["exam-toeic.html",'diagnostic-toeic.html','sauvegarde-progression.html','flashcards.html','constructeur-de-phrases.html','prononciation-ecoute.html','corporate-mysteries.html','successful-toeic-kingdom.html','survival-island-listening.html','zombie-prepositions-survival.html','escape-game-toeic.html','detective-game.html','grammar-time-machine.html','phrasal-verb-city.html','modal-galaxy-explorer.html','part7-reading.html','part6-text.html','system-check.html'];for(const n of PROGRESS_PAGES){const t=path.join(ROOT,n);if(!fs.existsSync(t)){err(`P4: supported page missing ${n}`);continue}const c=fs.readFileSync(t,'utf8');if(!/progress-core\.js/.test(c))err(`P4: ${n} does not load progress-core.js`);else ok()}
 // Shared bank: raw structural checks + post-fix quality checks.
@@ -116,7 +120,7 @@ try{const sandbox={window:{},document:undefined,Set,Map,Array,String,Object,RegE
 // Known high-risk regressions.
 function text(name){const f=path.join(ROOT,name);return fs.existsSync(f)?fs.readFileSync(f,'utf8'):''}
 // Runtime linguistic layer must mirror the standalone audited patch.
-let kit=text('ht-kit.js');if(kit){if(!/sourceConsolidated:true/.test(kit)||!/questionsReviewed:246/.test(kit))err('ht-kit.js: v31 source-bank contract is missing');if(!/v53 — consolidated deployment bridge/.test(kit)||!/progress-core\.js/.test(kit)||!/HT\.RELEASE=54/.test(kit))err('ht-kit.js: v54 release contract is missing');else ok();if(!/ainsi que ce site ont été créés par Eglantine Lecomte, avec l'assistance de ChatGPT/.test(kit))err('ht-kit.js: requested footer credit is missing');else ok();if(!/ht_sw_reloaded_v54/.test(kit))err('ht-kit.js: service-worker reload marker is stale');else ok()}
+let kit=text('ht-kit.js');if(kit){if(!/sourceConsolidated:true/.test(kit)||!/questionsReviewed:246/.test(kit))err('ht-kit.js: v31 source-bank contract is missing');if(!/v53 — consolidated deployment bridge/.test(kit)||!/progress-core\.js/.test(kit)||!/HT\.RELEASE=55/.test(kit))err('ht-kit.js: v55 release contract is missing');else ok();if(!/ainsi que ce site ont été créés par Eglantine Lecomte, avec l'assistance de ChatGPT/.test(kit))err('ht-kit.js: requested footer credit is missing');else ok();if(!/ht_sw_reloaded_v55/.test(kit))err('ht-kit.js: service-worker reload marker is stale');else ok()}
 
 // Games, diagnostic and shared-tool regression checks.
 let kingdom=text('successful-toeic-kingdom.html');if(kingdom){if(/parseInt\s*\([^\n]{0,120}replace\(\/\[\^0-9\]/.test(kingdom))err('Successful Kingdom: old money parser returned');if(!/August/.test(kingdom)||!/December/.test(kingdom))err('Successful Kingdom: month list incomplete');if(!/serviceWorker\.register/.test(kingdom))err('Successful Kingdom: no service worker registration');else ok()}
@@ -172,7 +176,7 @@ let pron=text('prononciation-ecoute.html');if(pron){
   if(!pron.includes('weak:[')||!pron.includes('Weak forms & connected speech')||!pron.includes('scoreBoard')||!pron.includes('three fifty'))err('Pronunciation: weak-forms/number-trap/category-score expansion missing');else ok()
 }
 let backup=text('sauvegarde-progression.html');if(backup){if(!/VERSION=4/.test(backup)||!/HTProgress\.keys/.test(backup))err('Backup: P4 whitelist/version contract missing');if(!backup.includes('#reloadBtn[hidden]{display:none!important}'))err('Backup: reload button hidden until valid restore');if(/for\s*\([^)]*localStorage\.length/.test(backup))err('Backup: whole-origin localStorage export returned');else ok()}
-let sys=text('system-check.html');if(sys){if(!/Quality check v54/.test(sys)||!/homemade-toeic-v54/.test(sys)||!/Progression unifiée/.test(sys)||!/TOEIC_Pilot_Part4_Library_Message\.mp3/.test(sys))err('System Check: V54 release or pilot-audio checks missing');if(!/__htcheck/.test(sys)||!/freshSeq/.test(sys))err('System Check: cache-busting deployment verification missing');if(/Aucune voix anglaise trouvée/.test(sys))err('System Check: speech synthesis false-negative wording returned');else ok()}
+let sys=text('system-check.html');if(sys){if(!/Quality check v55/.test(sys)||!/homemade-toeic-v55/.test(sys)||!/Progression unifiée/.test(sys)||!/TOEIC_Pilot_Part4_Library_Message\.mp3/.test(sys)||!/toeic-part1-professional-kitchen\.webp/.test(sys))err('System Check: V55 release, Part 1 image or V54 pilot-audio checks missing');if(!/__htcheck/.test(sys)||!/freshSeq/.test(sys))err('System Check: cache-busting deployment verification missing');if(/Aucune voix anglaise trouvée/.test(sys))err('System Check: speech synthesis false-negative wording returned');else ok()}
 
 // v30.9 live-dashboard coherence regressions.
 {
@@ -642,4 +646,4 @@ try{
 {const mobile=spawnSync(process.execPath,["qa-guided-mobile.mjs"],{cwd:ROOT,encoding:"utf8",timeout:60000});if(mobile.status!==0)err("Guided mobile QA: "+(mobile.stderr||mobile.error));else {console.log(mobile.stdout.trim());if(mobile.stdout.includes("MOBILE QA PASS"))ok()}}
 {const a=spawnSync(process.execPath,["qa-adaptive.mjs"],{cwd:ROOT,encoding:"utf8",timeout:60000});if(a.status!==0)err("Adaptive QA: "+a.stderr);else {console.log(a.stdout.trim());ok()}}
 {const a=spawnSync(process.execPath,["qa-exam.mjs"],{cwd:ROOT,encoding:"utf8",timeout:60000});if(a.status!==0)err("Exam QA: "+a.stderr);else {console.log(a.stdout.trim());ok()}}
-console.log(`\nHomemade TOEIC Trainer QA v54`);console.log(`Checks passed: ${checks}`);if(warnings.length){console.log(`Warnings (${warnings.length}):`);warnings.forEach(x=>console.log('  ⚠ '+x))}if(errors.length){console.error(`Errors (${errors.length}):`);errors.forEach(x=>console.error('  ✖ '+x));process.exit(1)}console.log('Result: PASS — no blocking regression found.');
+console.log(`\nHomemade TOEIC Trainer QA v55`);console.log(`Checks passed: ${checks}`);if(warnings.length){console.log(`Warnings (${warnings.length}):`);warnings.forEach(x=>console.log('  ⚠ '+x))}if(errors.length){console.error(`Errors (${errors.length}):`);errors.forEach(x=>console.error('  ✖ '+x));process.exit(1)}console.log('Result: PASS — no blocking regression found.');
