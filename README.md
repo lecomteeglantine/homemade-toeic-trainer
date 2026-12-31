@@ -6,7 +6,7 @@ Live site: `https://lecomteeglantine.github.io/homemade-toeic-trainer/`
 
 ## Current release
 
-**Release 54 — 30 December 2026**
+**Release 55 — 31 December 2026**
 
 The trainer is local-first: learner progress is stored in the browser. No learner progress is sent to a server.
 
@@ -233,3 +233,9 @@ Troisième enrichissement : accents TOEIC, pièges sonores, exemples de compréh
 ## V54 — Audio pilote
 
 Four MP3 recordings are integrated into EXAM-001, EXAM-007, EXAM-032–034 and EXAM-071–073. Multi-question conversations and talks play once per group. Other groups keep the existing browser-speech behavior; pilot recordings are cached for offline use.
+
+## V55 — TOEIC blanc en conditions d’examen
+
+The six supplied Part 1 photographs are mapped in order to EXAM-001–006, with the requested A/B/C/D answer positions fixed and detailed French feedback for every option. EXAM-001 uses browser speech rather than the unrelated V54 office recording. Three V54 recordings remain associated with their original question groups.
+
+An explicit start click begins one continuous Listening sequence, capped at 45 minutes, followed by the 75-minute Reading section. Listening groups play once and advance automatically; saved answers and deadlines support resuming after reload. Reading supports question navigation, marked items, editable answers and timed/manual submission. The browser voice, listening timings and automatic transition still merit hands-on validation on supported devices.

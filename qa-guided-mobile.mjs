@@ -11,7 +11,7 @@ const chrome=["google-chrome","google-chrome-stable","chromium","chromium-browse
 if(!chrome){console.log("MOBILE QA SKIPPED: no runnable Chromium on this runner.");process.exit(0)}
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),"toeic-mobile-"));
 const server=http.createServer((req,res)=>{const file=path.resolve(root,"."+new URL(req.url,"http://127.0.0.1").pathname);if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404).end();return}
-const type={".html":"text/html; charset=utf-8",".js":"application/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".jpg":"image/jpeg"}[path.extname(file)]||"application/octet-stream";res.setHeader("Content-Type",type);fs.createReadStream(file).pipe(res)});
+const type={".html":"text/html; charset=utf-8",".js":"application/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".jpg":"image/jpeg",".webp":"image/webp"}[path.extname(file)]||"application/octet-stream";res.setHeader("Content-Type",type);fs.createReadStream(file).pipe(res)});
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
 const child=spawn(chrome,["--headless=new","--no-sandbox","--disable-gpu","--disable-dev-shm-usage","--remote-debugging-port=0","--user-data-dir="+dir,"about:blank"],{stdio:"ignore"});
 let socket;const delay=ms=>new Promise(r=>setTimeout(r,ms));
@@ -45,11 +45,22 @@ try{
  assert.ok(await evaluate("!document.querySelector('.hint,.correct,.incorrect,.panel') && [...document.querySelectorAll('.option')].every(b=>/^[ABCD]\\.$/.test(b.textContent))"));
  await evaluate("document.querySelector('.option').click()");assert.ok(await evaluate("!!document.querySelector('.selected') && !document.querySelector('.correct,.incorrect')"));
  await send("Page.reload");await waitFor("!!document.querySelector('.selected')");await fits("exam resumed");
- await evaluate(`(()=>{let s=JSON.parse(localStorage.getItem(HTExam.key));HTExam.markPlayed(s,HTExamBank.groups[0].id);localStorage.setItem(HTExam.key,JSON.stringify(s));return true})()`);await send("Page.reload");await waitFor("document.querySelector('#play-once')?.disabled");
- await evaluate(`(()=>{let s=JSON.parse(localStorage.getItem(HTExam.key));s.deadline=Date.now()-1;localStorage.setItem(HTExam.key,JSON.stringify(s));return true})()`);await send("Page.reload");await waitFor("document.querySelector('#app h2')?.textContent==='Listening terminé'");
- await evaluate("document.querySelector('#app button').click()");await waitFor("!!document.querySelector('.number-grid')");await fits("exam reading");
- await evaluate("document.querySelector('.option').click()");await evaluate("document.querySelector('.number-grid button:last-child').click()");await fits("exam multi-document");
- await evaluate(`(()=>{let s=JSON.parse(localStorage.getItem(HTExam.key));s.deadline=Date.now()-1;localStorage.setItem(HTExam.key,JSON.stringify(s));return true})()`);await send("Page.reload");await waitFor("document.querySelector('#app h2')?.textContent==='Ton bilan indicatif'");
+ await evaluate(`(()=>{let s=JSON.parse(localStorage.getItem(HTExam.key));if(!HTExam.markPlayed(s,HTExamBank.groups[0].id))throw Error("Audio lock failed");s.playbackGroup=null;localStorage.setItem(HTExam.key,JSON.stringify(s));return true})()`);
+ await send("Page.reload");
+ await waitFor("document.querySelector('#playback-status')?.textContent.includes('déjà écouté')");
+ await evaluate("[...document.querySelectorAll('#app button')].find(b=>b.textContent.startsWith('Reprendre le Listening')).click()");
+ await waitFor("document.querySelector('#playback-status')?.textContent.includes('ne sera pas rejoué')");
+ assert.ok(await evaluate("JSON.parse(localStorage.getItem(HTExam.key)).played.length===1 && JSON.parse(localStorage.getItem(HTExam.key)).playbackGroup===null"));
+ await evaluate(`(()=>{let s=JSON.parse(localStorage.getItem(HTExam.key));s.deadline=Date.now()-1;localStorage.setItem(HTExam.key,JSON.stringify(s));return true})()`);
+ await send("Page.reload");
+ await waitFor("!!document.querySelector('.number-grid')");
+ await fits("exam reading");
+ await evaluate("document.querySelector('.option').click()");
+ await evaluate("document.querySelector('.number-grid button:last-child').click()");
+ await fits("exam multi-document");
+ await evaluate(`(()=>{let s=JSON.parse(localStorage.getItem(HTExam.key));s.deadline=Date.now()-1;localStorage.setItem(HTExam.key,JSON.stringify(s));return true})()`);
+ await send("Page.reload");
+ await waitFor("document.querySelector('#app h2')?.textContent==='Résultats du TOEIC blanc'");
  await evaluate("[...document.querySelectorAll('button')].find(x=>x.textContent==='Part 7').click()");await waitFor("!!document.querySelector('#review details')");await evaluate("document.querySelector('#review details').open=true");
  for(const w of [360,390,430]){await width(w);await waitFor("innerWidth==="+w);assert.equal(await fits("exam correction "+w),w)}
  await send("Page.navigate",{url:"http://127.0.0.1:"+server.address().port+"/adaptive-revision.html"});await waitFor("document.querySelector('#adaptive-app')?.textContent.includes('Reading uniquement')");await fits("exam adaptive import");
