@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 58,
-  "name": "Dedicated revision workshops for 35 competencies",
+  "release": 59,
+  "name": "Personalised error journal and spaced review",
   "date": "2027-01-02",
-  "notes": "Adds dedicated lessons and ten targeted questions for each competency, with original professional scenarios, reuse of existing photographs and browser speech synthesis. Preserves prior banks and storage; methodological workshops measure knowledge, not examination performance.",
+  "notes": "Read-only projection of retained remediation history; spaced competency practice, error journal, 28 original self-corrected production tasks. Existing banks and history preserved.",
   "questionBankAudit": {
     "source_questions": 246,
     "linguistic_audit": 246,
@@ -64,7 +64,7 @@
     "localOnly": true,
     "dedicatedQuestionsPerCompetency": 10
   },
-  "serviceWorkerCache": "homemade-toeic-v58",
+  "serviceWorkerCache": "homemade-toeic-v59",
   "part6": {
     "version": 1,
     "packs": 15,
@@ -234,5 +234,19 @@
     ],
     "existingPhotos": 6,
     "deferredCorrection": true
+  },
+  "reviewPlanner": {
+    "competencies": 35,
+    "intervals": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ],
+    "retainedAttempts": 80,
+    "productionTasks": 28,
+    "minimumDistinctDays": 2,
+    "newStorageKey": false
   }
 }

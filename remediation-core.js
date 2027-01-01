@@ -171,10 +171,10 @@ function stateFor(id){
  if(errors||aids||omitted||practice.length)return "consolidate";
  return "not-evaluated"
 }
-function recordPractice(id,questions,answers,fresh,assisted=[]){
+function recordPractice(id,questions,answers,fresh,assisted=[],attemptId=null){
  const match=questions.map((q,i)=>({q,i})).filter(({q})=>practiceMatches(id,q));
  if(!match.length)return false;
- return record("adaptive-"+id,"practice",match.map(x=>x.q),match.map(x=>answers[x.i]),match.map((x,j)=>assisted.includes(x.i)?j:-1).filter(x=>x>=0),null,"practice-"+id+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),match.map((x,j)=>fresh.includes(x.i)?j:-1).filter(x=>x>=0),id)
+ return record("adaptive-"+id,"practice",match.map(x=>x.q),match.map(x=>answers[x.i]),match.map((x,j)=>assisted.includes(x.i)?j:-1).filter(x=>x>=0),null,attemptId||"practice-"+id+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),match.map((x,j)=>fresh.includes(x.i)?j:-1).filter(x=>x>=0),id)
 }
 function audit(){
  return Object.values(competency).map(c=>{const qs=pool(c.id),clips=[],A=g.HTAdaptive;for(const skill of adaptiveSkill[c.id]||[]){for(const [video,time] of A?.topics[skill]?.clips||[]){const v=g.HTVideoLibrary?.videos.find(x=>x.id===video),clip=v?.clips.find(x=>x.t===time);if(v&&clip&&!clips.some(x=>x.id===video&&x.t===time))clips.push({id:video,t:time,label:clip.label,lang:v.lang})}}
@@ -185,7 +185,7 @@ function appendReport(parent,questions,answers,source,assisted=[]){
  const report=summary(questions,answers,source,assisted),flagged=report.filter(x=>x.errors||x.assisted||x.unanswered),section=document.createElement("section"),title=document.createElement("h2"),intro=document.createElement("p");title.textContent="Analyse et révision personnalisées";intro.textContent="Les erreurs, réponses assistées et omissions sont séparées. Un résultat isolé indique une piste à confirmer, pas une difficulté durable; deux séries inédites réussies sans aide sont nécessaires pour confirmer une maîtrise.";section.append(title,intro);
  if(!flagged.length){const p=document.createElement("p");p.textContent="Aucune erreur, assistance ou omission observée dans cette activité. Les compétences non évaluées restent distinctes.";section.append(p)}
  for(const r of flagged.slice(0,6)){const c=competency[r.id],article=document.createElement("article"),h=document.createElement("h3"),p=document.createElement("p"),a=document.createElement("a");h.textContent=c.label;p.textContent=r.errors+" erreur(s) constatée(s) sur "+r.total+" question(s) · "+r.assisted+" assistée(s) · "+r.unanswered+" sans réponse. "+(r.errors===1?"Erreur unique à confirmer.":r.errors>1?"Plusieurs erreurs observées, à vérifier par la pratique.":"");a.textContent="Ouvrir la leçon et le mini-test ciblés →";a.href=c.href;article.append(h,p,a);section.append(article)}
- const details=document.createElement("details"),summaryNode=document.createElement("summary");summaryNode.textContent="Voir les 35 compétences, y compris celles non évaluées";details.append(summaryNode);for(const r of report){const c=competency[r.id],p=document.createElement("p");p.textContent=c.label+" — "+(r.total?r.correct+"/"+r.total+" correctes, "+r.errors+" erreurs, "+r.assisted+" assistée(s), "+r.unanswered+" sans réponse":"pas encore évaluée");details.append(p)}section.append(details);parent.append(section);return report
+ const details=document.createElement("details"),summaryNode=document.createElement("summary");summaryNode.textContent="Voir les 35 compétences, y compris celles non évaluées";details.append(summaryNode);for(const r of report){const c=competency[r.id],p=document.createElement("p");p.textContent=c.label+" — "+(r.total?r.correct+"/"+r.total+" correctes, "+r.errors+" erreurs, "+r.assisted+" assistée(s), "+r.unanswered+" sans réponse":"pas encore évaluée");details.append(p)}section.append(details);const journal=document.createElement("a");journal.textContent="Ouvrir mon carnet d’erreurs et mon calendrier de révision";journal.href="adaptive-revision.html?view=journal";section.append(journal);parent.append(section);return report
 }
 g.HTRemediation={key,competencies:competency,lessons,tagsFor,pool,select,summary,record,stateFor,stats,audit,recordPractice,appendReport,read};
 })(typeof window==="undefined"?globalThis:window);
