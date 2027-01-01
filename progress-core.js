@@ -11,7 +11,7 @@
     "zombieGrammarSurvival_v2","zombieGrammarSurvival_v1","detectiveAcademy_v2","detectiveAcademy_v1",
     "toeicEscapeGame_v2","toeicEscapeGame_v1","grammarTimeMachine_v2","grammarTimeMachine_v1",
     "phrasalVerbCity_v2","phrasalVerbCity_v1","modalGalaxyExplorer_v2","modalGalaxyExplorer_v1",
-    "toeicSentenceBuilder_v1","htt_pron","toeicPart7Lab_v1","toeicPart6Lab_v1","toeicListeningLab_v1","ht_accent","htoeic_speed_v1","toeicGuidedMock_v1","toeicAdaptive_v1","toeicExamMock_v1",EVENT_KEY
+    "toeicSentenceBuilder_v1","htt_pron","toeicPart7Lab_v1","toeicPart6Lab_v1","toeicListeningLab_v1","ht_accent","htoeic_speed_v1",    "toeicGuidedMock_v1","toeicAdaptive_v1","toeicExamMock_v1","toeicStudentProfile_v1","htoeic_error_skills_v1",EVENT_KEY
   ];
   function uniq(a){return Array.from(new Set(a));}
   function raw(key){try{return global.localStorage?global.localStorage.getItem(key):null}catch(e){return null}}
@@ -59,6 +59,7 @@
     var x;try{x=JSON.parse(v)}catch(e){return false}
     if(k==="htoeic_speed_v1")return typeof x==="number"&&Number.isFinite(x)&&x>0&&x<=2;
     if(k===EVENT_KEY)return Array.isArray(x)&&x.every(function(e){return isRecord(e)&&typeof e.activity==="string"&&typeof e.at==="string"});
+    if(k==="htoeic_error_skills_v1")return Array.isArray(x)&&x.length<=500&&x.every(function(e){return isRecord(e)&&typeof e.at==="string"&&typeof e.activity==="string"&&typeof e.skill==="string"&&typeof e.correct==="boolean"});
     if(!isRecord(x))return false;
     if(k==="l1toeic.v1"){
       if(x.a11y!=null&&!isRecord(x.a11y)||x.global!=null&&!isRecord(x.global)||x.mywords!=null&&!Array.isArray(x.mywords))return false;
@@ -79,6 +80,8 @@
       if(x.baseline!==null&&(!isRecord(x.baseline)||typeof x.baseline.stamp!=="string"||!isRecord(x.baseline.results)||!Object.entries(x.baseline.results).every(function(a){return sk.includes(a[0])&&metric(a[1])})))return false;
       if(x.session!==null){var a=x.session;if(!isRecord(a)||!sk.includes(a.skill)||!day(a.started)||!Array.isArray(a.ids)||a.ids.length<1||a.ids.length>5||!a.ids.every(id)||new Set(a.ids).size!==a.ids.length||!Array.isArray(a.answers)||a.answers.length>a.ids.length||!a.answers.every(function(i){return counter(i)&&i<4})||!Array.isArray(a.assisted)||a.assisted.length!==a.answers.length||!a.assisted.every(function(v){return typeof v==="boolean"})||!Array.isArray(a.fresh)||a.fresh.length!==a.ids.length||!a.fresh.every(function(v){return typeof v==="boolean"})||!Array.isArray(a.transcript)||!a.transcript.every(function(i){return counter(i)&&i<a.ids.length}))return false;}return true;
     }
+    if(k==="toeicStudentProfile_v1")return x.version===1&&typeof x.firstName==="string"&&typeof x.lastName==="string"&&typeof x.unknown==="boolean"&&Array.isArray(x.selected)&&x.selected.every(function(id){return typeof id==="string"})&&(x.lastScore===null||Number.isInteger(x.lastScore)&&x.lastScore>=10&&x.lastScore<=990)&&Number.isInteger(x.targetScore)&&x.targetScore>=10&&x.targetScore<=990;
+    if(k==="htoeic_error_skills_v1")return Array.isArray(x)&&x.length<=500&&x.every(function(e){return isRecord(e)&&typeof e.at==="string"&&typeof e.activity==="string"&&typeof e.skill==="string"&&typeof e.correct==="boolean"});
     if(k==="toeicGuidedMock_v1")return x.version===1&&(x.bankVersion==null||[1,2].includes(x.bankVersion))&&(x.accent==null||["auto","en-GB","en-US","en-CA","en-AU"].includes(x.accent))&&typeof x.active==="boolean"&&typeof x.transcription==="boolean"&&Number.isInteger(x.index)&&x.index>=0&&x.index<=200&&Array.isArray(x.answers)&&x.answers.length>=x.index&&x.answers.length<=Math.min(x.index+1,200)&&x.answers.every(function(a,i){return Number.isInteger(a)&&a>=0&&a<(i>=6&&i<31?3:4)})&&Array.isArray(x.history)&&x.history.length<=30&&x.history.every(function(h){return isRecord(h)&&typeof h.at==="string"&&Number.isFinite(h.score)&&h.score>=10&&h.score<=990&&Number.isInteger(h.l)&&h.l>=0&&h.l<=100&&Number.isInteger(h.r)&&h.r>=0&&h.r<=100});
     if(k==="toeicListeningLab_v1")return x.version===1&&isRecord(x.items)&&Object.values(x.items).every(function(i){return isRecord(i)&&Number.isInteger(i.attempts)&&i.attempts>0&&typeof i.lastCorrect==="boolean"});
     return true;
@@ -103,9 +106,9 @@
     }finally{recording=oldRecording;}
     lastSig={};notify("restore");return {ok:true,count:entries.length};
   }
-  function reset(opts){opts=opts||{};var preserve=opts.preserveSettings!==false,keep={};if(preserve){var r=obj(json("l1toeic.v1"));keep.a11y=r.a11y;keep.target=r.target;keep.dailyGoal=r.dailyGoal;keep.accent=raw("ht_accent");keep.speed=raw("htoeic_speed_v1");}
+  function reset(opts){opts=opts||{};var preserve=opts.preserveSettings!==false,keep={};if(preserve){var r=obj(json("l1toeic.v1"));keep.a11y=r.a11y;keep.target=r.target;keep.dailyGoal=r.dailyGoal;keep.accent=raw("ht_accent");keep.speed=raw("htoeic_speed_v1");keep.profile=raw("toeicStudentProfile_v1");}
     KEYS.forEach(function(k){try{global.localStorage&&global.localStorage.removeItem(k)}catch(e){}});
-    if(preserve&&global.localStorage){var root={};if(keep.a11y)root.a11y=keep.a11y;if(keep.target!=null)root.target=keep.target;if(keep.dailyGoal!=null)root.dailyGoal=keep.dailyGoal;try{global.localStorage.setItem("l1toeic.v1",JSON.stringify(root));if(keep.accent!=null)global.localStorage.setItem("ht_accent",keep.accent);if(keep.speed!=null)global.localStorage.setItem("htoeic_speed_v1",keep.speed)}catch(e){}}
+    if(preserve&&global.localStorage){var root={};if(keep.a11y)root.a11y=keep.a11y;if(keep.target!=null)root.target=keep.target;if(keep.dailyGoal!=null)root.dailyGoal=keep.dailyGoal;try{global.localStorage.setItem("l1toeic.v1",JSON.stringify(root));if(keep.accent!=null)global.localStorage.setItem("ht_accent",keep.accent);if(keep.speed!=null)global.localStorage.setItem("htoeic_speed_v1",keep.speed);if(keep.profile!=null)global.localStorage.setItem("toeicStudentProfile_v1",keep.profile)}catch(e){}}
     notify("reset");return true;
   }
   function activityForKey(key){var map={"l1toeic.v1":"training","ht_toeic_diagnostic_v3":"diagnostic","CORP_MYSTERIES_V2":"corporate","HT_TOEIC_KINGDOM_V1":"kingdom","HT_SURVIVAL_ISLAND_V1":"survival","zombieGrammarSurvival_v2":"zombie","detectiveAcademy_v2":"detective","toeicEscapeGame_v2":"escape","grammarTimeMachine_v2":"grammar","phrasalVerbCity_v2":"phrasal","modalGalaxyExplorer_v2":"modal","toeicSentenceBuilder_v1":"sentences","htt_pron":"pronunciation","toeicPart7Lab_v1":"part7","toeicPart6Lab_v1":"part6","toeicListeningLab_v1":"listening","toeicGuidedMock_v1":"guided","toeicAdaptive_v1":"adaptive","toeicExamMock_v1":"exam"};return map[key]||null}

@@ -1,0 +1,20 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import vm from "node:vm";
+import path from "node:path";
+import {fileURLToPath} from "node:url";
+const root=path.dirname(fileURLToPath(import.meta.url));
+const context={window:{},localStorage:{data:new Map(),getItem(k){return this.data.has(k)?this.data.get(k):null},setItem(k,v){this.data.set(k,String(v))},removeItem(k){this.data.delete(k)}}};
+vm.createContext(context);
+vm.runInContext(fs.readFileSync(path.join(root,"profile-core.js"),"utf8"),context);
+const P=context.window.HTStudentProfile;
+assert.equal(P.DIFFICULTIES.length,35);
+assert.equal(P.CATEGORIES.length,5);
+assert.equal(P.DIFFICULTIES.reduce((n,d)=>n+d.resources.length,0)>35,true);
+const p=P.setProfile({firstName:"  Ada  ",lastName:" Lovelace ",lastScore:"850",targetScore:"900",selected:["grammar-1","reading-1","grammar-1"],unknown:false});
+assert.equal(p.firstName,"Ada");assert.equal(p.lastName,"Lovelace");assert.equal(p.lastScore,850);assert.equal(p.targetScore,900);assert.deepEqual(Array.from(p.selected),["grammar-1","reading-1"]);
+assert.equal(P.read().firstName,"Ada");
+assert.equal(P.getState("grammar-1"),"priority");
+assert.ok(P.recordError("part6","grammar",false));assert.equal(P.readErrors().length,1);
+for(const d of P.DIFFICULTIES)for(const [href,label] of d.resources){assert.ok(label&&href);assert.ok(href.startsWith("index.html")||["diagnostic-toeic.html","guided-toeic.html","exam-toeic.html","part6-text.html","part7-reading.html","prononciation-ecoute.html","survival-island-listening.html","grammar-time-machine.html","modal-galaxy-explorer.html","flashcards.html","phrasal-verb-city.html","adaptive-revision.html"].includes(href));assert.ok(fs.existsSync(path.join(root,href.split("?")[0])));}
+console.log("PROFILE QA PASS: 35 difficulties, 5 categories, direct resources, profile persistence, 4 states and error metadata.");

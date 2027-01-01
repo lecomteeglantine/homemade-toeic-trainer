@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon profil — Homemade TOEIC Trainer</title><link rel="stylesheet" href="ht-kit.css">
+<style>
+:root{--blue:#245a82;--ink:#17243a;--line:#cdd8e3;--soft:#f5f8fc}*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font:16px/1.55 Arial,sans-serif}main{max-width:980px;margin:auto;padding:16px}section,article{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}h1,h2,h3{line-height:1.2}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field input{min-height:48px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:800}.item{display:flex;gap:10px;align-items:flex-start;margin:9px 0}.item input{width:20px;height:20px}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{min-height:48px;border:1px solid var(--blue);border-radius:10px;padding:10px 14px;background:#fff;color:var(--ink);font:inherit;font-weight:800;text-decoration:none;display:inline-flex;align-items:center}.primary{background:var(--blue);color:#fff}.muted{color:#5b6478}.links{display:flex;gap:7px;flex-wrap:wrap}.links a{border:1px solid var(--line);border-radius:9px;padding:7px 9px;text-decoration:none;color:var(--blue);background:var(--soft)}table{width:100%;border-collapse:collapse}th,td{text-align:left;border-bottom:1px solid var(--line);padding:8px;vertical-align:top}.matrix{overflow-x:auto}.priority{color:#9b342d;font-weight:800}.consolidate{color:#855800;font-weight:800}.mastered{color:#176630;font-weight:800}.unknown{color:#5b6478;font-weight:800}@media(max-width:640px){main{padding:10px}.grid{grid-template-columns:1fr}.actions{display:grid}.btn{justify-content:center}}
+</style></head><body><main>
+<nav><a href="index.html">← Accueil</a> · <a href="sauvegarde-progression.html">Sauvegarde</a></nav>
+<h1>Mon profil étudiant</h1>
+<section><h2>Informations personnelles</h2><div class="grid">
+<label class="field">Prénom<input id="firstName" autocomplete="given-name" maxlength="60"></label>
+<label class="field">Nom<input id="lastName" autocomplete="family-name" maxlength="80"></label>
+<label class="field">Dernier score TOEIC obtenu (facultatif)<input id="lastScore" type="number" min="10" max="990" step="5" inputmode="numeric"></label>
+<label class="field">Score TOEIC visé /990<input id="targetScore" type="number" min="10" max="990" step="5" value="800" inputmode="numeric"></label>
+</div><p class="muted" id="profileStatus" role="status"></p></section>
+<section><h2>Quelles difficultés te semblent prioritaires ?</h2><p class="muted">Sélectionne plusieurs réponses. Cette autoévaluation ne constitue pas un diagnostic.</p>
+<label class="item"><input id="unknownCheck" type="checkbox"><span><strong>Je ne sais pas encore quelles sont mes difficultés.</strong><br><span class="muted">Dans ce cas, commence par le mini-diagnostic facultatif.</span></span></label>
+<div id="categories"></div><div class="actions"><a class="btn" id="diagnosticLink" href="diagnostic-toeic.html">Faire le mini-diagnostic facultatif</a><button class="btn primary" id="saveProfile" type="button">Enregistrer mon profil</button><a class="btn" href="adaptive-revision.html">Voir mon parcours</a></div></section>
+<section><h2>Mes compétences</h2><p class="muted">Les quatre états sont séparés : les compétences non évaluées ne sont pas considérées comme maîtrisées.</p><div id="states"></div></section>
+<section><h2>Recommandations liées à mes difficultés</h2><div id="recommendations"></div></section>
+<section><h2>Inventaire de couverture pédagogique</h2><p class="muted">Cette matrice signale les ressources réellement disponibles. Les contenus précis absents restent à préparer dans une version ultérieure.</p><div class="matrix"><table><thead><tr><th>Difficulté</th><th>Leçons / exercices</th><th>Vidéos</th><th>Jeux</th><th>Progression</th><th>Contenu manquant</th></tr></thead><tbody id="coverage"></tbody></table></div></section>
+<footer class="muted">Original teaching resources created by Eglantine Lecomte. Les données restent sur cet appareil.</footer>
+</main><script src="progress-core.js?v=20261230-55"></script><script src="profile-core.js?v=20270101-56"></script><script>
+"use strict";
+const P=window.HTStudentProfile,p=P.read();
+function el(tag,txt,parent,cls){const n=document.createElement(tag);if(txt!==null)n.textContent=txt;if(cls)n.className=cls;if(parent)parent.append(n);return n}
+firstName.value=p.firstName||"";lastName.value=p.lastName||"";lastScore.value=p.lastScore||"";targetScore.value=p.targetScore||800;unknownCheck.checked=!!p.unknown;
+P.CATEGORIES.forEach(c=>{const d=document.createElement("details");d.open=c.id==="listening";const s=document.createElement("summary");s.textContent=c.title;d.append(s);c.items.forEach((text,i)=>{const id=c.id+"-"+(i+1),label=document.createElement("label");label.className="item";const input=document.createElement("input");input.type="checkbox";input.value=id;input.checked=(p.selected||[]).includes(id);const span=document.createElement("span");span.textContent=text;label.append(input,span);d.append(label)});categories.append(d)});
+function resources(d){const div=document.createElement("div");div.className="links";d.resources.forEach(r=>{const a=document.createElement("a");a.href=r[0];a.textContent=r[1];div.append(a)});return div}
+function renderPersonal(){
+  states.replaceChildren();recommendations.replaceChildren();
+  P.DIFFICULTIES.forEach(d=>{const st=P.getState(d.id),row=document.createElement("article"),strong=document.createElement("strong");strong.textContent=d.label+" — ";const state={priority:"À travailler en priorité",consolidate:"À consolider",mastered:"Maîtrisé","not-evaluated":"Pas encore évalué"}[st];const b=document.createElement("span");b.className=st==="not-evaluated"?"unknown":st;b.textContent=state;row.append(strong,b);states.append(row)});
+  const selected=P.read().selected||[];const items=selected.length?P.DIFFICULTIES.filter(d=>selected.includes(d.id)):P.DIFFICULTIES.filter(d=>P.getState(d.id)==="priority");
+  if(!items.length){el("p","Aucune recommandation ciblée pour le moment. Fais le mini-diagnostic ou travaille une activité pour commencer à évaluer tes compétences.",recommendations,"muted")}
+  items.slice(0,12).forEach(d=>{const row=document.createElement("article");el("h3",d.label,row);row.append(resources(d));recommendations.append(row)});
+  coverage.replaceChildren();
+  P.DIFFICULTIES.forEach(d=>{
+    const tr=document.createElement("tr"),category=d.category;
+    const content={
+      listening:["Listening Labs, leçons indexées","Vidéos TOEIC et Pronunciation","Survival Island","items individuels Listening Lab"],
+      grammar:["Grammaire TOEIC, Part 6","Vidéos grammaticales TOEIC","Grammar Time Machine, Zombies","statistiques Part 6"],
+      reading:["Part 6/7 Labs","Vidéos TOEIC","Lectures et jeux","statistiques Part 6/7"],
+      vocab:["Vocabulaire, My Words","Vidéos TOEIC ciblées","Phrasal Verb City","statistiques adaptatives"],
+    strategy:["Diagnostic, blancs guidés/examen","Vidéos TOEIC","Jeux pédagogiques","historique des résultats"]
+    }[category];
+    [d.label,content[0],content[1],content[2],content[3],"Données erreurs/skills granulaire incomplètes"].forEach((text,i)=>{const td=document.createElement(i?"td":"td");td.textContent=text;tr.append(td)});coverage.append(tr)
+  });
+}
+renderPersonal();
+saveProfile.onclick=()=>{const selected=[...document.querySelectorAll("#categories input:checked")].map(x=>x.value);const p=P.setProfile({firstName:firstName.value,lastName:lastName.value,lastScore:lastScore.value,targetScore:targetScore.value,selected,unknown:unknownCheck.checked});profileStatus.textContent="Profil enregistré localement. "+(p.unknown?"Le mini-diagnostic est recommandé.":"Les recommandations ont été mises à jour.");renderPersonal()};
+</script></body></html>
