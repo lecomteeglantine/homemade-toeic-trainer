@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 57,
-  "name": "Personalised error analysis and TOEIC remediation",
+  "release": 58,
+  "name": "Dedicated revision workshops for 35 competencies",
   "date": "2027-01-02",
-  "notes": "Adds a shared, local error-analysis pipeline for both 200-question TOEIC mocks and short simulations; separates errors, assistance and omissions; maps all 35 self-assessed difficulties to audited lessons and five-question remediation sets; preserves V56 profiles and prior progress.",
+  "notes": "Adds dedicated lessons and ten targeted questions for each competency, with original professional scenarios, reuse of existing photographs and browser speech synthesis. Preserves prior banks and storage; methodological workshops measure knowledge, not examination performance.",
   "questionBankAudit": {
     "source_questions": 246,
     "linguistic_audit": 246,
@@ -38,7 +38,12 @@
     "progressKey": "toeicStudentProfile_v1",
     "difficultyCount": 35,
     "categories": 5,
-    "competencyStates": ["priority", "consolidate", "mastered", "not-evaluated"],
+    "competencyStates": [
+      "priority",
+      "consolidate",
+      "mastered",
+      "not-evaluated"
+    ],
     "errorArchitectureKey": "htoeic_error_skills_v1",
     "directRecommendations": true
   },
@@ -47,11 +52,19 @@
     "attemptsKey": "htoeic_error_attempts_v1",
     "competencies": 35,
     "targetedQuestionsPerActivity": 5,
-    "sources": ["guided-mock", "exam-mock", "adaptive-mini-tests", "part-6-lab", "part-7-lab", "optional-diagnostic"],
+    "sources": [
+      "guided-mock",
+      "exam-mock",
+      "adaptive-mini-tests",
+      "part-6-lab",
+      "part-7-lab",
+      "optional-diagnostic"
+    ],
     "masteryRule": "two distinct unseen unassisted practice sets at 80 percent or above",
-    "localOnly": true
+    "localOnly": true,
+    "dedicatedQuestionsPerCompetency": 10
   },
-  "serviceWorkerCache": "homemade-toeic-v57",
+  "serviceWorkerCache": "homemade-toeic-v58",
   "part6": {
     "version": 1,
     "packs": 15,
@@ -213,7 +226,12 @@
     "resumableAttempts": true,
     "part1Photos": 6,
     "recordedAudioFiles": 4,
-    "recordedAudioGroups": ["EXAM-001", "EXAM-007", "EXAM-032–EXAM-034", "EXAM-071–EXAM-073"],
+    "recordedAudioGroups": [
+      "EXAM-001",
+      "EXAM-007",
+      "EXAM-032–EXAM-034",
+      "EXAM-071–EXAM-073"
+    ],
     "existingPhotos": 6,
     "deferredCorrection": true
   }
