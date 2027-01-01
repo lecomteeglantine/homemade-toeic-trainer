@@ -114,6 +114,7 @@ function tagsFor(q,source="exam"){
  return []
 }
 function practiceMatches(id,q){
+ if(q.target)return q.target===id;
  const part=Number(q.part),skill=q.skill,allowed=adaptiveSkill[id]||[];
  if(id==="listening-1")return part===1&&skill==="observation";
  if(id==="listening-2")return part===2&&skill==="response";
@@ -133,7 +134,8 @@ function practiceMatches(id,q){
 }
 function pool(id){
  const A=g.HTAdaptive;if(!A||!competency[id])return [];
- const candidates=A.items.filter(q=>practiceMatches(id,q)).sort((a,b)=>a.id.localeCompare(b.id)),out=[],groups=new Set();
+ const dedicated=A.items.filter(q=>q.target===id);
+ const candidates=(dedicated.length?dedicated:A.items.filter(q=>practiceMatches(id,q))).sort((a,b)=>a.id.localeCompare(b.id)),out=[],groups=new Set();
  for(const q of candidates){if(groups.has(q.group))continue;groups.add(q.group);out.push(q)}
  return out
 }
@@ -144,7 +146,7 @@ function unpack(item){return Array.isArray(item)?{questionId:item[0],skills:item
 function record(id,source,questions,answers,assisted=[],durationMs=null,attemptId=null,fresh=[],targetSkill=null){
  if(typeof id!=="string"||!["guided","exam","practice","simulation","diagnostic"].includes(source)||!Array.isArray(questions)||!Array.isArray(answers)||questions.length!==answers.length)return false;
  const db=read(),stamp=attemptId||source+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,9);if(db.attempts.some(x=>x.id===stamp))return true;
- const items=questions.map((q,i)=>{const omitted=!Number.isInteger(answers[i]),skills=tagsFor(q,source);if(omitted)skills.push("strategy-6");if(source==="practice"&&competency[targetSkill]&&!skills.includes(targetSkill))skills.push(targetSkill);return [String(q.id||q.n||i+1),skills,omitted?null:answers[i],!omitted&&Number.isInteger(q.answer)&&answers[i]===q.answer,assisted.includes(i),omitted,q.distractorTags?.[answers[i]]||null,fresh.includes(i)]});
+ const items=questions.map((q,i)=>{const omitted=!Number.isInteger(answers[i]),skills=q.target&&source==="practice"?[q.target]:tagsFor(q,source);if(omitted)skills.push("strategy-6");if(source==="practice"&&competency[targetSkill]&&!skills.includes(targetSkill))skills.push(targetSkill);return [String(q.id||q.n||i+1),skills,omitted?null:answers[i],!omitted&&Number.isInteger(q.answer)&&answers[i]===q.answer,assisted.includes(i),omitted,q.distractorTags?.[answers[i]]||null,fresh.includes(i)]});
  db.attempts.push({id:stamp,source,at:new Date().toISOString(),durationMs:Number.isFinite(durationMs)&&durationMs>=0?Math.round(durationMs):null,items});
  db.attempts=db.attempts.slice(-80);return write(db)
 }
@@ -156,14 +158,14 @@ function summary(questions,answers,source,assisted=[]){
 function stats(id){
  const exams=[],practice=[];for(const a of read().attempts){const matched=a.items.map(unpack).filter(x=>x.skills.includes(id));if(!matched.length)continue;if(a.source==="practice")practice.push({total:matched.length,correct:matched.filter(x=>x.correct&&!x.assisted&&x.fresh).length,fresh:matched.filter(x=>x.fresh&&!x.assisted).length,assisted:matched.filter(x=>x.assisted).length});else exams.push({total:matched.length,errors:matched.filter(x=>!x.omitted&&!x.correct).length,unanswered:matched.filter(x=>x.omitted).length,assisted:matched.filter(x=>x.assisted).length})}
  const A=g.HTAdaptive,old=A&&(()=>{try{return JSON.parse(localStorage.getItem(A.key)||"null")}catch(e){return null}})();
- for(const a of old?.history||[]){const matched=a.ids.map((qid,i)=>({q:A.byId[qid],answer:a.answers[i],assisted:a.assisted[i]})).filter(x=>x.q&&practiceMatches(id,x.q));if(!matched.length)continue;practice.push({total:matched.length,correct:matched.filter(x=>x.answer===x.q.answer&&!x.assisted).length,fresh:0,assisted:matched.filter(x=>x.assisted).length});}
+ for(const a of old?.history||[]){const matched=a.ids.map((qid,i)=>({q:A.byId[qid],answer:a.answers[i],assisted:a.assisted[i]})).filter(x=>x.q&&!x.q.target&&practiceMatches(id,x.q));if(!matched.length)continue;practice.push({total:matched.length,correct:matched.filter(x=>x.answer===x.q.answer&&!x.assisted).length,fresh:0,assisted:matched.filter(x=>x.assisted).length});}
  return {exams,practice}
 }
 function stateFor(id){
  if(!competency[id])return "not-evaluated";
  if((profile?.read().selected||[]).includes(id))return "priority";
  const {exams,practice}=stats(id),passed=practice.filter(x=>x.fresh>=5&&x.correct/x.fresh>=.8&&!x.assisted).length;
- if(passed>=2)return "mastered";
+ if(passed>=2&&!id.startsWith("strategy-"))return "mastered";
  const n=exams.reduce((t,x)=>t+x.total,0),errors=exams.reduce((t,x)=>t+x.errors,0),aids=exams.reduce((t,x)=>t+x.assisted,0),omitted=exams.reduce((t,x)=>t+x.unanswered,0);
  if(n>=3&&errors>=2&&errors/n>=.4)return "priority";
  if(errors||aids||omitted||practice.length)return "consolidate";
@@ -176,7 +178,7 @@ function recordPractice(id,questions,answers,fresh,assisted=[]){
 }
 function audit(){
  return Object.values(competency).map(c=>{const qs=pool(c.id),clips=[],A=g.HTAdaptive;for(const skill of adaptiveSkill[c.id]||[]){for(const [video,time] of A?.topics[skill]?.clips||[]){const v=g.HTVideoLibrary?.videos.find(x=>x.id===video),clip=v?.clips.find(x=>x.t===time);if(v&&clip&&!clips.some(x=>x.id===video&&x.t===time))clips.push({id:video,t:time,label:clip.label,lang:v.lang})}}
- return {...c,exerciseCount:qs.length,lessonCount:1,testCount:qs.length>=5?1:0,videoClips:clips,gameCount:0,coverage:qs.length>=5?"lesson-and-five-item-test":"lesson-only"}
+ return {...c,exerciseCount:qs.length,lessonCount:1,testCount:qs.length>=5?(qs[0]?.target?Math.floor(qs.length/5):1):0,videoClips:clips,gameCount:0,coverage:qs.length>=5?"lesson-and-five-item-test":"lesson-only"}
  })
 }
 function appendReport(parent,questions,answers,source,assisted=[]){
