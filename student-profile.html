@@ -40,7 +40,7 @@ function renderPersonal(){
       grammar:["Grammaire TOEIC, Part 6","Vidéos grammaticales TOEIC","Grammar Time Machine, Zombies","statistiques Part 6"],
       reading:["Part 6/7 Labs","Vidéos TOEIC","Lectures et jeux","statistiques Part 6/7"],
       vocab:["Vocabulaire, My Words","Vidéos TOEIC ciblées","Phrasal Verb City","statistiques adaptatives"],
-      strategy:["Diagnostic, blancs guidés/examen","Vidéos TOEIC","Jeux pédagogiques","historique des résultats"}
+    strategy:["Diagnostic, blancs guidés/examen","Vidéos TOEIC","Jeux pédagogiques","historique des résultats"]
     }[category];
     [d.label,content[0],content[1],content[2],content[3],"Données erreurs/skills granulaire incomplètes"].forEach((text,i)=>{const td=document.createElement(i?"td":"td");td.textContent=text;tr.append(td)});coverage.append(tr)
   });
