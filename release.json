@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 55,
-  "name": "Authentic exam listening and Part 1 photographs",
-  "date": "2026-12-31",
-  "notes": "Adds six mapped Part 1 photographs, fixed answer order and detailed French feedback; the exam Listening now plays groups once in sequence with 45/75-minute timed sections and resumable Reading navigation. V54 pilot MP3s remain in their original groups.",
+  "release": 56,
+  "name": "Personalised student profile and learning path",
+  "date": "2027-01-01",
+  "notes": "Adds a local student profile, 35-item self-assessment, direct personalised recommendations, a four-state competency model and a unified coverage inventory while preserving V55 exams and V54 pilot audio.",
   "questionBankAudit": {
     "source_questions": 246,
     "linguistic_audit": 246,
@@ -33,7 +33,16 @@
     "individualDistractors": 228
   },
   "progressCore": 1,
-  "serviceWorkerCache": "homemade-toeic-v55",
+  "studentProfile": {
+    "version": 1,
+    "progressKey": "toeicStudentProfile_v1",
+    "difficultyCount": 35,
+    "categories": 5,
+    "competencyStates": ["priority", "consolidate", "mastered", "not-evaluated"],
+    "errorArchitectureKey": "htoeic_error_skills_v1",
+    "directRecommendations": true
+  },
+  "serviceWorkerCache": "homemade-toeic-v56",
   "part6": {
     "version": 1,
     "packs": 15,
