@@ -243,3 +243,9 @@ An explicit start click begins one continuous Listening sequence, capped at 45 m
 ## V56 — Profil étudiant et parcours personnalisé
 
 Adds a local-only student profile and 35-item self-assessment. The homepage shows a compact personalised entry point, while the profile page lists existing direct resources, competency states and a coverage inventory. Profile and error metadata use `progress-core.js` so V55 exams, V54 recordings, guided practice, progress and backups remain compatible.
+
+## V57 — Analyse des erreurs et remédiation ciblée
+
+The guided and timed 200-question TOEIC mocks now feed a shared local analysis record. It keeps wrong answers, omissions, assisted Listening answers and selected distractors distinct; a single result is treated as provisional, and mastery requires two separate unseen, unassisted practice sets at 80% or higher. Part 6, Part 7, the existing A/B/C mini-diagnostic and adaptive mini-tests also contribute when their question metadata supports a useful competency association.
+
+All 35 profile difficulties now have an original French micro-lesson, an original professional-English example and a direct link to a five-question set drawn from the existing 457-item adaptive bank. `student-profile.html` computes an inventory of eligible questions and only counts existing, verified direct video clips; no game is presented as targeted coverage where none was verified. The V57 analysis is stored locally in `htoeic_error_attempts_v1`, included in the unified backup/restore contract, and does not replace older profile, exam or progress keys. The service worker cache and QA/System Check contracts are updated for offline use.

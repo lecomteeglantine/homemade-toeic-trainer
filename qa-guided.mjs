@@ -33,7 +33,7 @@ class N{
 }
 function frame(){const app=new N("div"),notice=new N("p"),all=n=>[n,...n.children.flatMap(all)],doc={createElement:t=>new N(t),getElementById:id=>id==="app"?app:id==="notice"?notice:all(app).find(n=>n.id===id)};
 const ctx={document:doc,localStorage:{getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v)},confirm:()=>true,addEventListener(){},scrollTo(){},HTVideoLibrary:video.window.HTVideoLibrary};
-ctx.window=ctx;vm.createContext(ctx);for(const file of ["progress-core.js","guided-bank.js","guided-skills.js","guided-runner.js"])vm.runInContext(read(file),ctx);
+ctx.window=ctx;vm.createContext(ctx);for(const file of ["progress-core.js","guided-bank.js","guided-skills.js","profile-core.js","remediation-core.js","guided-runner.js"])vm.runInContext(read(file),ctx);
 const find=t=>all(app).find(x=>x.textContent.startsWith(t)),click=t=>{let b=all(app).find(x=>x.tagName==="button"&&x.textContent.startsWith(t));assert.ok(b,t);assert.equal(b.disabled,false);b.click()};
 return {ctx,all:()=>all(app),find,click}}
 const get=()=>JSON.parse(data.get(storageKey));
@@ -42,5 +42,5 @@ data.set(storageKey,JSON.stringify({version:1,active:true,index:181,answers:Arra
 let f=frame();assert.ok(f.find("How much will Andrew's own breakfasts cost?"));f.click("B.");assert.equal(get().answers.length,182);f=frame();assert.ok(f.find("Bonne réponse !"));assert.equal(get().index,181);
 f.click("Recommencer");assert.equal(get().bankVersion,2);assert.equal(get().answers.length,0);
 const b=f.ctx.GuidedSkills.select(2).questions;for(let i=0;i<200;i++){f.click("ABCD"[(b[i].answer+1)%b[i].opts.length]+".");if(i===0){f=frame();assert.ok(f.find("Correction : réponse"))}f.click(i===199?"Voir mon bilan":"Question suivante")}
-assert.equal(get().history.length,1);assert.equal(get().history[0].score,10);assert.ok(f.find("Bilan par compétence"));assert.equal(f.all().filter(n=>n.className==="skill-card").length,11);assert.ok(f.all().some(n=>n.href?.includes("youtube.com/watch")));
+assert.equal(get().history.length,1);assert.equal(get().history[0].score,10);assert.ok(f.find("Bilan par compétence"));assert.ok(f.find("Analyse détaillée par compétence"));assert.ok(f.all().some(n=>n.href?.includes("adaptive-revision.html?competency=")));assert.equal(f.all().filter(n=>n.className==="skill-card").length,11);assert.ok(f.all().some(n=>n.href?.includes("youtube.com/watch")));
 f=frame();assert.equal(get().history.length,1);assert.ok(f.find("Bilan par compétence"));f.click("Nouvelle tentative");for(let i=0;i<200;i++){f.click("ABCD"[b[i].answer]+".");f.click(i===199?"Voir mon bilan":"Question suivante")};assert.equal(get().history[1].score,990);assert.ok(f.find("Bravo ! Aucune erreur"));console.log("Runner PASS: legacy resume, fresh bank, 400 simulated answers, scores 10/990 and 990/990, unique history and targeted links.");

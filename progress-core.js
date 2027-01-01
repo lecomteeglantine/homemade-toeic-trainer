@@ -11,7 +11,7 @@
     "zombieGrammarSurvival_v2","zombieGrammarSurvival_v1","detectiveAcademy_v2","detectiveAcademy_v1",
     "toeicEscapeGame_v2","toeicEscapeGame_v1","grammarTimeMachine_v2","grammarTimeMachine_v1",
     "phrasalVerbCity_v2","phrasalVerbCity_v1","modalGalaxyExplorer_v2","modalGalaxyExplorer_v1",
-    "toeicSentenceBuilder_v1","htt_pron","toeicPart7Lab_v1","toeicPart6Lab_v1","toeicListeningLab_v1","ht_accent","htoeic_speed_v1",    "toeicGuidedMock_v1","toeicAdaptive_v1","toeicExamMock_v1","toeicStudentProfile_v1","htoeic_error_skills_v1",EVENT_KEY
+    "toeicSentenceBuilder_v1","htt_pron","toeicPart7Lab_v1","toeicPart6Lab_v1","toeicListeningLab_v1","ht_accent","htoeic_speed_v1",    "toeicGuidedMock_v1","toeicAdaptive_v1","toeicExamMock_v1","toeicStudentProfile_v1","htoeic_error_skills_v1","htoeic_error_attempts_v1",EVENT_KEY
   ];
   function uniq(a){return Array.from(new Set(a));}
   function raw(key){try{return global.localStorage?global.localStorage.getItem(key):null}catch(e){return null}}
@@ -42,7 +42,8 @@
   function guided(){var s=obj(json("toeicGuidedMock_v1")),done=arr(s.answers).length;return act("guided","TOEIC blanc guidé",!!s.active,done===200,done,200,{attempts:arr(s.history).length});}
   function adaptive(){var s=obj(json("toeicAdaptive_v1")),done=Object.values(obj(s.skills)).filter(function(x){return x.passes>=2&&x.level>=2}).length;return act("adaptive","Parcours de révision personnalisé",!!s.session||arr(s.history).length>0||Object.keys(obj(s.words)).length>0,done===11,done,11,{attempts:arr(s.history).length,words:Object.keys(obj(s.words)).length});}
   function exam(){var s=obj(json("toeicExamMock_v1")),done=arr(s.answers).filter(function(a){return a!==null}).length;return act("exam","TOEIC blanc — conditions d’examen",s.phase&&s.phase!=="idle",s.phase==="done",done,200,{attempts:arr(s.history).length});}
-  var ADAPTERS=[rootActivity,diagnostic,corporate,kingdom,survival,zombie,detective,escape,grammar,phrasal,modal,sentence,pron,part7,part6,function(){return listening(1)},function(){return listening(2)},function(){return listening(3)},function(){return listening(4)},guided,adaptive,exam];
+  function remediation(){var s=obj(json("htoeic_error_attempts_v1")),done=arr(s.attempts).length;return act("remediation","Analyse des erreurs et révision",done>0,done>0,done,null,{attempts:done});}
+  var ADAPTERS=[rootActivity,diagnostic,corporate,kingdom,survival,zombie,detective,escape,grammar,phrasal,modal,sentence,pron,part7,part6,function(){return listening(1)},function(){return listening(2)},function(){return listening(3)},function(){return listening(4)},guided,adaptive,exam,remediation];
   function activities(){return ADAPTERS.map(function(fn){try{return fn()}catch(e){return {id:"unknown",label:"Unknown",status:"untouched",done:0,total:null,error:true}}});}
   function events(){var e=json(EVENT_KEY);return Array.isArray(e)?e:[]}
   var recording=false,lastSig={},listeners=[];
@@ -60,6 +61,16 @@
     if(k==="htoeic_speed_v1")return typeof x==="number"&&Number.isFinite(x)&&x>0&&x<=2;
     if(k===EVENT_KEY)return Array.isArray(x)&&x.every(function(e){return isRecord(e)&&typeof e.activity==="string"&&typeof e.at==="string"});
     if(k==="htoeic_error_skills_v1")return Array.isArray(x)&&x.length<=500&&x.every(function(e){return isRecord(e)&&typeof e.at==="string"&&typeof e.activity==="string"&&typeof e.skill==="string"&&typeof e.correct==="boolean"});
+    if(k==="htoeic_error_attempts_v1"){
+      function evidenceItem(i){
+        if(Array.isArray(i)){
+          if(i.length!==8)return false;
+          i={questionId:i[0],skills:i[1],selected:i[2],correct:i[3],assisted:i[4],omitted:i[5],distractorTag:i[6],fresh:i[7]};
+        }
+        return isRecord(i)&&typeof i.questionId==="string"&&i.questionId.length<=80&&Array.isArray(i.skills)&&i.skills.length<=8&&i.skills.every(function(k){return /^(?:listening|grammar|reading|vocab|strategy)-[1-8]$/.test(k)})&&(i.selected===null||Number.isInteger(i.selected)&&i.selected>=0&&i.selected<4)&&typeof i.correct==="boolean"&&typeof i.assisted==="boolean"&&typeof i.omitted==="boolean"&&i.omitted===(i.selected===null)&&(!i.omitted||!i.correct)&&(i.distractorTag===null||typeof i.distractorTag==="string")&&typeof i.fresh==="boolean";
+      }
+      return isRecord(x)&&x.version===1&&Array.isArray(x.attempts)&&x.attempts.length<=80&&x.attempts.every(function(a){return isRecord(a)&&typeof a.id==="string"&&a.id.length<=200&&["guided","exam","practice","simulation","diagnostic"].includes(a.source)&&typeof a.at==="string"&&Number.isFinite(Date.parse(a.at))&&(a.durationMs===null||Number.isFinite(a.durationMs)&&a.durationMs>=0)&&Array.isArray(a.items)&&a.items.length<=200&&a.items.every(evidenceItem)});
+    }
     if(!isRecord(x))return false;
     if(k==="l1toeic.v1"){
       if(x.a11y!=null&&!isRecord(x.a11y)||x.global!=null&&!isRecord(x.global)||x.mywords!=null&&!Array.isArray(x.mywords))return false;
@@ -82,7 +93,7 @@
     }
     if(k==="toeicStudentProfile_v1")return x.version===1&&typeof x.firstName==="string"&&typeof x.lastName==="string"&&typeof x.unknown==="boolean"&&Array.isArray(x.selected)&&x.selected.every(function(id){return typeof id==="string"})&&(x.lastScore===null||Number.isInteger(x.lastScore)&&x.lastScore>=10&&x.lastScore<=990)&&Number.isInteger(x.targetScore)&&x.targetScore>=10&&x.targetScore<=990;
     if(k==="htoeic_error_skills_v1")return Array.isArray(x)&&x.length<=500&&x.every(function(e){return isRecord(e)&&typeof e.at==="string"&&typeof e.activity==="string"&&typeof e.skill==="string"&&typeof e.correct==="boolean"});
-    if(k==="toeicGuidedMock_v1")return x.version===1&&(x.bankVersion==null||[1,2].includes(x.bankVersion))&&(x.accent==null||["auto","en-GB","en-US","en-CA","en-AU"].includes(x.accent))&&typeof x.active==="boolean"&&typeof x.transcription==="boolean"&&Number.isInteger(x.index)&&x.index>=0&&x.index<=200&&Array.isArray(x.answers)&&x.answers.length>=x.index&&x.answers.length<=Math.min(x.index+1,200)&&x.answers.every(function(a,i){return Number.isInteger(a)&&a>=0&&a<(i>=6&&i<31?3:4)})&&Array.isArray(x.history)&&x.history.length<=30&&x.history.every(function(h){return isRecord(h)&&typeof h.at==="string"&&Number.isFinite(h.score)&&h.score>=10&&h.score<=990&&Number.isInteger(h.l)&&h.l>=0&&h.l<=100&&Number.isInteger(h.r)&&h.r>=0&&h.r<=100});
+    if(k==="toeicGuidedMock_v1")return x.version===1&&(x.bankVersion==null||[1,2].includes(x.bankVersion))&&(x.accent==null||["auto","en-GB","en-US","en-CA","en-AU"].includes(x.accent))&&typeof x.active==="boolean"&&typeof x.transcription==="boolean"&&Number.isInteger(x.index)&&x.index>=0&&x.index<=200&&Array.isArray(x.answers)&&x.answers.length>=x.index&&x.answers.length<=Math.min(x.index+1,200)&&x.answers.every(function(a,i){return Number.isInteger(a)&&a>=0&&a<(i>=6&&i<31?3:4)})&&(x.assisted===undefined||Array.isArray(x.assisted)&&x.assisted.length<=x.answers.length&&x.assisted.every(function(a){return typeof a==="boolean"}))&&Array.isArray(x.history)&&x.history.length<=30&&x.history.every(function(h){return isRecord(h)&&typeof h.at==="string"&&Number.isFinite(h.score)&&h.score>=10&&h.score<=990&&Number.isInteger(h.l)&&h.l>=0&&h.l<=100&&Number.isInteger(h.r)&&h.r>=0&&h.r<=100});
     if(k==="toeicListeningLab_v1")return x.version===1&&isRecord(x.items)&&Object.values(x.items).every(function(i){return isRecord(i)&&Number.isInteger(i.attempts)&&i.attempts>0&&typeof i.lastCorrect==="boolean"});
     return true;
   }

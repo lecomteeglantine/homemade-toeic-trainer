@@ -99,7 +99,9 @@ function finish(){
  stopClock();const s=state.session;if(!s||s.answers.length!==s.entries.length*4)return;
  const records=s.entries.flatMap((e,pi)=>byId.get(e.id).questions.map((q,qi)=>({q,p:byId.get(e.id),selected:e.orders[qi][s.answers[pi*4+qi]],ok:e.orders[qi][s.answers[pi*4+qi]]===q.a})));
  const r={when:new Date().toISOString(),mode:s.mode,n:records.length,ok:records.filter(a=>a.ok).length,elapsed:s.elapsed};
- state.history=state.history.concat(r).slice(-12);state.session=null;save();renderResult(r,records);
+ const questions=records.map(a=>({...a.q,part:6,answer:a.q.a,skill:a.q.skill==="connector"?"connectors":a.q.skill==="vocabulary"?"vocab":a.q.skill==="sentence"?"sentence":"forms",sourceDomain:"Part 6",sourceSkill:a.q.skill})),answers=records.map(a=>a.selected);
+ if(!window.HTRemediation.record("part6","simulation",questions,answers,[],r.elapsed,"part6-"+r.when))announce("La session est terminée, mais l’analyse personnalisée n’a pas pu être sauvegardée.");
+ state.history=state.history.concat(r).slice(-12);state.session=null;save();renderResult(r,records);window.HTRemediation.appendReport($("#result"),questions,answers,"simulation");
 }
 function renderResult(r,records){
  show("result");const rows=skills.map(k=>{const list=records.filter(a=>a.q.skill===k);return '<div class="skillrow"><span>'+esc(labels[k])+'</span><strong>'+list.filter(a=>a.ok).length+'/'+list.length+'</strong></div>'}).join("");

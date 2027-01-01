@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 56,
-  "name": "Personalised student profile and learning path",
-  "date": "2027-01-01",
-  "notes": "Adds a local student profile, 35-item self-assessment, direct personalised recommendations, a four-state competency model and a unified coverage inventory while preserving V55 exams and V54 pilot audio.",
+  "release": 57,
+  "name": "Personalised error analysis and TOEIC remediation",
+  "date": "2027-01-02",
+  "notes": "Adds a shared, local error-analysis pipeline for both 200-question TOEIC mocks and short simulations; separates errors, assistance and omissions; maps all 35 self-assessed difficulties to audited lessons and five-question remediation sets; preserves V56 profiles and prior progress.",
   "questionBankAudit": {
     "source_questions": 246,
     "linguistic_audit": 246,
@@ -42,7 +42,16 @@
     "errorArchitectureKey": "htoeic_error_skills_v1",
     "directRecommendations": true
   },
-  "serviceWorkerCache": "homemade-toeic-v56",
+  "remediation": {
+    "version": 1,
+    "attemptsKey": "htoeic_error_attempts_v1",
+    "competencies": 35,
+    "targetedQuestionsPerActivity": 5,
+    "sources": ["guided-mock", "exam-mock", "adaptive-mini-tests", "part-6-lab", "part-7-lab", "optional-diagnostic"],
+    "masteryRule": "two distinct unseen unassisted practice sets at 80 percent or above",
+    "localOnly": true
+  },
+  "serviceWorkerCache": "homemade-toeic-v57",
   "part6": {
     "version": 1,
     "packs": 15,

@@ -79,6 +79,7 @@
   function setProfile(data){var p=read();["firstName","lastName","lastScore","targetScore","selected","unknown"].forEach(function(k){if(Object.prototype.hasOwnProperty.call(data,k))p[k]=data[k]});p.firstName=String(p.firstName||"").trim().slice(0,60);p.lastName=String(p.lastName||"").trim().slice(0,80);if(p.lastScore!==null&&p.lastScore!==""){p.lastScore=Number(p.lastScore);if(!Number.isInteger(p.lastScore)||p.lastScore<10||p.lastScore>990)p.lastScore=null}else p.lastScore=null;p.targetScore=Number(p.targetScore);if(!Number.isInteger(p.targetScore)||p.targetScore<10||p.targetScore>990)p.targetScore=800;p.selected=Array.isArray(p.selected)?p.selected.filter(function(id){return DIFFICULTIES.some(function(d){return d.id===id})}).filter(function(id,i,a){return a.indexOf(id)===i}):[];p.unknown=!!p.unknown;save(p);return p}
   function getState(id){
     var d=DIFFICULTIES.find(function(x){return x.id===id});if(!d)return "not-evaluated";
+    if(g.HTRemediation&&g.HTRemediation.competencies[id])return g.HTRemediation.stateFor(id);
     try{
       var adaptive=JSON.parse(localStorage.getItem("toeicAdaptive_v1")||"null");
       var selected=(read().selected||[]).includes(id);

@@ -9,14 +9,14 @@ const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const key='toeicPart6Lab_v1',storage=new Map();
 class Element{
  constructor(){this.classes=new Set();this.classList={toggle:(c,on)=>(on?this.classes.add(c):this.classes.delete(c)),contains:c=>this.classes.has(c)};this.style={};this.dataset={};this.attrs={};this.children=[];this.disabled=false;this.hidden=false;this.textContent='';this.innerHTML=''}
- setAttribute(k,v){this.attrs[k]=String(v)} replaceChildren(){this.children=[]} appendChild(e){this.children.push(e)} focus(){} click(){if(!this.disabled)this.onclick?.()}
+ setAttribute(k,v){this.attrs[k]=String(v)} replaceChildren(){this.children=[]} appendChild(e){this.children.push(e)} append(...elements){this.children.push(...elements)} focus(){} click(){if(!this.disabled)this.onclick?.()}
 }
 function boot(){
  const elements=new Map(),modeButtons=['quick','full'].map(mode=>{const b=new Element;b.dataset.mode=mode;return b}),events={};
  const el=s=>{if(!elements.has(s))elements.set(s,new Element);return elements.get(s)};
  const context={console,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,String(v))},document:{querySelector:el,querySelectorAll:s=>s==='.opt'?el('#opts').children:s==='[data-mode]'?modeButtons:[],createElement:()=>new Element,addEventListener:(k,fn)=>events[k]=fn},navigator:{},confirm:()=>true,setInterval:()=>1,clearInterval:()=>{},scrollTo:()=>{},addEventListener:(k,fn)=>events[k]=fn};
  context.window=context;vm.createContext(context);
- vm.runInContext(read('part6-bank.js'),context);vm.runInContext(read('part6-lab.js'),context);
+ vm.runInContext(read('part6-bank.js'),context);vm.runInContext(read('profile-core.js'),context);vm.runInContext(read('remediation-core.js'),context);vm.runInContext(read('part6-lab.js'),context);
  return {el,modeButtons,events,bank:context.HTPart6Bank};
 }
 const get=()=>JSON.parse(storage.get(key));
