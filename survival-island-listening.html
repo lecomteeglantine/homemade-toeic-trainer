@@ -34,7 +34,8 @@ button,input{font:inherit}button{cursor:pointer}a{color:inherit}.screen{position
 @media(max-width:480px){#musicBtn{top:8px;right:8px;padding:8px 10px}.tool{padding:6px 10px}.center-col{padding-top:56px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-<script src="progress-core.js"></script><style id="lesson-mobile-qa">#lessons fieldset{min-inline-size:0;max-width:100%;box-sizing:border-box}#lessons summary{min-height:44px;overflow-wrap:anywhere;cursor:pointer}#lessons fieldset button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}#lessons summary:focus-visible,#lessons button:focus-visible{outline:3px solid currentColor;outline-offset:3px}@media(max-width:480px){#lessons fieldset button{width:100%;margin-inline:0!important;text-align:left;justify-content:flex-start}#lessons details{overflow-wrap:anywhere}}</style></head>
+<script src="progress-core.js"></script><style id="lesson-mobile-qa">#lessons fieldset{min-inline-size:0;max-width:100%;box-sizing:border-box}#lessons summary{min-height:44px;overflow-wrap:anywhere;cursor:pointer}#lessons fieldset button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}#lessons summary:focus-visible,#lessons button:focus-visible{outline:3px solid currentColor;outline-offset:3px}@media(max-width:480px){#lessons fieldset button{width:100%;margin-inline:0!important;text-align:left;justify-content:flex-start}#lessons details{overflow-wrap:anywhere}}</style><link rel="stylesheet" href="immersive-missions.css?v=20270102-62">
+</head>
 <body>
 <button id="musicBtn" class="off" aria-pressed="false" title="Music on/off"><span class="dot"></span><span id="musicLabel">Music off</span></button>
 <audio id="bgm" loop preload="none" src="audio/theme_survival_island_listening.mp3"></audio>
@@ -222,5 +223,9 @@ function boot(){reflectMusic();renderMap();updateContinue();show('loading');var 
 boot();document.querySelectorAll('[data-island-answer]').forEach(b=>b.addEventListener('click',()=>{const f=b.closest('fieldset').querySelector('[data-island-feedback]');f.textContent=(b.dataset.islandAnswer===b.dataset.islandCorrect?'Correct! ':'Not quite. ')+f.dataset.explanation;}));function islandHash(){const d=document.getElementById(location.hash.slice(1));if(d&&d.closest('#lessons')){show('lessons');d.open=true;d.scrollIntoView({block:'start'});}}window.addEventListener('hashchange',islandHash);window.addEventListener('load',islandHash); 
 </script>
 <script src="toeic-videos.js?v=20261218-3"></script>
+<script src="profile-core.js?v=20270102-61"></script>
+<script src="remediation-core.js?v=20270101-59"></script>
+<script src="immersive-missions-data.js?v=20270102-62"></script>
+<script src="immersive-missions.js?v=20270102-62"></script>
 </body>
 </html>

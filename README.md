@@ -268,3 +268,9 @@ Depuis le profil et le parcours de révision : carnet des erreurs, omissions et 
 - Sujet 2 : 200 nouveaux énoncés originaux, six photographies existantes, synthèse vocale du navigateur uniquement.
 - Historique séparé par sujet, sauvegarde/restauration/réinitialisation intégrées à Progress Core. Le diagnostic adaptatif importe le dernier sujet terminé, avec le bon corrigé.
 - Les scores restent des indices pédagogiques non officiels.
+
+### V62 — Missions immersives
+
+- Neuf missions bonus indépendantes, une par jeu existant : 27 étapes en anglais, avec des documents à ouvrir, réponses à saisir, messages à reconstruire, et trois écoutes radio (voix navigateur, transcription facultative signalée comme assistance).
+- Les choix déclenchent des conséquences narratives et un dénouement adapté, avec une correction explicite. Les erreurs et aides renvoient aux ateliers ciblés et au carnet de révision ; les missions ne valident pas une maîtrise et ne modifient pas les scores du jeu d'origine.
+- Réutilisation des illustrations existantes, sans nouveaux médias. Les missions bonus inachevées ne sont pas sauvegardées ; les campagnes originelles restent inchangées.
