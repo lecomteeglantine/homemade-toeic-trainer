@@ -257,3 +257,7 @@ All 35 profile difficulties now have an original French micro-lesson, an origina
 ### V59 — Carnet d’erreurs et révisions espacées
 
 Depuis le profil et le parcours de révision : carnet des erreurs, omissions et réponses assistées ; échéances par compétence (1, 3, 7, 14, 30 jours). La validation réclame deux séries inédites distinctes, sans aide, à 80 % minimum sur deux journées différentes. Les 28 activités de production en grammaire et vocabulaire sont autocorrigées sans incidence sur le score. Les stratégies sont des connaissances méthodologiques, non des performances en examen. Historique local existant conservé (80 tentatives) ; les corrections exactes ne sont montrées que si la banque peut être reliée à la réponse enregistrée.
+
+### V60 — Enrichissement des 35 ateliers
+
+1 050 questions ciblées, soit 30 par compétence et six séries de cinq questions inédites (hors réutilisation des photographies et documents partagés entre compétences). Les 350 questions et 35 leçons V58 restent à l’identique. Les 700 nouvelles questions couvrent grammaire (160), vocabulaire (120), lecture (140, 20 nouveaux dossiers), écoute (160, dont 20 nouvelles consignes sur les photos existantes) et stratégie (120). L’écoute utilise les voix disponibles dans le navigateur, sans nouveaux fichiers audio. Les connaissances de stratégie ne constituent pas une mesure de performance en examen. Les nouvelles activités de niveau intermédiaire et approfondissement suivent les séries initiales.
