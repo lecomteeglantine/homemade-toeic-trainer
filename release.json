@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 59,
-  "name": "Personalised error journal and spaced review",
+  "release": 60,
+  "name": "Expanded targeted workshops",
   "date": "2027-01-02",
-  "notes": "Read-only projection of retained remediation history; spaced competency practice, error journal, 28 original self-corrected production tasks. Existing banks and history preserved.",
+  "notes": "700 additional original practice questions across 35 competencies (1,050 total). 20 original reading dossiers, 20 new prompts on existing photographs, browser speech, progressive intermediate and advanced sets; historical IDs, lessons and progress preserved.",
   "questionBankAudit": {
     "source_questions": 246,
     "linguistic_audit": 246,
@@ -60,11 +60,15 @@
       "part-7-lab",
       "optional-diagnostic"
     ],
-    "masteryRule": "two distinct unseen unassisted practice sets at 80 percent or above",
+    "masteryRule": "two disjoint unseen unassisted practice sets on distinct days at 80 percent or above",
     "localOnly": true,
-    "dedicatedQuestionsPerCompetency": 10
+    "dedicatedQuestionsPerCompetency": 30,
+    "originalDedicatedQuestionsRetained": 350,
+    "newDedicatedQuestions": 700,
+    "newReadingDossiers": 20,
+    "newPhotoPromptsExistingImages": 20
   },
-  "serviceWorkerCache": "homemade-toeic-v59",
+  "serviceWorkerCache": "homemade-toeic-v60",
   "part6": {
     "version": 1,
     "packs": 15,
