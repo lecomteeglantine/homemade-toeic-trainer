@@ -261,3 +261,10 @@ Depuis le profil et le parcours de révision : carnet des erreurs, omissions et 
 ### V60 — Enrichissement des 35 ateliers
 
 1 050 questions ciblées, soit 30 par compétence et six séries de cinq questions inédites (hors réutilisation des photographies et documents partagés entre compétences). Les 350 questions et 35 leçons V58 restent à l’identique. Les 700 nouvelles questions couvrent grammaire (160), vocabulaire (120), lecture (140, 20 nouveaux dossiers), écoute (160, dont 20 nouvelles consignes sur les photos existantes) et stratégie (120). L’écoute utilise les voix disponibles dans le navigateur, sans nouveaux fichiers audio. Les connaissances de stratégie ne constituent pas une mesure de performance en examen. Les nouvelles activités de niveau intermédiaire et approfondissement suivent les séries initiales.
+
+### V61 — Deuxième TOEIC blanc intégral
+
+- Deux sujets indépendants de 200 questions, avec la même répartition par partie, les mêmes conditions d’examen et les mêmes bilans ciblés.
+- Sujet 2 : 200 nouveaux énoncés originaux, six photographies existantes, synthèse vocale du navigateur uniquement.
+- Historique séparé par sujet, sauvegarde/restauration/réinitialisation intégrées à Progress Core. Le diagnostic adaptatif importe le dernier sujet terminé, avec le bon corrigé.
+- Les scores restent des indices pédagogiques non officiels.

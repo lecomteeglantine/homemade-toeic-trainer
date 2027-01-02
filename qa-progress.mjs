@@ -27,7 +27,7 @@ const is=(v,m)=>{if(!v)throw new Error(m)};
 
 // Untouched baseline.
 clear();
-let s=P.summary();eq(s.started,0,'empty started');eq(s.completed,0,'empty completed');eq(s.activities.length,23,'activity adapter count');
+let s=P.summary();eq(s.started,0,'empty started');eq(s.completed,0,'empty completed');eq(s.activities.length,24,'activity adapter count');
 
 eq(by('remediation').status,'untouched','empty remediation status');
 put('htoeic_error_attempts_v1',{version:1,attempts:[{id:'qa',source:'exam',at:'2027-01-01T00:00:00Z',durationMs:null,items:[]}]});
@@ -140,4 +140,4 @@ const failure=P.restoreSnapshot(incoming,failing);is(!failure.ok&&failure.reason
 const success=P.restoreSnapshot(incoming);is(success.ok&&success.count===2,'restore success');eq(P.snapshot(),incoming,'restored snapshot differs');eq(storage.getItem('foreign-site-secret'),'leave-me-alone','restore touched unrelated key');
 is(!P.validStoredValue('ht_toeic_diagnostic_v3',JSON.stringify({version:4,attempt:{index:1,items:Array(24).fill(null),answers:[]}})),'corrupt diagnostic accepted');
 
-console.log('Progress Core QA v48: PASS — 23 adapters, resume, completion, snapshot, reset, event log and transactional restore validated.');
+console.log('Progress Core QA v48: PASS — 24 adapters, resume, completion, snapshot, reset, event log and transactional restore validated.');

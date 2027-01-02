@@ -533,7 +533,7 @@ html[data-focus="on"] .focus-hide{ display:none !important; }
   </div>
 
   <section class="starthere" aria-labelledby="guided-title"><div class="sh-head"><h2 id="guided-title">TOEIC blanc intégral guidé et corrigé pas à pas</h2><p class="sh-sub">200 questions originales, indices de réflexion, corrections immédiates et bilan indicatif.</p><a class="btn coral" href="guided-toeic.html">Commencer le TOEIC blanc guidé</a> <a class="btn ghost" href="adaptive-revision.html">Mon parcours de révision personnalisé</a></div></section>
-  <section class="starthere" aria-labelledby="exam-title"><div class="sh-head"><h2 id="exam-title">TOEIC blanc intégral — Conditions d’examen</h2><p class="sh-sub">200 nouvelles questions · Listening 45 min · Reading 75 min · Sans indice ni correction avant la fin.</p><a class="btn coral" href="exam-toeic.html">Commencer le TOEIC blanc sans guidage</a></div></section>
+  <section class="starthere" aria-labelledby="exam-title"><div class="sh-head"><h2 id="exam-title">TOEIC blanc intégral — Conditions d’examen</h2><p class="sh-sub">Deux sujets distincts de 200 questions · Listening 45 min · Reading 75 min · Sans indice ni correction avant la fin.</p><a class="btn coral" href="exam-toeic.html">TOEIC blanc 1</a> <a class="btn coral" href="exam-toeic-2.html">TOEIC blanc 2</a></div></section>
   <!-- =================== START HERE — onboarding guidé (ajouté) =================== -->
   <section class="starthere" aria-labelledby="sh-h">
     <div class="sh-head">
@@ -4392,7 +4392,7 @@ go("home");
 })();
 </script>
 
-<script src="profile-core.js?v=20270101-56"></script>
+<script src="profile-core.js?v=20270102-61"></script>
 <script>
 (function(){
   "use strict";
@@ -4406,7 +4406,7 @@ go("home");
   var card=document.createElement("section");card.className=p.firstName?"student-card card":"profile-new";
   if(p.firstName){
     var diagnosed=null;try{diagnosed=JSON.parse(localStorage.getItem("ht_toeic_diagnostic_v3")||"null")?.lastResult}catch(e){}
-    var exam=null;try{exam=JSON.parse(localStorage.getItem("toeicExamMock_v1")||"null")}catch(e){}
+    var exam=null;try{exam=["toeicExamMock_v1","toeicExamMock_form2_v1"].map(function(k){var raw=localStorage.getItem(k);return raw&&HTProgress.validStoredValue(k,raw)?JSON.parse(raw):null}).filter(function(x){return x?.history?.length}).sort(function(a,b){return Date.parse(b.history.at(-1).at)-Date.parse(a.history.at(-1).at)})[0]||null}catch(e){}
     var lastScore=p.lastScore;
     if(!lastScore&&exam?.history?.length)lastScore=exam.history[exam.history.length-1].score;
     var priority=HTStudentProfile.DIFFICULTIES.map(function(d){return {d:d,state:HTStudentProfile.getState(d.id)}}).filter(function(x){return x.state==="priority"}).slice(0,3);
@@ -4415,7 +4415,7 @@ go("home");
       (lastScore?'<span class="chip">Dernier score : '+lastScore+'/990</span>':'<span class="chip">Dernier score : à renseigner</span>')+'</div>'+
       '<p><strong>Compétences prioritaires</strong><br>'+ (priority.length?priority.map(function(x){return x.d.label}).join("<br>"):"À évaluer — fais le mini-diagnostic ou travaille une activité.")+'</p>'+
       '<div class="student-actions"><a class="btn ghost" href="student-profile.html">Modifier mon profil</a><a class="btn primary" href="adaptive-revision.html">Voir mes activités recommandées</a><a class="btn ghost" href="diagnostic-toeic.html">Mini-diagnostic facultatif</a><button class="btn ghost" type="button" id="openAllResources">Toutes les ressources</button></div>'+
-      '<div class="compact-exams"><a class="btn ghost" href="guided-toeic.html">TOEIC blanc guidé</a><a class="btn ghost" href="exam-toeic.html">TOEIC blanc — examen</a></div>';
+      '<div class="compact-exams"><a class="btn ghost" href="guided-toeic.html">TOEIC blanc guidé</a><a class="btn ghost" href="exam-toeic.html">TOEIC blanc 1</a><a class="btn ghost" href="exam-toeic-2.html">TOEIC blanc 2</a></div>';
   }else{
     card.innerHTML='<h2>Commence par ton profil</h2><p>Indique ton prénom, ton objectif TOEIC et les difficultés que tu veux travailler.</p><div class="student-actions"><a class="btn primary" href="student-profile.html">Créer mon profil personnalisé</a><a class="btn ghost" href="diagnostic-toeic.html">Faire le mini-diagnostic facultatif</a><a class="btn ghost" href="student-profile.html#recommendations">Voir les activités disponibles</a></div>';
   }

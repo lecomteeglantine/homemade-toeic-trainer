@@ -1,5 +1,5 @@
 (function(g){'use strict';
-const B=g.HTExamBank,key='toeicExamMock_v1',topics=['observation','response','inference','detail','cross','conditions','forms','tense','vocab','connectors','numbers'];
+const B=g.HTExamBank,key=B.key||'toeicExamMock_v1',topics=['observation','response','inference','detail','cross','conditions','forms','tense','vocab','connectors','numbers'];
 const blank=(history=[])=>({version:1,phase:'idle',index:0,answers:Array(200).fill(null),played:[],faults:[],marked:[],playbackGroup:null,deadline:null,startedAt:null,finishedAt:null,history});
 const range=p=>p==='listening'?[0,99]:[100,199];
 function begin(s,now=Date.now()){let n=blank(s.history);n.phase='listening';n.deadline=now+2700000;n.startedAt=new Date(now).toISOString();return n}

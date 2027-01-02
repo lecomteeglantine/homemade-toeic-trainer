@@ -64,6 +64,18 @@ try{
  await evaluate("[...document.querySelectorAll('button')].find(x=>x.textContent==='Part 7').click()");await waitFor("!!document.querySelector('#review details')");await evaluate("document.querySelector('#review details').open=true");
  for(const w of [360,390,430]){await width(w);await waitFor("innerWidth==="+w);assert.equal(await fits("exam correction "+w),w)}
  await send("Page.navigate",{url:"http://127.0.0.1:"+server.address().port+"/adaptive-revision.html"});await waitFor("document.querySelector('#adaptive-app')?.textContent.includes('Reading uniquement')");await fits("exam adaptive import");
+ // Form 2 has its own persistent state and works on the same small screens.
+ await send("Page.navigate",{url:"http://127.0.0.1:"+server.address().port+"/exam-toeic-2.html"});await waitFor("!!document.querySelector('#app button')");await fits("exam 2 intro");
+ assert.ok(await evaluate("HTExam.key==='toeicExamMock_form2_v1' && HTExamBank.questions[0].id==='EXAM2-001' && JSON.parse(localStorage.getItem('toeicExamMock_v1')).phase==='done'"));
+ await evaluate(`(()=>{let s=HTExam.begin(HTExam.blank());localStorage.setItem(HTExam.key,JSON.stringify(s));return true})()`);await send("Page.reload");await waitFor("!!document.querySelector('#app img')?.naturalWidth");
+ await evaluate("document.querySelector('.option').click()");await send("Page.reload");await waitFor("!!document.querySelector('.selected')");
+ await evaluate(`(()=>{let s=JSON.parse(localStorage.getItem(HTExam.key));HTExam.endListening(s);HTExam.reading(s);s.index=199;localStorage.setItem(HTExam.key,JSON.stringify(s));return true})()`);await send("Page.reload");await waitFor("!!document.querySelector('.number-grid')");await fits("exam 2 triple-document");
+ await evaluate(`(()=>{let s=JSON.parse(localStorage.getItem(HTExam.key));s.deadline=Date.now()-1;localStorage.setItem(HTExam.key,JSON.stringify(s));return true})()`);await send("Page.reload");await waitFor("document.querySelector('#app h2')?.textContent==='Résultats du TOEIC blanc 2'");
+ assert.ok(await evaluate("JSON.parse(localStorage.getItem('toeicExamMock_v1')).phase==='done' && JSON.parse(localStorage.getItem('toeicExamMock_form2_v1')).phase==='done' && JSON.parse(localStorage.getItem('htoeic_error_attempts_v1')).attempts.some(a=>a.id.startsWith('exam2-'))"));
+ await evaluate("[...document.querySelectorAll('button')].find(x=>x.textContent==='Part 7').click()");await waitFor("!!document.querySelector('#review details')");
+ await evaluate("document.querySelector('#review details:last-child').open=true");for(const w of [360,390,430]){await width(w);await waitFor("innerWidth==="+w);assert.equal(await fits("exam 2 correction "+w),w)}
+ await send("Page.navigate",{url:"http://127.0.0.1:"+server.address().port+"/adaptive-revision.html"});await waitFor("JSON.parse(localStorage.getItem('toeicAdaptive_v1'))?.baseline?.stamp?.startsWith('exam2:')");await fits("exam 2 adaptive import");
+ console.log("EXAM 2 MOBILE QA PASS: separate state, photo, reload, correction, and responsive layout.");
  console.log("EXAM MOBILE QA PASS: photo, hidden corrections, selection, reload, single-play lock, expiration, Reading navigation, deferred feedback, adaptive import, 360/390/430 CSS px.");
  console.log("ADAPTIVE MOBILE QA PASS: import, lesson, mini-test, reload, correction, 360/390/430 CSS px.");
  console.log("MOBILE QA PASS: real Chromium 360/390/430 CSS px; photo, answer, reload and competency results without horizontal overflow.");
