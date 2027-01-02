@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 61,
-  "name": "Second independent complete mock",
+  "release": 62,
+  "name": "Immersive story missions",
   "date": "2027-01-02",
-  "notes": "Second complete original 200-question mock, independent history and resume, shared correction and targeted review, all V60 workshops and first mock retained.",
+  "notes": "Nine optional scenario missions with interactive documents, ordering, text entry and browser speech, branching feedback and targeted review. Original campaigns and saves preserved.",
   "questionBankAudit": {
     "source_questions": 246,
     "linguistic_audit": 246,
@@ -68,7 +68,7 @@
     "newReadingDossiers": 20,
     "newPhotoPromptsExistingImages": 20
   },
-  "serviceWorkerCache": "homemade-toeic-v61",
+  "serviceWorkerCache": "homemade-toeic-v62",
   "part6": {
     "version": 1,
     "packs": 15,
@@ -266,6 +266,24 @@
     "retainedAttempts": 80,
     "productionTasks": 28,
     "minimumDistinctDays": 2,
+    "newStorageKey": false
+  },
+  "immersiveMissions": {
+    "games": [
+      "corporate-mysteries",
+      "detective-game",
+      "escape-game-toeic",
+      "grammar-time-machine",
+      "modal-galaxy-explorer",
+      "phrasal-verb-city",
+      "successful-toeic-kingdom",
+      "survival-island-listening",
+      "zombie-prepositions-survival"
+    ],
+    "missions": 9,
+    "steps": 27,
+    "media": "existing images and browser speech",
+    "originalCampaignsPreserved": true,
     "newStorageKey": false
   }
 }
