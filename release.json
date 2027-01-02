@@ -1,9 +1,9 @@
 {
   "product": "Homemade TOEIC Trainer",
-  "release": 60,
-  "name": "Expanded targeted workshops",
+  "release": 61,
+  "name": "Second independent complete mock",
   "date": "2027-01-02",
-  "notes": "700 additional original practice questions across 35 competencies (1,050 total). 20 original reading dossiers, 20 new prompts on existing photographs, browser speech, progressive intermediate and advanced sets; historical IDs, lessons and progress preserved.",
+  "notes": "Second complete original 200-question mock, independent history and resume, shared correction and targeted review, all V60 workshops and first mock retained.",
   "questionBankAudit": {
     "source_questions": 246,
     "linguistic_audit": 246,
@@ -68,7 +68,7 @@
     "newReadingDossiers": 20,
     "newPhotoPromptsExistingImages": 20
   },
-  "serviceWorkerCache": "homemade-toeic-v60",
+  "serviceWorkerCache": "homemade-toeic-v61",
   "part6": {
     "version": 1,
     "packs": 15,
@@ -237,7 +237,22 @@
       "EXAM-071–EXAM-073"
     ],
     "existingPhotos": 6,
-    "deferredCorrection": true
+    "deferredCorrection": true,
+    "forms": [
+      {
+        "id": 1,
+        "questions": 200,
+        "progressKey": "toeicExamMock_v1",
+        "page": "exam-toeic.html"
+      },
+      {
+        "id": 2,
+        "questions": 200,
+        "progressKey": "toeicExamMock_form2_v1",
+        "page": "exam-toeic-2.html",
+        "browserSpeechOnly": true
+      }
+    ]
   },
   "reviewPlanner": {
     "competencies": 35,

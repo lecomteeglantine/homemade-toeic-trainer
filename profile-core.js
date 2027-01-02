@@ -60,7 +60,7 @@
     ],
     "reading": [
       ["part7-reading.html","Part 7 Reading Lab"],["part6-text.html","Part 6 Text Completion Lab"],
-      ["index.html?part=7","Leçons TOEIC — Part 7"],["exam-toeic.html","TOEIC blanc — conditions d’examen"]
+      ["index.html?part=7","Leçons TOEIC — Part 7"],["exam-toeic.html","TOEIC blanc 1 — conditions d’examen"],["exam-toeic-2.html","TOEIC blanc 2 — conditions d’examen"]
     ],
     "vocab": [
       ["index.html","My Words et vocabulaire"],      ["flashcards.html","Mes flashcards"],
@@ -68,7 +68,7 @@
     ],
     "strategy": [
       ["diagnostic-toeic.html","Mini-diagnostic A/B/C"],["guided-toeic.html","TOEIC blanc guidé"],
-      ["exam-toeic.html","TOEIC blanc — conditions d’examen"],["adaptive-revision.html","Parcours adaptatif"]
+      ["exam-toeic.html","TOEIC blanc 1 — conditions d’examen"],["exam-toeic-2.html","TOEIC blanc 2 — conditions d’examen"],["adaptive-revision.html","Parcours adaptatif"]
     ]
   };
   var DIFFICULTIES=[];
